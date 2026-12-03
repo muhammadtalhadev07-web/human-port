@@ -51,13 +51,13 @@ export default function HeroSimple() {
       ref={ref}
       className="relative overflow-hidden min-h-[100svh] flex flex-col bg-[#0e0e0e]"
     >
-      {/* Portrait behind the type — BIGGER and fully shown: square,
+      {/* Portrait behind the type — BIGGER and a bit higher: square,
           width driven by viewport height so the whole head-to-shoulders
           portrait fits inside 100svh, no bottom fade, no grid behind it. */}
-      <div className="absolute inset-x-0 bottom-0 z-0 flex justify-center pointer-events-none">
+      <div className="absolute inset-x-0 bottom-[2vh] z-0 flex justify-center pointer-events-none">
         <div
           data-hero-portrait
-          className="w-[min(78vh,94vw)] aspect-square overflow-hidden"
+          className="w-[min(88vh,96vw)] aspect-square overflow-hidden"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -72,7 +72,7 @@ export default function HeroSimple() {
       {/* Heading + subtext, centred over the portrait.
           Content ≈ 336px + pt-20 (80px) + pb-36 (144px) ≈ 560px total,
           so it fits inside 100svh even on a ~600px-tall viewport. */}
-      <div className="editorial-container relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-20 pb-36">
+      <div className="editorial-container relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-16 pb-36">
         <h1 className="font-light tracking-[-0.04em] leading-[1.04] text-[clamp(2.6rem,7vw,5.2rem)]">
           <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
             <span data-hero-line className="block">

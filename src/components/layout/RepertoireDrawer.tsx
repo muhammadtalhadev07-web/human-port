@@ -36,7 +36,7 @@ export default function RepertoireDrawer({
     >
       <div className="flex items-center justify-between">
         <a href="/" onClick={onClose} className="flex items-center gap-3">
-          <LogoMark className="h-10 w-auto" />
+          <LogoMark className="h-16 w-auto" />
           <span className="text-sm font-medium tracking-tight">
             Humaira Shaheen
           </span>

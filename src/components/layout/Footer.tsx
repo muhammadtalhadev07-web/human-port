@@ -21,7 +21,7 @@ export default function Footer() {
     <footer id="contact" className="border-t border-[#262626]">
       {/* Hiring CTA */}
       <div className="editorial-container pt-24 pb-16 text-center">
-        <LogoMark className="h-16 w-auto mx-auto" />
+        <LogoMark className="h-24 w-auto mx-auto" />
         {/* Small badge / seal */}
         <div className="mx-auto mt-4 w-8 h-8 rounded-full border border-[#333333] flex items-center justify-center text-xs text-[#a8a8a8]">
           ✦

@@ -24,14 +24,12 @@ export default function Header({ onMenuToggle }: HeaderProps) {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#0e0e0e]/90 backdrop-blur-md py-4">
+    <header className="sticky top-0 z-50 w-full bg-[#0e0e0e]/90 backdrop-blur-md py-2">
       <div className="editorial-container flex items-center justify-between">
-        <a href="/" className="flex items-center gap-3">
-          {/* Real HS monogram logo (embedded data URI, see LogoMark). */}
-          <LogoMark className="h-12 w-auto" />
-          <span className="text-sm font-medium tracking-tight">
-            Humaira Shaheen
-          </span>
+        <a href="/" className="flex items-center">
+          {/* Complete logo (monogram + name + tagline) — the separate
+              "Humaira Shaheen" text next to it was removed. */}
+          <LogoMark className="h-[72px] w-auto" />
         </a>
 
         <nav className="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.18em]">
