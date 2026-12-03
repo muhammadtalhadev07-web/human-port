@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LogoMark from "@/components/ui/LogoMark";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -20,9 +21,7 @@ export default function Footer() {
     <footer id="contact" className="border-t border-[#262626]">
       {/* Hiring CTA */}
       <div className="editorial-container pt-24 pb-16 text-center">
-        <div className="mx-auto w-14 h-14 rounded-full border border-[#333333] flex items-center justify-center text-lg font-medium">
-          HS
-        </div>
+        <LogoMark className="h-16 w-auto mx-auto" />
         {/* Small badge / seal */}
         <div className="mx-auto mt-4 w-8 h-8 rounded-full border border-[#333333] flex items-center justify-center text-xs text-[#a8a8a8]">
           ✦

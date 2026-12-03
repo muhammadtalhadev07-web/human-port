@@ -2,6 +2,7 @@
 
 import { Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
+import LogoMark from "@/components/ui/LogoMark";
 
 interface HeaderProps {
   onMenuToggle: () => void;
@@ -26,11 +27,8 @@ export default function Header({ onMenuToggle }: HeaderProps) {
     <header className="sticky top-0 z-50 w-full bg-[#0e0e0e]/90 backdrop-blur-md py-4">
       <div className="editorial-container flex items-center justify-between">
         <a href="/" className="flex items-center gap-3">
-          {/* LOGO SLOT: "HS" monogram — replace with a logo image file
-              (e.g. /images/logo.png) when Humaira supplies one. */}
-          <span className="w-9 h-9 rounded-full border border-[#333333] flex items-center justify-center text-sm font-medium tracking-tight">
-            HS
-          </span>
+          {/* Real HS monogram logo (embedded data URI, see LogoMark). */}
+          <LogoMark className="h-10 w-auto" />
           <span className="text-sm font-medium tracking-tight">
             Humaira Shaheen
           </span>

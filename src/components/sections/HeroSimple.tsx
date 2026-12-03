@@ -3,30 +3,43 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
+import { PORTRAIT_CUTOUT_SRC } from "@/lib/portrait";
 
-/* Full-viewport hero — portrait centred BEHIND the type, heading on top.
-   PORTRAIT SLOT: /images/portrait.png (already exists).
-   Load animation: page starts from black; portrait rises into place
-   behind the heading while the heading fades/rises in. No WebGL. */
+/* Full-viewport hero — big cutout portrait centred BEHIND the type.
+   PORTRAIT: embedded WebP data URI (studio backdrop removed with
+   GrabCut) — embedded because the GitHub snapshot push cannot carry
+   binary files. No grid behind the portrait — clean black only.
+   Heading sizes are deliberately capped (max 5.2rem, 2 lines ≈ 174px)
+   with modest top/bottom padding so the full heading fits inside 100svh
+   on desktop and on short viewports — it was clipping before.
+   Entrance animation (GSAP, gsap.from so the hero stays visible even if
+   GSAP fails): portrait clip-path reveals from the bottom while scaling
+   1.12 → 1, heading lines rise one by one from behind an overflow-hidden
+   mask, then subtext / button / corners fade in. */
 export default function HeroSimple() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.set("[data-hero-portrait]", { y: 80, opacity: 0 });
-      gsap.set("[data-hero-el]", { y: 32, opacity: 0 });
-      gsap.to("[data-hero-portrait]", {
-        y: 0,
-        opacity: 1,
-        duration: 1.1,
-        ease: "power3.out",
+      gsap.from("[data-hero-portrait]", {
+        clipPath: "inset(100% 0% 0% 0%)",
+        scale: 1.12,
+        duration: 1.25,
+        ease: "power4.out",
       });
-      gsap.to("[data-hero-el]", {
-        y: 0,
-        opacity: 1,
-        duration: 0.9,
-        stagger: 0.12,
-        delay: 0.25,
+      gsap.from("[data-hero-line]", {
+        yPercent: 115,
+        duration: 1.05,
+        stagger: 0.13,
+        delay: 0.3,
+        ease: "power4.out",
+      });
+      gsap.from("[data-hero-el]", {
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.09,
+        delay: 0.75,
         ease: "power3.out",
       });
     }, ref);
@@ -38,27 +51,28 @@ export default function HeroSimple() {
       ref={ref}
       className="relative overflow-hidden min-h-[100svh] flex flex-col bg-[#0e0e0e]"
     >
-      <div className="hero-grid-bg absolute inset-0 pointer-events-none" />
-
-      {/* Portrait behind the type, cropped at the bottom */}
-      <div
-        data-hero-portrait
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 z-0 w-[min(460px,84vw)] h-[58vh] sm:h-[64vh] overflow-hidden [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/portrait.png"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover object-top grayscale opacity-80"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/60 via-transparent to-[#0e0e0e]/30" />
+      {/* Portrait behind the type, bigger, cropped at the bottom.
+          Centring lives on the outer wrapper so GSAP's scale transform
+          on the inner element cannot un-centre it. */}
+      <div className="absolute inset-x-0 bottom-0 z-0 flex justify-center pointer-events-none">
+        <div
+          data-hero-portrait
+          className="w-[min(680px,92vw)] h-[70vh] overflow-hidden [mask-image:linear-gradient(to_bottom,black_85%,transparent)]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PORTRAIT_CUTOUT_SRC}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover object-top grayscale"
+          />
+        </div>
       </div>
 
       {/* Scroll cue: thin outlined circle with a centre dot, left edge */}
       <div
         data-hero-el
-        className="hidden md:flex absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-20 items-center justify-center"
+        className="hidden md:flex absolute left-6 lg:left-10 top-[46%] z-20 items-center justify-center"
         aria-hidden="true"
       >
         <span className="w-9 h-9 rounded-full border border-[#4a4a4a] flex items-center justify-center">
@@ -66,27 +80,33 @@ export default function HeroSimple() {
         </span>
       </div>
 
-      {/* Heading + subtext, centred over the portrait */}
-      <div className="editorial-container relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-28 pb-56 sm:pb-64">
-        <h1
-          data-hero-el
-          className="font-light tracking-[-0.04em] leading-[1.02] text-[clamp(2.9rem,8vw,6.5rem)]"
-        >
-          Figma &amp; Graphic
-          <br />
-          Design Specialist
+      {/* Heading + subtext, centred over the portrait.
+          Content ≈ 336px + pt-24 (96px) + pb-40 (160px) ≈ 592px total,
+          so it fits inside 100svh even on a ~600px-tall viewport. */}
+      <div className="editorial-container relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-24 pb-40">
+        <h1 className="font-light tracking-[-0.04em] leading-[1.04] text-[clamp(2.6rem,7vw,5.2rem)]">
+          <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+            <span data-hero-line className="block">
+              Figma &amp; Graphic
+            </span>
+          </span>
+          <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+            <span data-hero-line className="block">
+              Design Specialist
+            </span>
+          </span>
         </h1>
         <p
           data-hero-el
-          className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-[#a8a8a8]"
+          className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#a8a8a8]"
         >
           5+ years of Figma, logos, brand identities and packaging for small
           brands — simple, honest design that is easy to use and easy to
           remember.
         </p>
-        <div data-hero-el className="mt-9">
+        <div data-hero-el className="mt-8">
           <a
-            href="#contact"
+            href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-[#f5f5f5] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] hover:bg-white transition-colors"
           >
             Contact

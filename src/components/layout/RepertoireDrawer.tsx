@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import LogoMark from "@/components/ui/LogoMark";
 
 interface RepertoireDrawerProps {
   isOpen: boolean;
@@ -35,9 +36,7 @@ export default function RepertoireDrawer({
     >
       <div className="flex items-center justify-between">
         <a href="/" onClick={onClose} className="flex items-center gap-3">
-          <span className="w-9 h-9 rounded-full border border-[#333333] flex items-center justify-center text-sm font-medium tracking-tight">
-            HS
-          </span>
+          <LogoMark className="h-10 w-auto" />
           <span className="text-sm font-medium tracking-tight">
             Humaira Shaheen
           </span>

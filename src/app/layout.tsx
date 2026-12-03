@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import CustomCursor from "@/components/ui/CustomCursor";
 import "./globals.css";
 
 /* Single font family for everything, as in the reference layout. */
@@ -25,6 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sosa.variable} scroll-smooth`} suppressHydrationWarning>
       <body className="antialiased">
+        <CustomCursor />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

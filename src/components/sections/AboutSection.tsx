@@ -1,22 +1,19 @@
-import ImageSlot from "@/components/ui/ImageSlot";
+import { PORTRAIT_CUTOUT_SRC } from "@/lib/portrait";
 
 /* About — portrait left (~1/3), large H2 + copy right, rotating badge.
-   PORTRAIT SLOT: /images/portrait.png (already exists in /public/images/). */
+   PORTRAIT: embedded cutout (studio backdrop removed). */
 export default function AboutSection() {
   return (
     <section id="about" className="py-24 sm:py-32">
       <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-4 relative">
           <div className="rounded-2xl overflow-hidden border border-[#262626]">
-            {/* PORTRAIT SLOT: replace /images/portrait.png with Humaira's
-                real photo when available; same filename, same crop. */}
-            <ImageSlot
-              src="/images/portrait.png"
-              file="portrait.png"
+            {/* Cutout portrait (studio backdrop removed) on black. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={PORTRAIT_CUTOUT_SRC}
               alt="Humaira Shaheen, Figma & Graphic Designer"
-              fill
-              className="aspect-[3/4] w-full"
-              imgClassName="object-cover object-top"
+              className="aspect-[3/4] w-full object-cover object-top"
             />
           </div>
           {/* Rotating circular text badge */}

@@ -11,6 +11,7 @@ import MetricsCards from "@/components/sections/MetricsCards";
 import LogoGrid from "@/components/sections/LogoGrid";
 import ImageSlot from "@/components/ui/ImageSlot";
 import ReaderModal from "@/components/ui/ReaderModal";
+import { PORTRAIT_CUTOUT_SRC } from "@/lib/portrait";
 import { projects, services } from "@/lib/data";
 
 /* /about — grid hero with rotating badge, About-Me split with a
@@ -118,13 +119,11 @@ export default function AboutPage() {
             <Reveal className="lg:col-span-5">
               <div className="relative max-w-sm mx-auto">
                 <div className="rounded-full overflow-hidden border border-[#262626] aspect-square">
-                  <ImageSlot
-                    src="/images/portrait.png"
-                    file="portrait.png"
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={PORTRAIT_CUTOUT_SRC}
                     alt="Humaira Shaheen, Figma & Graphic Designer"
-                    fill
-                    className="aspect-square w-full"
-                    imgClassName="object-cover object-top grayscale"
+                    className="aspect-square w-full object-cover object-top grayscale"
                   />
                 </div>
                 <p className="signature absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-3xl text-[#f5f5f5] bg-[#0e0e0e] px-4 py-1">
@@ -141,13 +140,11 @@ export default function AboutPage() {
             <Reveal className="lg:col-span-4">
               <div className="relative w-56 sm:w-64 mx-auto">
                 <div className="rounded-full overflow-hidden border border-[#262626] aspect-square">
-                  <ImageSlot
-                    src="/images/portrait.png"
-                    file="portrait.png"
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={PORTRAIT_CUTOUT_SRC}
                     alt="Humaira Shaheen, Figma & Graphic Designer"
-                    fill
-                    className="aspect-square w-full"
-                    imgClassName="object-cover object-top grayscale"
+                    className="aspect-square w-full object-cover object-top grayscale"
                   />
                 </div>
               </div>
