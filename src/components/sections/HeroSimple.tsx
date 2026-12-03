@@ -51,13 +51,13 @@ export default function HeroSimple() {
       ref={ref}
       className="relative overflow-hidden min-h-[100svh] flex flex-col bg-[#0e0e0e]"
     >
-      {/* Portrait behind the type, bigger, cropped at the bottom.
-          Centring lives on the outer wrapper so GSAP's scale transform
-          on the inner element cannot un-centre it. */}
+      {/* Portrait behind the type — BIGGER and fully shown: square,
+          width driven by viewport height so the whole head-to-shoulders
+          portrait fits inside 100svh, no bottom fade, no grid behind it. */}
       <div className="absolute inset-x-0 bottom-0 z-0 flex justify-center pointer-events-none">
         <div
           data-hero-portrait
-          className="w-[min(680px,92vw)] h-[70vh] overflow-hidden [mask-image:linear-gradient(to_bottom,black_85%,transparent)]"
+          className="w-[min(78vh,94vw)] aspect-square overflow-hidden"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -69,21 +69,10 @@ export default function HeroSimple() {
         </div>
       </div>
 
-      {/* Scroll cue: thin outlined circle with a centre dot, left edge */}
-      <div
-        data-hero-el
-        className="hidden md:flex absolute left-6 lg:left-10 top-[46%] z-20 items-center justify-center"
-        aria-hidden="true"
-      >
-        <span className="w-9 h-9 rounded-full border border-[#4a4a4a] flex items-center justify-center">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#f5f5f5]" />
-        </span>
-      </div>
-
       {/* Heading + subtext, centred over the portrait.
-          Content ≈ 336px + pt-24 (96px) + pb-40 (160px) ≈ 592px total,
+          Content ≈ 336px + pt-20 (80px) + pb-36 (144px) ≈ 560px total,
           so it fits inside 100svh even on a ~600px-tall viewport. */}
-      <div className="editorial-container relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-24 pb-40">
+      <div className="editorial-container relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-20 pb-36">
         <h1 className="font-light tracking-[-0.04em] leading-[1.04] text-[clamp(2.6rem,7vw,5.2rem)]">
           <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
             <span data-hero-line className="block">

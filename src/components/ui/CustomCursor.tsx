@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /* Custom cursor: a small white dot at the pointer plus a thin outlined
-   circle (~36px) that follows with a slight lag (requestAnimationFrame
-   lerp). It grows to ~64px and fills slightly over links, buttons and
+   circle (~40px) that follows with a slight lag (requestAnimationFrame
+   lerp). It grows to ~72px and fills slightly over links, buttons and
    [data-cursor] elements. Fine-pointer devices only — it never renders on
    touch devices, and it is pointer-events-none so it can never block a
    click. The native cursor is hidden only under (pointer: fine), see
@@ -53,15 +53,15 @@ export default function CustomCursor() {
         dot.style.opacity = visible ? "1" : "0";
       }
       if (ring) {
-        const scale = hovering ? 64 / 36 : 1;
+        const scale = hovering ? 72 / 40 : 1;
         ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${scale})`;
         ring.style.opacity = visible ? "1" : "0";
         ring.style.backgroundColor = hovering
-          ? "rgba(245, 245, 245, 0.12)"
+          ? "rgba(245, 245, 245, 0.14)"
           : "rgba(245, 245, 245, 0)";
         ring.style.borderColor = hovering
-          ? "rgba(245, 245, 245, 0.9)"
-          : "rgba(245, 245, 245, 0.7)";
+          ? "rgba(245, 245, 245, 1)"
+          : "rgba(245, 245, 245, 0.9)";
       }
       raf = requestAnimationFrame(loop);
     };

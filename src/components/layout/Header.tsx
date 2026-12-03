@@ -28,7 +28,7 @@ export default function Header({ onMenuToggle }: HeaderProps) {
       <div className="editorial-container flex items-center justify-between">
         <a href="/" className="flex items-center gap-3">
           {/* Real HS monogram logo (embedded data URI, see LogoMark). */}
-          <LogoMark className="h-10 w-auto" />
+          <LogoMark className="h-12 w-auto" />
           <span className="text-sm font-medium tracking-tight">
             Humaira Shaheen
           </span>
