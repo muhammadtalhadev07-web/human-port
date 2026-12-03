@@ -194,6 +194,138 @@ export const estimateSteps = [
   },
 ] as const;
 
+// ── Service detail blocks (Services page) — design-only deliverables ──
+export interface ServiceDetail {
+  number: string;
+  icon: "figma" | "pen" | "palette" | "image" | "package";
+  category: string;
+  title: string;
+  description: string;
+  deliverables: string[];
+}
+
+export const serviceDetails: ServiceDetail[] = [
+  {
+    number: "01",
+    icon: "figma",
+    category: "Figma UI/UX Design",
+    title: "Figma UI/UX Design",
+    description:
+      "Clean, organised Figma files your team can build from — screens, components and a design system that stays consistent as the product grows.",
+    deliverables: [
+      "Wireframes & user flows",
+      "High-fidelity UI screens",
+      "Design system & colour tokens",
+      "Reusable components & variants",
+      "Interactive prototypes",
+      "Responsive layouts",
+      "Developer handoff files",
+      "Usability & layout notes",
+    ],
+  },
+  {
+    number: "02",
+    icon: "pen",
+    category: "Graphic Design",
+    title: "Graphic Design",
+    description:
+      "Posters, brochures, business cards and print systems with careful typography and layout — design that reads clearly at a glance.",
+    deliverables: [
+      "Posters & flyers",
+      "Brochures & leaflets",
+      "Business cards & stationery",
+      "Social media templates",
+      "Presentation decks",
+      "Print-ready artwork",
+      "Layout & typography systems",
+      "File set for print & digital",
+    ],
+  },
+  {
+    number: "03",
+    icon: "palette",
+    category: "Branding & Logo Design",
+    title: "Branding & Logo Design",
+    description:
+      "Logomarks, colour and type systems, and brand guidelines that make a company easy to recognise — and easy to use everywhere.",
+    deliverables: [
+      "Primary & secondary logomarks",
+      "Colour palette & type system",
+      "Logo variations & lockups",
+      "Brand guidelines document",
+      "Brand book (PDF)",
+      "Icon & monogram set",
+      "Business card & letterhead",
+      "Social profile kit",
+    ],
+  },
+  {
+    number: "04",
+    icon: "image",
+    category: "Illustration",
+    title: "Illustration",
+    description:
+      "Custom illustrations, icons and mascot art that give a brand a warm, human voice — drawn to match the identity, not borrowed from stock.",
+    deliverables: [
+      "Custom illustrations",
+      "Icon sets",
+      "Mascot & character art",
+      "Spot illustrations",
+      "Pattern & texture work",
+      "Editorial illustrations",
+      "SVG & PNG file sets",
+      "Illustration style guide",
+    ],
+  },
+  {
+    number: "05",
+    icon: "package",
+    category: "Packaging",
+    title: "Packaging",
+    description:
+      "Packaging dielines, labels and social media kits that keep a brand consistent from the shelf to the feed — and ready for the printer.",
+    deliverables: [
+      "Packaging dielines",
+      "Labels & sleeves",
+      "Boxes, bags & tins",
+      "Shelf & display design",
+      "Print-ready artwork",
+      "Mockups for review",
+      "Social media kit",
+      "Printer-ready file set",
+    ],
+  },
+];
+
+// ── FAQ (Services page) — about Humaira's design work ──
+export const faqs = [
+  {
+    question: "How does a project start?",
+    answer:
+      "With a short conversation — a call or a message about your brand, what you need, and when you need it. After that I send a clear plan with the scope, the timeline and the price, so you know everything before any design starts.",
+  },
+  {
+    question: "How long does a logo or brand identity take?",
+    answer:
+      "A logo on its own usually takes one to two weeks. A full brand identity — logo, colours, type and a brand book — usually takes three to four weeks, depending on how many rounds of feedback we do together.",
+  },
+  {
+    question: "What files do I receive at the end?",
+    answer:
+      "Everything you need to use the brand: the Figma source files, logos as SVG, PNG and PDF, print-ready artwork, and a brand book that explains the colours, type and rules. The files are organised and labelled, so anyone on your team can find what they need.",
+  },
+  {
+    question: "How many revisions are included?",
+    answer:
+      "Two rounds of revisions are included in every project. We review the work together after each round, and I adjust the design based on your notes. Extra rounds are possible — we agree on them before the work starts.",
+  },
+  {
+    question: "How much does a project cost?",
+    answer:
+      "It depends on the scope — a single logo costs less than a full identity with packaging. After our first conversation I send a fixed quote, so there are no surprises later. A small deposit starts the work, and the rest is due when the final files are delivered.",
+  },
+] as const;
+
 // ── Testimonials — fictional quotes only ──
 export const testimonials = [
   {

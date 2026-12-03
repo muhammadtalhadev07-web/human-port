@@ -71,7 +71,7 @@ export default function Marquee({ items, variant = "small" }: MarqueeProps) {
           <span className="text-sm font-light tracking-wide text-[#f5f5f5]">
             {item}
           </span>
-          <span className="text-[#a8a8a8] text-xs">•</span>
+          <span className="text-[#a8a8a8] text-xs">✦</span>
         </span>
       ))}
     </span>

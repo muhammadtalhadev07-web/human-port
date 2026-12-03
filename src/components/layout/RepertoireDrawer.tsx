@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 interface RepertoireDrawerProps {
   isOpen: boolean;
@@ -9,19 +10,22 @@ interface RepertoireDrawerProps {
 
 /* Full-screen mobile overlay menu.
    HS logo top left, X top right, large centred links in order:
-   Resume, Projects, About, Services, Contact — staggered rise-in. */
+   Resume, Projects, About, Services, Contact — staggered rise-in.
+   The current page's link is white; the others are grey. */
 const links = [
   { label: "Resume", href: "/resume" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function RepertoireDrawer({
   isOpen,
   onClose,
 }: RepertoireDrawerProps) {
+  const pathname = usePathname();
+
   return (
     <div
       className={`fixed inset-0 z-[100] bg-[#0e0e0e] overflow-y-auto flex flex-col p-6 sm:p-10 ${
@@ -30,7 +34,7 @@ export default function RepertoireDrawer({
       aria-hidden={!isOpen}
     >
       <div className="flex items-center justify-between">
-        <a href="#top" onClick={onClose} className="flex items-center gap-3">
+        <a href="/" onClick={onClose} className="flex items-center gap-3">
           <span className="w-9 h-9 rounded-full border border-[#333333] flex items-center justify-center text-sm font-medium tracking-tight">
             HS
           </span>
@@ -53,7 +57,11 @@ export default function RepertoireDrawer({
             key={link.label}
             href={link.href}
             onClick={onClose}
-            className="menu-link py-3 text-4xl sm:text-5xl font-light tracking-tight text-[#f5f5f5] hover:text-white transition-colors"
+            className={`menu-link py-3 text-4xl sm:text-5xl font-light tracking-tight transition-colors ${
+              pathname === link.href
+                ? "text-[#f5f5f5]"
+                : "text-[#5c5c5c] hover:text-[#a8a8a8]"
+            }`}
             style={{ transitionDelay: `${120 + i * 70}ms` }}
           >
             {link.label}
