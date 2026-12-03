@@ -219,40 +219,6 @@ h1, h2, h3, h4, .font-heading {
   transform: translateY(0);
 }
 
-/* ── Custom cursor (dot + following ring, fine pointers only) ── */
-.custom-cursor-dot,
-.custom-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  border-radius: 9999px;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.custom-cursor-dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  background: #f5f5f5;
-  z-index: 9999;
-}
-.custom-cursor-ring {
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border: 2px solid #f5f5f5;
-  z-index: 9998;
-}
-@media (pointer: fine) {
-  body,
-  a,
-  button,
-  [data-cursor] {
-    cursor: none;
-  }
-}
-
 /* ── Rotating circular badge ── */
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
