@@ -1,39 +1,21 @@
 @import "tailwindcss";
 
-/* ── Warm Editorial Studio Tokens (Dark Default, Light via .light-mode) ──
-   Dark: deep ink #101210, cream text, coral #FF5C38, violet #8B7CFF,
-   lime #D8FF3E, emerald #00D68F. Light: warm paper #FFF7E8, ink #16130E. */
+/* ── Sosa-style system: dark only, monochrome, Inter Tight everywhere ──
+   Background #0E0E0E, card #171717, borders #262626, text #F5F5F5,
+   muted #A8A8A8. No saturated accent colour. */
 :root {
-  --bg: #101210;
-  --surface: #1A1D1A;
-  --panel: #222622;
-  --border: #333833;
-  --cream: #FFF6E9;
-  --muted: #A8AFA4;
-  --lime: #D8FF3E;
-  --emerald: #00D68F;
-  --warm: #FF5C38;
-  --coral: #FF5C38;
-  --violet: #8B7CFF;
-  --card-grad-start: #1C201C;
-  --card-grad-end: #101210;
+  --bg: #0e0e0e;
+  --surface: #171717;
+  --panel: #1a1a1a;
+  --border: #262626;
+  --border-strong: #333333;
+  --cream: #f5f5f5;
+  --muted: #a8a8a8;
+  --card-grad-start: #171717;
+  --card-grad-end: #0e0e0e;
 }
 
-html.light-mode {
-  --bg: #FFF7E8;
-  --surface: #FFFFFF;
-  --panel: #F3EAD6;
-  --border: #E3D6BC;
-  --cream: #16130E;
-  --muted: #6B6252;
-  --lime: #9DBB12;
-  --emerald: #008A5C;
-  --warm: #E8481F;
-  --coral: #E8481F;
-  --violet: #5B4BD6;
-  --card-grad-start: #FFFFFF;
-  --card-grad-end: #F7EDDA;
-}
+/* Dark-only: no light-mode overrides. ThemeProvider forces dark. */
 
 /* ── Tailwind v4 Theme Extension ── */
 @theme {
@@ -43,120 +25,90 @@ html.light-mode {
   --color-hovs-border: var(--border);
   --color-hovs-cream: var(--cream);
   --color-hovs-muted: var(--muted);
-  --color-hovs-lime: var(--lime);
-  --color-hovs-emerald: var(--emerald);
-  --color-hovs-warm: var(--warm);
-  --color-hovs-coral: var(--coral);
-  --color-hovs-violet: var(--violet);
+  /* Kept as neutral aliases so any legacy class stays monochrome. */
+  --color-hovs-lime: #f5f5f5;
+  --color-hovs-emerald: #f5f5f5;
+  --color-hovs-warm: #f5f5f5;
+  --color-hovs-coral: #f5f5f5;
+  --color-hovs-violet: #f5f5f5;
 }
 
 @theme inline {
-  --font-nehomi: var(--font-nehomi);
-  --font-menutal: var(--font-menutal);
-  --font-mono: var(--font-mono);
+  --font-sosa: var(--font-sosa);
 }
 
-/* ── Base Reset ── */
+/* ── Base ── */
 * {
   box-sizing: border-box;
-}
-
-@media (min-width: 1025px) {
-  * { cursor: none; }
 }
 
 body {
   background-color: var(--bg);
   color: var(--cream);
-  font-family: var(--font-menutal), "Inter", system-ui, sans-serif;
+  font-family: var(--font-sosa), "Inter Tight", system-ui, sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-nehomi), "Space Grotesk", sans-serif;
-  letter-spacing: -0.03em;
+  font-family: var(--font-sosa), "Inter Tight", system-ui, sans-serif;
+  letter-spacing: -0.04em;
 }
 
 ::selection {
-  background-color: var(--coral);
-  color: #FFF6E9;
+  background-color: #f5f5f5;
+  color: #0e0e0e;
 }
 
-/* ── Fluid Typography Scale ── */
+/* ── Fluid Typography Scale (Inter Tight, light headings) ── */
 .hero-display {
-  font-size: clamp(2.5rem, 6vw, 6.2rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.75rem, 6.5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 300;
 }
 
 .section-heading {
-  font-size: clamp(1.85rem, 3.6vw, 3.5rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 300;
 }
 
 .editorial-lead {
-  font-size: clamp(1.35rem, 2.3vw, 2.25rem);
-  line-height: 1.25;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.35;
+  font-weight: 300;
 }
 
-/* ── 12-Column Swiss Container ── */
+.eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ── Centred container, wide gutters ── */
 .editorial-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(1.25rem, 4vw, 4rem);
-  padding-right: clamp(1.25rem, 4vw, 4rem);
+  padding-left: clamp(1.25rem, 5vw, 3rem);
+  padding-right: clamp(1.25rem, 5vw, 3rem);
 }
 
-/* ── Warm Paper Grain Overlay ── */
-.film-grain {
-  background-image: radial-gradient(rgba(255, 92, 56, 0.05) 1px, transparent 0);
-  background-size: 32px 32px;
+/* ── Faint hero grid lines ── */
+.hero-grid-bg {
+  background-size: 72px 72px;
+  background-image:
+    linear-gradient(to right, rgba(245, 245, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 245, 245, 0.045) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 30%, transparent 100%);
 }
 
-/* ── Hero Backdrop: soft gradient blobs + dotted Figma grid ── */
-.hero-backdrop {
-  background:
-    radial-gradient(ellipse 55% 45% at 18% 20%, rgba(255, 92, 56, 0.20) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 42% at 84% 18%, rgba(139, 124, 255, 0.22) 0%, transparent 65%),
-    radial-gradient(ellipse 45% 40% at 70% 88%, rgba(216, 255, 62, 0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 36% at 22% 85%, rgba(0, 214, 143, 0.12) 0%, transparent 65%);
-}
-html.light-mode .hero-backdrop {
-  background:
-    radial-gradient(ellipse 55% 45% at 18% 20%, rgba(255, 92, 56, 0.16) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 42% at 84% 18%, rgba(91, 75, 214, 0.16) 0%, transparent 65%),
-    radial-gradient(ellipse 45% 40% at 70% 88%, rgba(157, 187, 18, 0.20) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 36% at 22% 85%, rgba(0, 138, 92, 0.12) 0%, transparent 65%);
-}
-.hero-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  pointer-events: none;
-  will-change: transform;
-}
-.hero-dot-grid {
-  background-image: radial-gradient(rgba(255, 246, 233, 0.16) 1.2px, transparent 1.2px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 78%);
-}
-html.light-mode .hero-dot-grid {
-  background-image: radial-gradient(rgba(22, 19, 14, 0.14) 1.2px, transparent 1.2px);
-}
-@keyframes blobDrift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(36px, -28px) scale(1.12); }
-}
-.hero-blob-drift { animation: blobDrift 12s ease-in-out infinite; }
-.hero-blob-drift-slow { animation: blobDrift 17s ease-in-out infinite reverse; }
-
-/* ── Ticker Animations ── */
+/* ── Marquee ── */
 @keyframes ticker {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
@@ -165,98 +117,50 @@ html.light-mode .hero-dot-grid {
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: ticker 34s linear infinite;
+  animation: ticker 36s linear infinite;
 }
 .animate-ticker:hover {
   animation-play-state: paused;
 }
 
-@keyframes tickerReverse {
-  0% { transform: translate3d(-50%, 0, 0); }
-  100% { transform: translate3d(0, 0, 0); }
-}
-
-.animate-ticker-reverse {
-  display: flex;
-  width: max-content;
-  animation: tickerReverse 45s linear infinite;
-}
-.animate-ticker-reverse:hover {
-  animation-play-state: paused;
-}
-
-/* ── Floating Badge Animations ── */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(1.5deg); }
-}
-@keyframes floatReverse {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(12px) rotate(-1.5deg); }
-}
-
-.float-badge-1 { animation: floatSlow 6s ease-in-out infinite; }
-.float-badge-2 { animation: floatReverse 7.5s ease-in-out infinite; }
-.float-badge-3 { animation: floatSlow 8.5s ease-in-out infinite 1s; }
-.float-badge-4 { animation: floatReverse 6.8s ease-in-out infinite 0.5s; }
-
-/* ── Rotating Seal ── */
+/* ── Rotating circular badge ── */
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 .spin-seal { animation: spinSlow 18s linear infinite; }
 
-/* ── Interactive Card ── */
-.interactive-card {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.35s ease,
-              box-shadow 0.35s ease;
+/* ── Simple flat card ── */
+.flat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.3s ease;
 }
-.interactive-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -12px rgba(255, 92, 56, 0.18);
-}
-html.light-mode .interactive-card:hover {
-  box-shadow: 0 24px 48px -16px rgba(22, 19, 14, 0.28);
+.flat-card:hover {
+  border-color: var(--border-strong);
 }
 
-/* ── Hero Grid Background (legacy, kept for other sections) ── */
-.hero-grid-bg {
-  background-size: 56px 56px;
-  background-image:
-    linear-gradient(to right, rgba(139, 124, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 124, 255, 0.08) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+/* ── Pill outline button ── */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 9999px;
+  border: 1px solid #4a4a4a;
+  color: #f5f5f5;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
-
-/* ── Gallery Scrollbar ── */
-.gallery-track {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  scroll-behavior: smooth;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.gallery-track::-webkit-scrollbar {
-  display: none;
-}
-
-/* ── Slide Progress Bar ── */
-.slide-progress-fill {
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--coral), var(--violet), var(--lime));
-  transition: width 0.1s linear;
-}
-
-/* ── Sticky Stack Cards ── */
-.stack-card {
-  position: sticky;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.6s ease,
-              opacity 0.6s ease;
-  will-change: transform, filter;
+.btn-outline:hover {
+  background-color: #f5f5f5;
+  border-color: #f5f5f5;
+  color: #0e0e0e;
 }
 
 /* ── Repertoire Drawer ── */
@@ -280,70 +184,7 @@ html.light-mode .interactive-card:hover {
               visibility 0.65s;
 }
 
-/* ── Aura Pulse ── */
-@keyframes pulseAura {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
-  50% { transform: translate(30px, -25px) scale(1.15); opacity: 0.6; }
-}
-.hero-aura { animation: pulseAura 10s ease-in-out infinite; }
-
-/* ── Light Mode Overrides ── */
-html.light-mode .bg-hovs-lime {
-  color: #16130E !important;
-}
-html.light-mode .theme-pill-lime {
-  background-color: #16130E !important;
-  color: #D8FF3E !important;
-}
-html.light-mode .hero-adaptive-slide {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F7EDDA 100%) !important;
-}
-html.light-mode .portrait-inner-box {
-  background-color: #FFF7E8 !important;
-}
-html.light-mode .interactive-card,
-html.light-mode .glow-border-hover:hover {
-  box-shadow: 0 18px 40px -18px rgba(22, 19, 14, 0.25);
-}
-
-/* ── Shimmer Gradient Animation ── */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.text-shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--cream) 0%,
-    var(--coral) 25%,
-    var(--violet) 50%,
-    var(--lime) 75%,
-    var(--cream) 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 6s linear infinite;
-}
-
-/* ── Smooth Scale-in for Cards ── */
-@keyframes scaleIn {
-  from { transform: scale(0.95); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-/* ── Glow Border Hover ── */
-.glow-border-hover {
-  transition: box-shadow 0.4s ease, border-color 0.4s ease;
-}
-.glow-border-hover:hover {
-  box-shadow: 0 0 30px rgba(255, 92, 56, 0.12), 0 0 60px rgba(139, 124, 255, 0.08);
-}
-
 /* ── Custom Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--coral); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }

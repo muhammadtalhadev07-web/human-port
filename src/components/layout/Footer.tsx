@@ -1,236 +1,68 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
-import { gsap } from "@/lib/gsap";
-
-const socialLinks = [
-  { label: "Behance", abbr: "Be", href: "#" },
-  { label: "Dribbble", abbr: "Dr", href: "#" },
-  { label: "Instagram", abbr: "Ig", href: "#" },
-  { label: "LinkedIn", abbr: "Li", href: "#" },
-];
+import { useEffect, useState } from "react";
 
 const navLinks = [
-  { label: "Services", href: "#services-bento" },
-  { label: "Projects", href: "#work-01" },
-  { label: "Experience", href: "#experience-praxis" },
-  { label: "Process", href: "#process-workflow" },
-  { label: "Reviews", href: "#client-reviews" },
+  { label: "Home", href: "#top" },
+  { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+
+const socialLinks = [
+  { label: "Behance", href: "#" },
+  { label: "Instagram", href: "#" },
+  { label: "LinkedIn", href: "#" },
 ];
 
 export default function Footer() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const footerRef = useRef<HTMLElement>(null);
-  const mouseXRef = useRef(0.5);
-  const [copied, setCopied] = useState(false);
-  const [year, setYear] = useState(2024);
-
-  useEffect(() => { setYear(new Date().getFullYear()); }, []);
+  const [year, setYear] = useState(2026);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let w = 0;
-    let h = 0;
-    let tick = 0;
-    let animId: number;
-
-    function resize() {
-      const parent = canvas!.parentElement;
-      if (!parent) return;
-      const rect = parent.getBoundingClientRect();
-      w = canvas!.width = rect.width;
-      h = canvas!.height = rect.height;
-    }
-
-    function draw() {
-      tick += 0.012;
-      ctx!.clearRect(0, 0, w, h);
-
-      const isLight = document.documentElement.classList.contains("light-mode");
-      const horizonY = h * 0.22;
-      const vanishX = w * (0.5 + (mouseXRef.current - 0.5) * 0.18);
-
-      const coreRadius = 55 + Math.sin(tick * 2.5) * 18;
-      const coreGrad = ctx!.createRadialGradient(vanishX, horizonY, 2, vanishX, horizonY, coreRadius);
-      if (isLight) {
-        coreGrad.addColorStop(0, "rgba(232, 72, 31, 0.5)");
-        coreGrad.addColorStop(0.5, "rgba(91, 75, 214, 0.18)");
-        coreGrad.addColorStop(1, "rgba(232, 72, 31, 0)");
-      } else {
-        coreGrad.addColorStop(0, "rgba(255, 92, 56, 0.7)");
-        coreGrad.addColorStop(0.4, "rgba(139, 124, 255, 0.35)");
-        coreGrad.addColorStop(1, "rgba(16, 18, 16, 0)");
-      }
-      ctx!.fillStyle = coreGrad;
-      ctx!.fillRect(0, 0, w, h);
-
-      const numLines = 24;
-      for (let i = -numLines; i <= numLines; i++) {
-        const bottomX = vanishX + (i / numLines) * (w * 1.6);
-        ctx!.beginPath();
-        ctx!.moveTo(vanishX, horizonY);
-        ctx!.lineTo(bottomX, h);
-        ctx!.strokeStyle = isLight ? "rgba(232, 72, 31, 0.12)" : "rgba(139, 124, 255, 0.14)";
-        ctx!.lineWidth = i === 0 ? 1.5 : 0.8;
-        ctx!.stroke();
-      }
-
-      const planes = 10;
-      for (let p = 0; p < planes; p++) {
-        const norm = (p + ((tick * 1.2) % 1)) / planes;
-        const py = horizonY + Math.pow(norm, 2.2) * (h - horizonY);
-        const alpha = norm * (isLight ? 0.22 : 0.3);
-        ctx!.beginPath();
-        ctx!.moveTo(0, py);
-        ctx!.lineTo(w, py);
-        ctx!.strokeStyle = isLight ? `rgba(22, 19, 14, ${alpha})` : `rgba(255, 92, 56, ${alpha})`;
-        ctx!.lineWidth = 0.8;
-        ctx!.stroke();
-      }
-
-      animId = requestAnimationFrame(draw);
-    }
-
-    resize();
-    draw();
-    window.addEventListener("resize", resize);
-    return () => { window.removeEventListener("resize", resize); cancelAnimationFrame(animId); };
-  }, []);
-
-  useEffect(() => {
-    const footer = footerRef.current;
-    if (!footer) return;
-    const handler = (e: MouseEvent) => {
-      const rect = footer.getBoundingClientRect();
-      mouseXRef.current = (e.clientX - rect.left) / Math.max(1, rect.width);
-    };
-    footer.addEventListener("mousemove", handler);
-    return () => footer.removeEventListener("mousemove", handler);
-  }, []);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.set("[data-footer-label]", { y: 16, opacity: 0 });
-      gsap.set("[data-footer-heading]", { y: 40, opacity: 0 });
-      gsap.set("[data-footer-desc]", { y: 20, opacity: 0 });
-      gsap.set("[data-footer-cta]", { y: 20, opacity: 0, scale: 0.96 });
-      gsap.set("[data-footer-email]", { y: 14, opacity: 0 });
-      gsap.set("[data-footer-link]", { y: 12, opacity: 0 });
-      gsap.set("[data-footer-social]", { y: 10, opacity: 0, scale: 0.9 });
-      gsap.set("[data-footer-bottom]", { opacity: 0 });
-
-      const trigger = footerRef.current;
-      gsap.to("[data-footer-label]", { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger, start: "top 88%" } });
-      gsap.to("[data-footer-heading]", { y: 0, opacity: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger, start: "top 85%" } });
-      gsap.to("[data-footer-desc]", { y: 0, opacity: 1, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger, start: "top 80%" } });
-      gsap.to("[data-footer-cta]", { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.4)", scrollTrigger: { trigger, start: "top 75%" } });
-      gsap.to("[data-footer-email]", { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", scrollTrigger: { trigger, start: "top 70%" } });
-      gsap.to("[data-footer-link]", { y: 0, opacity: 1, stagger: 0.05, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger, start: "top 62%" } });
-      gsap.to("[data-footer-social]", { y: 0, opacity: 1, scale: 1, stagger: 0.06, duration: 0.5, ease: "back.out(1.6)", scrollTrigger: { trigger, start: "top 55%" } });
-      gsap.to("[data-footer-bottom]", { opacity: 1, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger, start: "top 45%" } });
-    }, footerRef);
-    return () => ctx.revert();
-  }, []);
-
-  const copyEmail = useCallback(() => {
-    navigator.clipboard.writeText("hello@humairashaheen.design").then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    });
+    setYear(new Date().getFullYear());
   }, []);
 
   return (
-    <footer id="footer-house" ref={footerRef} className="relative pt-24 sm:pt-32 pb-16 border-t border-hovs-border overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <canvas ref={canvasRef} className="w-full h-full" />
-      </div>
+    <footer id="contact" className="border-t border-[#262626] pt-24 pb-10">
+      <div className="editorial-container text-center">
+        {/* LOGO SLOT: centred "HS" monogram — replace with a logo image
+            file (e.g. /images/logo.png) when Humaira supplies one. */}
+        <div className="mx-auto w-14 h-14 rounded-full border border-[#333333] flex items-center justify-center text-lg font-medium">
+          HS
+        </div>
 
-      <div className="editorial-container relative z-10">
-        {/* CTA section */}
-        <div className="max-w-4xl mx-auto text-center pb-14 sm:pb-20">
-          <span data-footer-label className="inline-flex items-center gap-3 text-[11px] font-menutal uppercase tracking-[0.22em] text-hovs-emerald mb-6">
-            <span className="w-8 h-px bg-hovs-emerald" />
-            Let&apos;s collaborate
-            <span className="w-8 h-px bg-hovs-emerald" />
-          </span>
+        <p className="eyebrow mt-8">Have a brand in mind?</p>
+        <h2 className="section-heading mt-4">Let&apos;s Connect</h2>
+        <p className="text-[#a8a8a8] text-base leading-relaxed max-w-md mx-auto mt-4">
+          Tell me about your brand — logo, packaging, or a full Figma design
+          system. I&apos;ll reply with the next steps.
+        </p>
 
-          <h2 data-footer-heading className="font-nehomi hero-display font-bold text-hovs-cream leading-none">
-            Ready to build<br />
-            <span className="text-shimmer">something great?</span>
-          </h2>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="mailto:hello@humairashaheen.design" className="btn-outline">
+            hello@humairashaheen.design
+          </a>
+        </div>
 
-          <p data-footer-desc className="font-menutal text-sm sm:text-base text-hovs-muted leading-relaxed mt-6 max-w-lg mx-auto">
-            From logos and Figma design systems to packaging and print &mdash; let&apos;s turn your idea into a brand people remember.
-          </p>
-
-          <div data-footer-cta className="mt-10 flex flex-wrap justify-center gap-3">
-            <button
-              onClick={copyEmail}
-              className="theme-pill-lime group px-8 py-4 rounded-full bg-hovs-coral text-white font-nehomi font-bold text-sm uppercase tracking-wider hover:scale-[1.03] active:scale-[0.97] transition-transform duration-300 shadow-[0_0_60px_rgba(255,92,56,0.25)] flex items-center gap-3"
-            >
-              <span>{copied ? "Copied!" : "Copy Email"}</span>
-              <svg className="w-4 h-4 group-hover:rotate-45 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-              </svg>
-            </button>
-            <a
-              href="mailto:hello@humairashaheen.design"
-              className="group px-8 py-4 rounded-full bg-hovs-surface/70 border border-hovs-border/60 hover:border-hovs-emerald/60 text-hovs-cream font-menutal text-sm transition-all duration-300 backdrop-blur-xl flex items-center gap-3"
-            >
-              <span>Send a Message</span>
-              <svg className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-              </svg>
+        <nav className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.18em] text-[#a8a8a8]">
+          {navLinks.map((link) => (
+            <a key={link.label} href={link.href} className="hover:text-[#f5f5f5] transition-colors">
+              {link.label}
             </a>
-          </div>
+          ))}
+        </nav>
 
-          <div data-footer-email className="mt-8 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-hovs-surface/50 border border-hovs-border/40 backdrop-blur-xl">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hovs-emerald opacity-50" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-hovs-emerald" />
-            </span>
-            <span className="font-menutal text-xs text-hovs-muted tracking-wider">hello@humairashaheen.design</span>
-          </div>
+        <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-[0.18em] text-[#a8a8a8]">
+          {socialLinks.map((s) => (
+            <a key={s.label} href={s.href} className="hover:text-[#f5f5f5] transition-colors">
+              {s.label}
+            </a>
+          ))}
         </div>
 
-        {/* Navigation + Social row */}
-        <div className="border-t border-hovs-border/40 pt-10 pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            {navLinks.map((link) => (
-              <a key={link.label} data-footer-link href={link.href} className="text-xs font-menutal text-hovs-muted hover:text-hovs-emerald transition-colors uppercase tracking-widest">
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            {socialLinks.map((s) => (
-              <a
-                key={s.label}
-                data-footer-social
-                href={s.href}
-                aria-label={s.label}
-                className="w-9 h-9 rounded-xl bg-hovs-surface border border-hovs-border/60 hover:border-hovs-emerald/60 flex items-center justify-center font-nehomi font-black text-xs text-hovs-muted hover:text-hovs-emerald transition-all duration-300"
-              >
-                {s.abbr}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div
-          data-footer-bottom
-          className="pt-6 border-t border-hovs-border/30 flex flex-wrap items-center justify-between gap-4 text-[10px] font-menutal text-hovs-muted/50 uppercase tracking-[0.2em]"
-        >
-          <span className="text-hovs-cream/70 font-semibold tracking-wider">&#10019; HUMAIRA SHAHEEN</span>
-          <span className="text-hovs-muted/40">Figma &bull; Graphic &bull; Branding</span>
-          <span>&copy; {year} All rights reserved</span>
-        </div>
+        <p className="mt-12 text-xs text-[#a8a8a8]/70">
+          © {year} Humaira Shaheen — Figma &amp; Graphic Designer. All rights reserved.
+        </p>
       </div>
     </footer>
   );

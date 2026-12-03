@@ -1,19 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { CursorProvider } from "@/components/ui/CustomCursor";
 import Header from "@/components/layout/Header";
 import RepertoireDrawer from "@/components/layout/RepertoireDrawer";
 import ReaderModal from "@/components/ui/ReaderModal";
-import HeroSection from "@/components/sections/HeroSection";
-import TickerBanner from "@/components/sections/TickerBanner";
-import BioManifesto from "@/components/sections/BioManifesto";
-import ServicesBento from "@/components/sections/ServicesBento";
-import ProjectShowcase from "@/components/sections/ProjectShowcase";
-import ExperiencePraxis from "@/components/sections/ExperiencePraxis";
-import ProcessWorkflow from "@/components/sections/ProcessWorkflow";
-import ClientReviews from "@/components/sections/ClientReviews";
-import ArtifactsArchive from "@/components/sections/ArtifactsArchive";
+import HeroSimple from "@/components/sections/HeroSimple";
+import Marquee from "@/components/sections/Marquee";
+import AboutSection from "@/components/sections/AboutSection";
+import ServicesList from "@/components/sections/ServicesList";
+import MetricsCards from "@/components/sections/MetricsCards";
+import ConnectBanner from "@/components/sections/ConnectBanner";
+import LogoGrid from "@/components/sections/LogoGrid";
+import LatestProjects from "@/components/sections/LatestProjects";
 import Footer from "@/components/layout/Footer";
 
 export default function Home() {
@@ -29,23 +27,45 @@ export default function Home() {
   };
 
   return (
-    <CursorProvider>
+    <div id="top" className="bg-[#0e0e0e] text-[#f5f5f5] min-h-screen">
       <RepertoireDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <Header onMenuToggle={toggleMenu} />
 
-      <HeroSection />
-      <TickerBanner />
-      <BioManifesto />
+      <main>
+        <HeroSimple />
 
-      <ServicesBento />
+        <Marquee
+          items={[
+            "Figma UI/UX",
+            "Logo Design",
+            "Brand Identity",
+            "Packaging",
+            "Print",
+            "Social Media",
+          ]}
+        />
 
-      <main className="space-y-28 sm:space-y-36 py-16">
-        <ProjectShowcase onOpenCase={openCase} />
-        <ExperiencePraxis />
-        <ProcessWorkflow />
-        <ClientReviews />
-        <ArtifactsArchive />
+        <AboutSection />
+
+        <ServicesList />
+
+        <MetricsCards />
+
+        <Marquee
+          items={[
+            "Let's Connect",
+            "Start a Project",
+            "Let's Connect",
+            "Work Together",
+          ]}
+        />
+
+        <ConnectBanner />
+
+        <LogoGrid />
+
+        <LatestProjects onOpenCase={openCase} />
       </main>
 
       <Footer />
@@ -55,6 +75,6 @@ export default function Home() {
         onClose={() => setModalOpen(false)}
         projectIndex={modalIndex}
       />
-    </CursorProvider>
+    </div>
   );
 }

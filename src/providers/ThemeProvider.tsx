@@ -3,12 +3,13 @@
 import {
   createContext,
   useContext,
-  useState,
   useEffect,
-  useCallback,
   type ReactNode,
 } from "react";
 
+/* Dark-only site: the theme toggle is removed. This provider exists only
+   so existing imports keep working; it always reports dark and never
+   adds a light-mode class. */
 type ThemeContextType = {
   isLight: boolean;
   toggleTheme: () => void;
@@ -24,32 +25,13 @@ export function useTheme() {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [isLight, setIsLight] = useState(false);
-
   useEffect(() => {
-    const stored = localStorage.getItem("hovs-theme");
-    if (stored === "light") {
-      setIsLight(true);
-      document.documentElement.classList.add("light-mode");
-    }
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setIsLight((prev) => {
-      const next = !prev;
-      if (next) {
-        document.documentElement.classList.add("light-mode");
-        localStorage.setItem("hovs-theme", "light");
-      } else {
-        document.documentElement.classList.remove("light-mode");
-        localStorage.setItem("hovs-theme", "dark");
-      }
-      return next;
-    });
+    document.documentElement.classList.remove("light-mode");
+    localStorage.removeItem("hovs-theme");
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ isLight, toggleTheme }}>
+    <ThemeContext.Provider value={{ isLight: false, toggleTheme: () => {} }}>
       {children}
     </ThemeContext.Provider>
   );

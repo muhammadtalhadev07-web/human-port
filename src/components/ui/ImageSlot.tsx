@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 interface ImageSlotProps {
-  /** Pass the real path once you drop the file into /public/images/ e.g. "/images/portrait.jpg" */
+  /** Pass the real path once you drop the file into /public/images/ e.g. "/images/noor.jpg" */
   src?: string;
   alt: string;
   /** Filename shown in the placeholder label */
@@ -54,23 +54,22 @@ export default function ImageSlot({
     );
   }
 
-  /* ── Styled placeholder shown until a real image is provided ── */
+  /* ── Styled placeholder shown until a real image is provided ──
+     Drop the file into /public/images/<file> and pass src={`/images/<file>`}. */
   return (
     <div
-      className={`relative overflow-hidden flex flex-col items-center justify-center gap-2 bg-hovs-bg border-2 border-dashed border-hovs-emerald/25 ${className}`}
+      className={`relative overflow-hidden flex flex-col items-center justify-center gap-2 bg-[#171717] border border-dashed border-[#333333] ${className}`}
     >
-      {/* subtle grid */}
       <div
-        className="absolute inset-0 opacity-[0.035]"
+        className="absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #00D68F 1px, transparent 1px), linear-gradient(to bottom, #00D68F 1px, transparent 1px)",
+            "linear-gradient(to right, #f5f5f5 1px, transparent 1px), linear-gradient(to bottom, #f5f5f5 1px, transparent 1px)",
           backgroundSize: "18px 18px",
         }}
       />
-      {/* photo icon */}
       <svg
-        className="w-7 h-7 text-hovs-emerald/35 relative z-10 shrink-0"
+        className="w-7 h-7 text-[#f5f5f5]/40 relative z-10 shrink-0"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -80,15 +79,14 @@ export default function ImageSlot({
         <circle cx="8.5" cy="8.5" r="1.5" />
         <polyline points="21 15 16 10 5 21" />
       </svg>
-      {/* label */}
       <div className="relative z-10 text-center px-3 space-y-0.5">
-        <span className="block text-[9px] font-menutal text-hovs-emerald/60 uppercase tracking-[0.18em]">
+        <span className="block text-[9px] text-[#a8a8a8] uppercase tracking-[0.18em]">
           Add Image Here
         </span>
-        <span className="block text-[11px] font-menutal text-hovs-cream/75 font-semibold leading-tight">
+        <span className="block text-[11px] text-[#f5f5f5] font-medium leading-tight">
           {file}
         </span>
-        <span className="block text-[9px] font-menutal text-hovs-muted/40">
+        <span className="block text-[9px] text-[#a8a8a8]/60">
           → /public/images/
         </span>
       </div>
