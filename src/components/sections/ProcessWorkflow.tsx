@@ -24,19 +24,19 @@ const steps = [
   },
   {
     num: "STEP 03",
-    label: "APP & WEB CODE",
-    title: "Full-Stack Development",
-    desc: "Translating designs into clean React, Next.js, and React Native/Flutter code with silky 60fps animations.",
-    deliverable: "Production Repo",
+    label: "LOGO & BRAND CRAFT",
+    title: "Logo & Brand Craft",
+    desc: "Drawing the logomark on a grid, building the identity system, packaging dielines and print artwork.",
+    deliverable: "Logo & Brand Kit",
     deliverableColor: "text-hovs-warm",
     accentColor: "text-hovs-warm",
   },
   {
     num: "STEP 04",
-    label: "LAUNCH & SCALE",
-    title: "QA, Polish & Global Launch",
-    desc: "Performance optimization, App Store & Play Store deployment, and continuous design system scaling.",
-    deliverable: "Live Product ↗",
+    label: "LAUNCH & GUIDELINES",
+    title: "Final Files & Brand Book",
+    desc: "Polishing every file, writing the brand guidelines, and handing over print-ready artwork and Figma files.",
+    deliverable: "Brand Book ↗",
     deliverableColor: "text-hovs-emerald",
     accentColor: "text-hovs-emerald",
   },
@@ -129,11 +129,11 @@ export default function ProcessWorkflow() {
             // 07 • HOW WE WORK
           </span>
           <h2 className="font-nehomi section-heading font-black text-hovs-cream">
-            From Sketch &amp; Figma to Live App.
+            From Sketch &amp; Figma to a Complete Brand.
           </h2>
         </div>
         <span className="font-menutal text-xs sm:text-sm text-hovs-muted">
-          Zero handoff friction — one seamless creative &amp; technical pipeline.
+          One seamless design pipeline — from idea to brand book.
         </span>
       </div>
 

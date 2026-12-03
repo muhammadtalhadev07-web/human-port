@@ -20,41 +20,41 @@ const pillars = [
   {
     num: "02",
     tag: "Vector & Print",
-    title: "Graphic & Brand Identity",
+    title: "Logo & Brand Identity",
     accent: "warm",
-    desc: "Bespoke vector logomarks, Swiss editorial posters, tactile packaging dielines, and unmistakable brand guidelines.",
+    desc: "Bespoke vector logomarks, memorable brand identities, and unmistakable brand guidelines for companies of every size.",
     items: [
       "Logo & Visual Identity",
-      "Editorial Posters & Key Art",
-      "Packaging & Print Systems",
+      "Brand Guidelines & Books",
+      "Company Logo Systems",
     ],
     hoverBorder: "hover:border-hovs-warm",
   },
   {
     num: "03",
-    tag: "iOS & Android",
-    title: "Mobile App Development",
+    tag: "Vector & Print",
+    title: "Graphic Design & Print",
     accent: "emerald",
-    desc: "Fluid 60fps cross-platform and native mobile applications engineered with React Native, Flutter, and smooth gesture physics.",
+    desc: "Swiss editorial posters, key art, brochures and print systems with bold typography and archival attention to detail.",
     items: [
-      "React Native & Flutter Apps",
-      "Micro-Animations & Haptics",
-      "App Store & Play Store Launch",
+      "Editorial Posters & Key Art",
+      "Brochures & Print Systems",
+      "Business Cards & Stationery",
     ],
     hoverBorder: "hover:border-hovs-emerald",
   },
   {
     num: "04",
-    tag: "Full-Stack Web",
-    title: "Modern Web Development",
-    accent: "emerald",
-    desc: "High-converting SaaS web apps, interactive WebGL/Canvas portfolios, and blazing-fast Next.js & Tailwind architectures.",
+    tag: "Packaging & Social",
+    title: "Packaging & Social Media",
+    accent: "warm",
+    desc: "Tactile packaging dielines, foil-stamped boxes, and social media kits that keep a brand consistent everywhere.",
     items: [
-      "React, Next.js & TypeScript",
-      "Interactive Motion & GSAP",
-      "Responsive SEO Architecture",
+      "Packaging Dielines & Boxes",
+      "Social Media Kits & Posts",
+      "Brand Collateral & Merch",
     ],
-    hoverBorder: "hover:border-hovs-emerald",
+    hoverBorder: "hover:border-hovs-warm",
   },
 ];
 
@@ -154,15 +154,15 @@ export default function ServicesBento() {
       >
         <div>
           <span className="text-xs font-menutal uppercase tracking-widest text-hovs-emerald block mb-2">
-            // 01 &bull; END-TO-END DIGITAL ARCHITECTURE
+            // 01 &bull; DESIGN SERVICES
           </span>
           <h2 className="font-nehomi section-heading font-black text-hovs-cream">
-            Four Disciplines. One Unified Vision.
+            Four Disciplines. One Visual Identity.
           </h2>
         </div>
         <p className="font-menutal text-xs sm:text-sm text-hovs-muted max-w-sm">
-          Everything designed in Figma &amp; Illustrator and engineered into
-          production-ready Mobile and Web applications.
+          Everything designed in Figma &amp; Illustrator — logos, brand
+          identities, packaging and print, ready for real use.
         </p>
       </div>
 

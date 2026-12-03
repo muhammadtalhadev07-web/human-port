@@ -66,10 +66,10 @@ export default function Header({ onMenuToggle }: HeaderProps) {
             </span>
             <div>
               <span className="font-nehomi font-extrabold text-sm tracking-tight block leading-none text-hovs-cream">
-                HOUSE OF DESIGN
+                HUMAIRA SHAHEEN
               </span>
               <span className="font-menutal text-[11px] text-hovs-muted tracking-wider uppercase mt-0.5 block">
-                Figma • Graphic • Web • App
+                Figma • Graphic • Branding
               </span>
             </div>
           </a>
@@ -91,29 +91,29 @@ export default function Header({ onMenuToggle }: HeaderProps) {
                 figma ui/ux
               </a>
               <a
-                href="#work-04"
+                href="#work-01"
                 className="hover:text-hovs-emerald transition"
               >
-                graphics
+                branding
               </a>
             </div>
           </div>
           <div>
             <span className="text-[10px] uppercase tracking-widest text-hovs-muted block mb-1">
-              Engineering
+              Branding
             </span>
             <div className="flex items-center gap-3 text-hovs-cream">
               <a
-                href="#app-web-lab"
+                href="#services-bento"
                 className="hover:text-hovs-emerald transition"
               >
-                mobile apps
+                logo
               </a>
               <a
-                href="#app-web-lab"
+                href="#services-bento"
                 className="hover:text-hovs-emerald transition"
               >
-                web dev
+                packaging
               </a>
             </div>
           </div>

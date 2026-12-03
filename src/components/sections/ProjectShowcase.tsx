@@ -29,7 +29,7 @@ function AetherSlides() {
               AETHER<br /><span className="text-hovs-emerald">IX-ORBIT</span>
             </div>
             <p className="font-menutal text-sm text-hovs-muted mt-4 max-w-sm leading-relaxed">
-              Custom logomark &amp; cockpit interface engineered to visualize deep-space orbital trajectories in real time.
+              Custom logomark &amp; Figma brand dashboard designed to visualize deep-space orbital trajectories.
             </p>
           </div>
           <div className="h-56 sm:h-64 rounded-2xl bg-hovs-bg/90 border border-hovs-border p-6 flex items-center justify-center relative">
@@ -222,9 +222,9 @@ function AetherProjectBlock({ onOpenCase }: { onOpenCase: (idx: number) => void 
       <div className="editorial-container pt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div data-ae-caption className="lg:col-span-7 space-y-4">
           <div className="text-xs font-menutal uppercase tracking-widest text-hovs-lime">Brand Identity, Figma UI/UX System</div>
-          <h2 className="font-nehomi section-heading font-extrabold text-hovs-cream">AETHER &mdash; Branding &amp; Interface Architecture for Orbital Telemetry</h2>
+          <h2 className="font-nehomi section-heading font-extrabold text-hovs-cream">AETHER &mdash; Branding &amp; Figma Design System for Orbital Telemetry</h2>
           <p className="font-menutal text-base text-hovs-muted leading-relaxed max-w-2xl">
-            We were commissioned to craft both the iconic mission symbol and the multi-screen Figma control room interface. The logomark reflects elliptical orbital dips, while the interface uses a strict typographic hierarchy for zero-latency legibility.
+            A fictional brand identity built around deep-space exploration: the logomark reflects elliptical orbital dips, the Figma design system holds the typography and colour tokens, and the print work covers mission patches and launch graphics.
           </p>
           <button onClick={() => onOpenCase(0)} className="inline-flex items-center gap-2 font-nehomi font-bold text-sm text-hovs-lime hover:underline">
             <span>View project details &amp; Figma specs</span><span>&rarr;</span>
@@ -233,7 +233,7 @@ function AetherProjectBlock({ onOpenCase }: { onOpenCase: (idx: number) => void 
         <div data-ae-thumbs className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             { text: "[ AETHER // 01 ]", textColor: "text-hovs-lime", desc: "The mission type identifier on the launch fuselage." },
-            { text: "❖ 99.8% FPS", textColor: "text-hovs-emerald", desc: "Figma Smart-Animate telemetry widgets." },
+            { text: "❖ 320+ Tokens", textColor: "text-hovs-emerald", desc: "Figma Smart-Animate brand widgets and tokens." },
           ].map((thumb) => (
             <div key={thumb.text} className="rounded-2xl bg-hovs-surface border border-hovs-border p-5 flex flex-col justify-between">
               <div className={`h-28 rounded-xl bg-hovs-bg border border-hovs-border flex items-center justify-center font-nehomi text-xl font-bold ${thumb.textColor}`}>{thumb.text}</div>
@@ -330,7 +330,7 @@ function KinetixEditorial({ onOpenCase }: { onOpenCase: (idx: number) => void })
 
           <div className="relative z-10">
             <div className="flex flex-wrap gap-2 mb-4">
-              {["420,000+ Creatives", "iOS · macOS · Web", "Figma Component OS"].map((tag) => (
+              {["120+ Brand Assets", "Figma · Illustrator · Print", "Figma Component OS"].map((tag) => (
                 <span key={tag} className="px-3 py-1 rounded-full bg-hovs-bg/60 border border-hovs-border/60 text-xs font-menutal text-hovs-muted backdrop-blur-sm">{tag}</span>
               ))}
             </div>
@@ -356,7 +356,7 @@ function KinetixEditorial({ onOpenCase }: { onOpenCase: (idx: number) => void })
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4 flex-1">
             {[
               { title: "Instant Tagging", sub: "Micro-animated pill interactions built with Figma variants.", icon: "01", color: "text-hovs-emerald", bg: "bg-hovs-emerald/15" },
-              { title: "Serendipity Mode", sub: "Distraction-free full-bleed reading canvas with haptic support.", icon: "02", color: "text-hovs-lime", bg: "bg-hovs-lime/15" },
+              { title: "Serendipity Mode", sub: "Distraction-free full-bleed reading layouts, designed in Figma.", icon: "02", color: "text-hovs-lime", bg: "bg-hovs-lime/15" },
               { title: "The Mind Guy™", sub: "Hand-crafted vector mascot & enamel pin merchandise stamp.", icon: "03", color: "text-hovs-warm", bg: "bg-hovs-warm/15" },
               { title: "A Better Place.", sub: "Editorial campaign slogan & print postcard series.", icon: "04", color: "text-hovs-cream", bg: "bg-hovs-surface" },
             ].map((tile) => (
@@ -410,7 +410,7 @@ function AdAstraMasonry({ onOpenCase }: { onOpenCase: (idx: number) => void }) {
       <div data-am-label className="editorial-container mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <span className="px-2.5 py-1 rounded bg-hovs-warm text-white font-nehomi font-black text-xs">03 / 03</span>
-          <span className="font-menutal text-xs uppercase tracking-widest text-hovs-muted">GRAPHIC POSTER DESIGN, BRANDING &amp; WEB EXPERIENCE</span>
+          <span className="font-menutal text-xs uppercase tracking-widest text-hovs-muted">GRAPHIC POSTER DESIGN, BRANDING &amp; PACKAGING</span>
         </div>
         <button onClick={() => onOpenCase(2)} className="hidden sm:inline-flex items-center gap-2 text-xs font-menutal text-hovs-muted hover:text-hovs-warm transition-colors uppercase tracking-widest">
           <span>View Case Study</span><span>&rarr;</span>
@@ -422,7 +422,7 @@ function AdAstraMasonry({ onOpenCase }: { onOpenCase: (idx: number) => void }) {
         <div className="flex flex-wrap items-baseline gap-4 sm:gap-8">
           <span className="font-nehomi font-black text-hovs-cream" style={{ fontSize: "clamp(2.8rem, 7vw, 7.5rem)", lineHeight: 0.92, letterSpacing: "-0.03em" }}>AD ASTRA</span>
           <span className="font-nehomi font-black text-hovs-warm" style={{ fontSize: "clamp(2.8rem, 7vw, 7.5rem)", lineHeight: 0.92, letterSpacing: "-0.03em" }}>&amp; BOTANICA</span>
-          <span className="font-menutal text-xs text-hovs-muted uppercase tracking-widest self-end pb-3">Swiss Type &middot; Print &middot; AR Web</span>
+          <span className="font-menutal text-xs text-hovs-muted uppercase tracking-widest self-end pb-3">Swiss Type &middot; Print &middot; Packaging</span>
         </div>
       </div>
 
@@ -458,12 +458,12 @@ function AdAstraMasonry({ onOpenCase }: { onOpenCase: (idx: number) => void }) {
             </div>
             <div className="mt-6 w-full h-1.5 rounded-full bg-gradient-to-r from-hovs-warm via-hovs-lime to-hovs-emerald opacity-70" />
             <p className="font-menutal text-sm text-hovs-muted mt-5 leading-relaxed max-w-sm">
-              High-contrast brutalist exhibition posters and interactive WebGL microsite celebrating deep-space cinema and Swiss grid tension.
+              High-contrast brutalist exhibition posters and print editions celebrating deep-space cinema and Swiss grid tension.
             </p>
           </div>
 
           <div className="relative z-10 flex justify-between items-center text-xs font-menutal text-hovs-muted">
-            <span>MUSEUM ARCHIVAL PAPER + WEBGL SITE</span>
+            <span>MUSEUM ARCHIVAL PAPER + PRINT RUN</span>
             <span className="text-hovs-warm">&#9679; LIVE PRINT</span>
           </div>
         </div>
@@ -502,14 +502,14 @@ function AdAstraMasonry({ onOpenCase }: { onOpenCase: (idx: number) => void }) {
 
         {/* Stats tile */}
         <div data-am-tile className="col-span-6 sm:col-span-6 lg:col-span-1 rounded-3xl bg-hovs-surface border border-hovs-border p-6 flex flex-col justify-between">
-          <span className="text-[10px] font-menutal text-hovs-muted uppercase tracking-widest">STOREFRONT</span>
+          <span className="text-[10px] font-menutal text-hovs-muted uppercase tracking-widest">PRINT EDITION</span>
           <div className="text-center py-4">
-            <div className="font-nehomi text-4xl font-black text-hovs-lime">+210%</div>
-            <div className="font-menutal text-xs text-hovs-muted mt-1">Sales Growth</div>
+            <div className="font-nehomi text-4xl font-black text-hovs-lime">500</div>
+            <div className="font-menutal text-xs text-hovs-muted mt-1">Prints • Foil Stamp</div>
           </div>
           <div className="space-y-2">
-            <div className="text-[10px] font-menutal text-hovs-muted">NEXT.JS + ARKIT</div>
-            <div className="text-[10px] font-menutal text-hovs-emerald">AR PREVIEW &#8599;</div>
+            <div className="text-[10px] font-menutal text-hovs-muted">PACKAGING DIELINE 01</div>
+            <div className="text-[10px] font-menutal text-hovs-emerald">PRINT SPEC &#8599;</div>
           </div>
         </div>
       </div>
@@ -517,9 +517,9 @@ function AdAstraMasonry({ onOpenCase }: { onOpenCase: (idx: number) => void }) {
       {/* Full-width caption strip */}
       <div data-am-quote className="editorial-container mt-6 rounded-2xl bg-hovs-surface/60 border border-hovs-border/60 backdrop-blur-sm p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="max-w-2xl">
-          <div className="text-xs font-menutal text-hovs-warm uppercase tracking-widest mb-2">Graphic Design, Brand Identity &amp; Web Storefront</div>
+          <div className="text-xs font-menutal text-hovs-warm uppercase tracking-widest mb-2">Graphic Design, Brand Identity &amp; Packaging</div>
           <p className="font-menutal text-base sm:text-lg text-hovs-muted leading-relaxed">
-            &ldquo;Combining classic Swiss typographic poster design with custom packaging dielines and an interactive Next.js + iOS AR storefront. Every headline uses bold display type with archival specifications.&rdquo;
+            &ldquo;Combining classic Swiss typographic poster design with custom packaging dielines and print-ready artwork. Every headline uses bold display type with archival specifications.&rdquo;
           </p>
         </div>
         <button onClick={() => onOpenCase(2)} className="shrink-0 inline-flex items-center gap-3 px-6 py-4 rounded-2xl border border-hovs-warm/40 hover:border-hovs-warm/80 text-hovs-warm font-nehomi font-bold text-sm transition-all duration-300 group">
@@ -538,6 +538,9 @@ function AdAstraMasonry({ onOpenCase }: { onOpenCase: (idx: number) => void }) {
 export default function ProjectShowcase({ onOpenCase }: ProjectShowcaseProps) {
   return (
     <div className="space-y-28 sm:space-y-36">
+      <p className="editorial-container text-center text-[11px] font-menutal text-hovs-muted uppercase tracking-widest">
+        Selected work shown with fictional placeholder brands — real projects can replace them.
+      </p>
       <AetherProjectBlock onOpenCase={onOpenCase} />
       <KinetixEditorial onOpenCase={onOpenCase} />
       <AdAstraMasonry onOpenCase={onOpenCase} />

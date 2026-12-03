@@ -9,9 +9,7 @@ import HeroSection from "@/components/sections/HeroSection";
 import TickerBanner from "@/components/sections/TickerBanner";
 import BioManifesto from "@/components/sections/BioManifesto";
 import ServicesBento from "@/components/sections/ServicesBento";
-import AppWebLab from "@/components/sections/AppWebLab";
 import ProjectShowcase from "@/components/sections/ProjectShowcase";
-import ScrollStackShowcase from "@/components/sections/ScrollStackShowcase";
 import ExperiencePraxis from "@/components/sections/ExperiencePraxis";
 import ProcessWorkflow from "@/components/sections/ProcessWorkflow";
 import ClientReviews from "@/components/sections/ClientReviews";
@@ -41,11 +39,9 @@ export default function Home() {
       <BioManifesto />
 
       <ServicesBento />
-      <AppWebLab />
 
       <main className="space-y-28 sm:space-y-36 py-16">
         <ProjectShowcase onOpenCase={openCase} />
-        <ScrollStackShowcase />
         <ExperiencePraxis />
         <ProcessWorkflow />
         <ClientReviews />

@@ -147,11 +147,11 @@ export default function ExperiencePraxis() {
               // 05 &bull; EXPERIENCE &amp; TECHNICAL MASTERY
             </span>
             <h2 className="font-nehomi section-heading font-black text-hovs-cream">
-              6+ Years of Design &amp; Engineering Leadership.
+              5+ Years of Figma &amp; Brand Design.
             </h2>
           </div>
           <span className="font-menutal text-xs sm:text-sm text-hovs-muted">
-            Figma UI/UX &bull; Graphic Design &bull; Mobile Apps &bull; Web Dev
+            Figma UI/UX &bull; Graphic Design &bull; Branding &bull; Packaging
           </span>
         </div>
 
@@ -166,22 +166,22 @@ export default function ExperiencePraxis() {
               {[
                 {
                   label: "Figma UI/UX & Design Systems",
-                  value: 99,
+                  value: 98,
                   gradient: "from-hovs-lime to-hovs-emerald",
                 },
                 {
-                  label: "Graphic Design, Branding & Print",
+                  label: "Logo & Brand Identity",
                   value: 97,
                   gradient: "from-hovs-warm to-hovs-lime",
                 },
                 {
-                  label: "Full-Stack Web Dev (Next.js / React)",
+                  label: "Graphic Design & Print",
                   value: 96,
                   gradient: "from-hovs-emerald to-hovs-lime",
                 },
                 {
-                  label: "Mobile App Dev (React Native / Flutter)",
-                  value: 95,
+                  label: "Packaging & Social Media",
+                  value: 94,
                   gradient: "from-hovs-lime to-hovs-warm",
                 },
               ].map((bar) => (
@@ -209,11 +209,11 @@ export default function ExperiencePraxis() {
                 data-exp-stat
                 className="p-5 rounded-2xl bg-hovs-bg border border-hovs-border"
               >
-                <span data-exp-counter data-target="85" data-suffix="+" className="font-nehomi text-3xl sm:text-4xl font-black text-hovs-emerald block">
+                <span data-exp-counter data-target="60" data-suffix="+" className="font-nehomi text-3xl sm:text-4xl font-black text-hovs-emerald block">
                   0+
                 </span>
                 <span className="font-menutal text-xs text-hovs-muted mt-1 block">
-                  Shipped Products &amp; Brands
+                  Brands &amp; Projects
                 </span>
               </div>
               <div
@@ -251,17 +251,16 @@ export default function ExperiencePraxis() {
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-menutal text-hovs-emerald mb-2">
                 <span>2023 &mdash; PRESENT</span>
                 <span className="px-2.5 py-0.5 rounded-full bg-hovs-emerald/15">
-                  PRINCIPAL &amp; FOUNDER
+                  SENIOR FIGMA &amp; BRAND DESIGNER
                 </span>
               </div>
               <h4 className="font-nehomi text-xl sm:text-2xl font-extrabold text-hovs-cream">
-                House of Design &mdash; Principal UI/UX, Graphic &amp;
-                Full-Stack Director
+                Humaira Shaheen &mdash; Senior Figma &amp; Brand Designer
               </h4>
               <p className="font-menutal text-sm text-hovs-muted mt-2 leading-relaxed">
-                Leading end-to-end product architecture across Figma design
-                systems, brand identity, React Native mobile apps, and Next.js
-                web platforms for global clients.
+                Leading brand identity, logo design and Figma design systems
+                for small brands and studios — from first sketch to a complete
+                brand book, packaging and social media kit.
               </p>
             </div>
 
@@ -277,13 +276,12 @@ export default function ExperiencePraxis() {
                 </span>
               </div>
               <h4 className="font-nehomi text-xl sm:text-2xl font-extrabold text-hovs-cream">
-                Kinetix &amp; Vanguard Studio &mdash; Lead Figma Systems &amp;
-                Frontend Architect
+                Kinetix Studio &mdash; Lead Figma Systems &amp; Brand Designer
               </h4>
               <p className="font-menutal text-sm text-hovs-muted mt-2 leading-relaxed">
-                Architected multi-brand Figma token libraries and developed
-                interactive web and mobile interfaces serving over 420,000
-                active creatives.
+                Built multi-brand Figma token libraries, logo systems and
+                packaging for growing studios, keeping every brand consistent
+                across print and digital.
               </p>
             </div>
 

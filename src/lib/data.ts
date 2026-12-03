@@ -1,55 +1,23 @@
-// ── Lab Switcher Data ──
-export const labData = {
-  mobile: {
-    badge: "REACT NATIVE & FLUTTER • IOS & ANDROID",
-    title: "NOVA WALLET — Mobile Banking & Crypto Super-App",
-    desc: "Designed from scratch in Figma and developed for iOS and Android with smooth biometric authentication, real-time portfolio charts, and tactile haptic feedback.",
-    s1Val: "60 FPS",
-    s1Lbl: "Native Gesture Engine",
-    s2Val: "4.9 ★",
-    s2Lbl: "App Store Rating",
-  },
-  web: {
-    badge: "NEXT.JS 15 • TYPESCRIPT • TAILWIND • MOTION",
-    title: "NEXUS CLOUD — High-Velocity Web SaaS Platform",
-    desc: "Full-stack web application engineered with Next.js, interactive data visualizations, instant keyboard command palettes, and 100/100 Lighthouse performance.",
-    s1Val: "100/100",
-    s1Lbl: "Core Web Vitals",
-    s2Val: "< 40ms",
-    s2Lbl: "Edge Response Time",
-  },
-  figma: {
-    badge: "FIGMA AUTO-LAYOUT 5.0 • MULTI-BRAND TOKENS",
-    title: "PRISM UI — 480+ Component Design System",
-    desc: "Unified Figma architecture bridging Graphic Design and Engineering with automated Dark/Light mode variables and custom typography tokens.",
-    s1Val: "480+",
-    s1Lbl: "Figma Components",
-    s2Val: "100%",
-    s2Lbl: "Code Token Sync",
-  },
-} as const;
-
-export type LabMode = keyof typeof labData;
-
 // ── Client Reviews ──
+// Fictional placeholder clients — replace with real testimonials when available.
 export const reviews = [
   {
     quote:
-      "Rarely do you find someone who can design a world-class brand and Figma system, then build the entire mobile app and web platform with zero compromise.",
-    name: "Marcus Vance",
-    role: "Founder & CEO, Vanguard Fintech",
+      "Humaira turned our rough idea into a logo and brand we are proud to show everywhere — the Figma files were so clean our printer and our social team could use them straight away.",
+    name: "Ayesha Khan",
+    role: "Founder, Glow Skin Studio (Skincare Brand)",
   },
   {
     quote:
-      "Our conversion rate jumped 140% after the redesign. The typography hierarchy and fluid animations feel like an Apple-grade product.",
-    name: "Elena Rostova",
-    role: "VP of Design, Kinetix AI",
+      "From the logo to the menu cards and packaging, everything finally looks like one brand. Our café feels completely different now — customers notice it every day.",
+    name: "Bilal Ahmed",
+    role: "Owner, Chai & Co. Café",
   },
   {
     quote:
-      "From our exhibition posters and packaging dielines to our custom Next.js storefront — every pixel is aligned to perfection.",
-    name: "Sora Takahashi",
-    role: "Creative Director, Botanica Labs",
+      "The brand book, the social media kit and the packaging all arrived on time and perfectly organised. Working in Figma meant we could see every step and give feedback easily.",
+    name: "Sana Malik",
+    role: "Founder, Sana's Boutique",
   },
 ] as const;
 
@@ -89,7 +57,7 @@ export const projects: ProjectData[] = [
     number: "01",
     total: "03",
     accentColor: "lime",
-    category: "FIGMA DESIGN SYSTEM & MISSION BRANDING",
+    category: "FIGMA DESIGN SYSTEM & BRAND IDENTITY",
     slides: [
       {
         label: "01 // ORBIT TELEMETRY",
@@ -107,20 +75,20 @@ export const projects: ProjectData[] = [
     caption: {
       tag: "Brand Identity, Figma UI/UX System",
       title:
-        "AETHER — Branding & Interface Architecture for Orbital Telemetry",
+        "AETHER — Branding & Figma Design System for Orbital Telemetry",
       description:
-        "We were commissioned to craft both the iconic mission symbol and the multi-screen Figma control room interface. The logomark reflects elliptical orbital dips, while the interface uses strict typographic hierarchy for zero-latency legibility.",
+        "A fictional brand identity built around deep-space exploration: the logomark reflects elliptical orbital dips, the Figma design system holds the typography, colour tokens and components, and the print work covers embroidered mission patches and launch graphics.",
     },
     thumbs: [
       {
         title: "[ AETHER // 01 ]",
         titleColor: "text-hovs-lime",
-        description: "The mission type identifier on the launch fuselage.",
+        description: "The mission type identifier and logomark lockup.",
       },
       {
-        title: "❖ 99.8% FPS",
+        title: "❖ 320+ Tokens",
         titleColor: "text-hovs-emerald",
-        description: "Figma Smart-Animate telemetry widgets.",
+        description: "Figma Smart-Animate brand widgets and tokens.",
       },
     ],
   },
@@ -140,7 +108,7 @@ export const projects: ProjectData[] = [
         sublabel: "02",
       },
       {
-        label: "03 // MOBILE PROTOTYPE",
+        label: "03 // BRAND PRINT",
         sublabel: "03",
       },
     ],
@@ -149,7 +117,7 @@ export const projects: ProjectData[] = [
       title:
         "KINETIX — Building a Peaceful Oasis Within the Chaos of the Internet",
       description:
-        "Kinetix is a private visual bookmarking engine for designers and researchers. I led the complete product design in Figma, the custom mascot illustration, and the editorial typography pairing — bold display for expressive cards and a refined sans-serif for frictionless reading.",
+        "A fictional product brand designed end to end in Figma: the complete product design, the custom mascot illustration, and an editorial typography pairing — bold display for expressive cards and a refined sans-serif for frictionless reading — plus print postcards and packaging.",
     },
     thumbs: [
       {
@@ -169,7 +137,7 @@ export const projects: ProjectData[] = [
     number: "03",
     total: "03",
     accentColor: "warm",
-    category: "GRAPHIC POSTER DESIGN, BRANDING & WEB EXPERIENCE",
+    category: "GRAPHIC POSTER DESIGN, BRANDING & PACKAGING",
     slides: [
       {
         label: "01 // SWISS POSTERS",
@@ -180,16 +148,16 @@ export const projects: ProjectData[] = [
         sublabel: "02",
       },
       {
-        label: "03 // AR MOBILE & WEB",
+        label: "03 // PRINT EDITION",
         sublabel: "03",
       },
     ],
     caption: {
-      tag: "Graphic Design, Brand Identity & Web Storefront",
+      tag: "Graphic Design, Brand Identity & Packaging",
       title:
-        "AD ASTRA & BOTANICA — Graphic Poster Systems & Interactive Commerce",
+        "AD ASTRA & BOTANICA — Graphic Poster Systems & Packaging Identity",
       description:
-        "Combining classic Swiss typographic poster design with custom packaging dielines and an interactive Next.js + iOS AR storefront. Every headline uses bold display type with archival specifications in a refined body face.",
+        "Combining classic Swiss typographic poster design with custom packaging dielines and print-ready artwork. Every headline uses bold display type with archival specifications, and every pack is built on a precise dieline.",
     },
     thumbs: [
       {
@@ -198,170 +166,11 @@ export const projects: ProjectData[] = [
         description: "Limited museum-grade screenprint series.",
       },
       {
-        title: "AR PREVIEW ↗",
+        title: "500 PRINTS ↗",
         titleColor: "text-hovs-emerald",
-        description: "Mobile AR wall framing & Next.js checkout.",
+        description: "Foil-stamped packaging & print edition.",
       },
     ],
-  },
-];
-
-// ── Scroll-Stack Showcase Projects ──
-export interface StackProject {
-  number: string;
-  total: string;
-  accent: "lime" | "emerald" | "warm";
-  pillStyle: "lime" | "emerald" | "warm";
-  category: string;
-  title: string;
-  description: string;
-  tags: { label: string; highlight?: boolean }[];
-  topLeft: string;
-  topRight: string;
-  topRightColor: string;
-  bottomLeft: string;
-  bottomRight: string;
-  stats: { label: string; value: string; valueColor: string }[];
-  midContent?: {
-    type: "grid" | "single";
-    items: { label: string; value: string; valueColor: string; extra?: string }[];
-  };
-  stickyTop: string;
-}
-
-export const stackProjects: StackProject[] = [
-  {
-    number: "01",
-    total: "04",
-    accent: "lime",
-    pillStyle: "lime",
-    category: "MOBILE APP DEVELOPMENT (IOS & ANDROID)",
-    title: "PULSE FINTECH — Cross-Platform Banking Super-App",
-    description:
-      "Engineered in React Native with 60fps Reanimated gesture physics, biometric vault security, and a complete Figma component library.",
-    tags: [
-      { label: "React Native" },
-      { label: "Figma UI Kit" },
-      { label: "1.2M+ Downloads", highlight: true },
-    ],
-    topLeft: "IOS / ANDROID BUILD v4.2",
-    topRight: "● 60 FPS NATIVE",
-    topRightColor: "text-hovs-emerald",
-    bottomLeft: "DESIGNED IN FIGMA • BUILT IN REACT NATIVE",
-    bottomRight: "Live on App Store ↗",
-    stats: [],
-    midContent: {
-      type: "grid",
-      items: [
-        {
-          label: "INSTANT CARD SPEND",
-          value: "$12,480.00",
-          valueColor: "text-hovs-emerald",
-        },
-        {
-          label: "APP STORE RATING",
-          value: "4.95 ★",
-          valueColor: "text-hovs-cream",
-        },
-      ],
-    },
-    stickyTop: "top-24",
-  },
-  {
-    number: "02",
-    total: "04",
-    accent: "emerald",
-    pillStyle: "emerald",
-    category: "FULL-STACK WEB DEVELOPMENT",
-    title: "HYPERION AI — Next.js SaaS & Real-Time Canvas Web App",
-    description:
-      "High-velocity web platform built with Next.js 15, TypeScript, Tailwind CSS, and WebGL shaders—delivering sub-40ms page transitions and 100/100 Lighthouse scores.",
-    tags: [
-      { label: "Next.js 15" },
-      { label: "TypeScript & Tailwind" },
-      { label: "100 Lighthouse Score", highlight: true },
-    ],
-    topLeft: "HTTPS://HYPERION.AI",
-    topRight: "● EDGE DEPLOYED",
-    topRightColor: "text-hovs-emerald",
-    bottomLeft: "FULL-STACK NEXT.JS ARCHITECTURE",
-    bottomRight: "Launch Web App ↗",
-    stats: [],
-    midContent: {
-      type: "single",
-      items: [
-        {
-          label: "ACTIVE CLOUD WORKSPACES",
-          value: "84,200+ Teams",
-          valueColor: "text-hovs-cream",
-          extra: "+185% Growth",
-        },
-      ],
-    },
-    stickyTop: "top-28",
-  },
-  {
-    number: "03",
-    total: "04",
-    accent: "warm",
-    pillStyle: "warm",
-    category: "FIGMA DESIGN SYSTEM ARCHITECTURE",
-    title: "PRISM TOKENS — Multi-Brand Figma Component OS",
-    description:
-      "A comprehensive 650+ component Figma library featuring automated Dark/Light variable modes, Auto-Layout 5.0 responsiveness, and direct GitHub token sync.",
-    tags: [
-      { label: "650+ Components" },
-      { label: "Figma Variables" },
-      { label: "Zero Handoff Friction", highlight: true },
-    ],
-    topLeft: "FIGMA MASTER LIBRARY",
-    topRight: "❖ AUTO-LAYOUT 5.0",
-    topRightColor: "text-hovs-warm",
-    bottomLeft: "DESIGN SYSTEM & TOKEN PIPELINE",
-    bottomRight: "Inspect Figma File ↗",
-    stats: [],
-    midContent: {
-      type: "grid",
-      items: [
-        { label: "Variants", value: "650+", valueColor: "text-hovs-cream" },
-        { label: "Variables", value: "4 Modes", valueColor: "text-hovs-emerald" },
-        { label: "Dev Speed", value: "2.4x", valueColor: "text-hovs-warm" },
-      ],
-    },
-    stickyTop: "top-32",
-  },
-  {
-    number: "04",
-    total: "04",
-    accent: "lime",
-    pillStyle: "lime",
-    category: "GRAPHIC DESIGN & BRAND IDENTITY",
-    title: "MONOLITH LABS — Complete Brand & Packaging Identity",
-    description:
-      "Bespoke geometric logomark, tactile foil-stamped packaging dielines, Swiss exhibition posters, and comprehensive brand guidelines.",
-    tags: [
-      { label: "Vector Identity" },
-      { label: "Print & Packaging" },
-      { label: "Swiss Typography", highlight: true },
-    ],
-    topLeft: "BRAND BOOK & PACKAGING",
-    topRight: "● PRINT & VECTOR",
-    topRightColor: "text-hovs-emerald",
-    bottomLeft: "DISPLAY + BODY TYPE EDITION",
-    bottomRight: "View Brand Book ↗",
-    stats: [],
-    midContent: {
-      type: "single",
-      items: [
-        {
-          label: "",
-          value: "✣ MONOLITH // 26",
-          valueColor: "text-hovs-cream",
-          extra: "Award Winner",
-        },
-      ],
-    },
-    stickyTop: "top-36",
   },
 ];
 
@@ -379,23 +188,21 @@ export interface TimelineRole {
 export const timelineRoles: TimelineRole[] = [
   {
     period: "2023 — PRESENT",
-    badge: "PRINCIPAL & FOUNDER",
+    badge: "SENIOR FIGMA & BRAND DESIGNER",
     badgeStyle: "emerald",
-    title:
-      "House of Design — Principal UI/UX, Graphic & Full-Stack Director",
+    title: "Humaira Shaheen — Senior Figma & Brand Designer",
     description:
-      "Leading end-to-end product architecture across Figma design systems, brand identity, React Native mobile apps, and Next.js web platforms for global clients.",
+      "Leading brand identity, logo design and Figma design systems for small brands and studios — from first sketch to a complete brand book, packaging and social media kit.",
     dotColor: "bg-hovs-emerald shadow-[0_0_15px_#00E599]",
     hoverBorder: "hover:border-hovs-emerald",
   },
   {
     period: "2021 — 2023",
-    badge: "SENIOR PRODUCT & BRAND DESIGNER",
+    badge: "BRAND & GRAPHIC DESIGNER",
     badgeStyle: "cream",
-    title:
-      "Kinetix & Vanguard Studio — Lead Figma Systems & Frontend Architect",
+    title: "Kinetix Studio — Lead Figma Systems & Brand Designer",
     description:
-      "Architected multi-brand Figma token libraries and developed interactive web and mobile interfaces serving over 420,000 active creatives.",
+      "Built multi-brand Figma token libraries, logo systems and packaging for growing studios, keeping every brand consistent across print and digital.",
     dotColor: "bg-hovs-lime",
     hoverBorder: "hover:border-hovs-emerald",
   },
@@ -416,22 +223,22 @@ export const timelineRoles: TimelineRole[] = [
 export const masteryBars = [
   {
     label: "Figma UI/UX & Design Systems",
-    value: 99,
+    value: 98,
     gradient: "from-hovs-lime to-hovs-emerald",
   },
   {
-    label: "Graphic Design, Branding & Print",
+    label: "Logo & Brand Identity",
     value: 97,
     gradient: "from-hovs-warm to-hovs-lime",
   },
   {
-    label: "Full-Stack Web Dev (Next.js / React)",
+    label: "Graphic Design & Print",
     value: 96,
     gradient: "from-hovs-emerald to-hovs-lime",
   },
   {
-    label: "Mobile App Dev (React Native / Flutter)",
-    value: 95,
+    label: "Packaging & Social Media",
+    value: 94,
     gradient: "from-hovs-lime to-hovs-warm",
   },
 ] as const;
@@ -444,7 +251,7 @@ export const workflowSteps = [
     accentColor: "emerald" as const,
     title: "Discovery & Visual Direction",
     description:
-      "Defining brand positioning, Swiss grid architecture, custom typography pairing, and user journeys.",
+      "Defining brand positioning, Swiss grid architecture, custom typography pairing, and the visual direction.",
     deliverable: "Moodboard & Identity",
     deliverableColor: "text-hovs-emerald",
   },
@@ -460,22 +267,22 @@ export const workflowSteps = [
   },
   {
     step: "03",
-    rightLabel: "APP & WEB CODE",
+    rightLabel: "LOGO & BRAND CRAFT",
     accentColor: "warm" as const,
-    title: "Full-Stack Development",
+    title: "Logo & Brand Craft",
     description:
-      "Translating designs into clean React, Next.js, and React Native/Flutter code with silky 60fps animations.",
-    deliverable: "Production Repo",
+      "Drawing the logomark on a grid, building the identity system, packaging dielines and print artwork.",
+    deliverable: "Logo & Brand Kit",
     deliverableColor: "text-hovs-warm",
   },
   {
     step: "04",
-    rightLabel: "LAUNCH & SCALE",
+    rightLabel: "LAUNCH & GUIDELINES",
     accentColor: "emerald" as const,
-    title: "QA, Polish & Global Launch",
+    title: "Final Files & Brand Book",
     description:
-      "Performance optimization, App Store & Play Store deployment, and continuous design system scaling.",
-    deliverable: "Live Product ↗",
+      "Polishing every file, writing the brand guidelines, and handing over print-ready artwork and Figma files.",
+    deliverable: "Brand Book ↗",
     deliverableColor: "text-hovs-emerald",
   },
 ] as const;
@@ -509,10 +316,10 @@ export const artifacts = [
   {
     title: "WAVE // OS",
     titleColor: "text-hovs-cream",
-    label: "Artifact 04 • Figma Prototype",
+    label: "Artifact 04 • Figma UI Kit",
     labelColor: "text-hovs-lime",
     description:
-      "Minimalist sound-wave meditation app interface & haptics.",
+      "Minimalist sound-wave brand pattern, poster and social kit.",
   },
   {
     title: "FOIL // CARD",
@@ -544,42 +351,42 @@ export const servicePillars = [
     number: "02",
     accentColor: "warm" as const,
     badge: "Vector & Print",
-    title: "Graphic & Brand Identity",
+    title: "Logo & Brand Identity",
     description:
-      "Bespoke vector logomarks, Swiss editorial posters, tactile packaging dielines, and unmistakable brand guidelines.",
+      "Bespoke vector logomarks, memorable brand identities, and unmistakable brand guidelines for companies of every size.",
     items: [
       "Logo & Visual Identity",
-      "Editorial Posters & Key Art",
-      "Packaging & Print Systems",
+      "Brand Guidelines & Books",
+      "Company Logo Systems",
     ],
     hoverBorder: "hover:border-hovs-warm",
   },
   {
     number: "03",
     accentColor: "emerald" as const,
-    badge: "iOS & Android",
-    title: "Mobile App Development",
+    badge: "Vector & Print",
+    title: "Graphic Design & Print",
     description:
-      "Fluid 60fps cross-platform and native mobile applications engineered with React Native, Flutter, and smooth gesture physics.",
+      "Swiss editorial posters, key art, brochures and print systems with bold typography and archival attention to detail.",
     items: [
-      "React Native & Flutter Apps",
-      "Micro-Animations & Haptics",
-      "App Store & Play Store Launch",
+      "Editorial Posters & Key Art",
+      "Brochures & Print Systems",
+      "Business Cards & Stationery",
     ],
     hoverBorder: "hover:border-hovs-emerald",
   },
   {
     number: "04",
-    accentColor: "emerald" as const,
-    badge: "Full-Stack Web",
-    title: "Modern Web Development",
+    accentColor: "warm" as const,
+    badge: "Packaging & Social",
+    title: "Packaging & Social Media",
     description:
-      "High-converting SaaS web apps, interactive WebGL/Canvas portfolios, and blazing-fast Next.js & Tailwind architectures.",
+      "Tactile packaging dielines, foil-stamped boxes, and social media kits that keep a brand consistent everywhere.",
     items: [
-      "React, Next.js & TypeScript",
-      "Interactive Motion & GSAP",
-      "Responsive SEO Architecture",
+      "Packaging Dielines & Boxes",
+      "Social Media Kits & Posts",
+      "Brand Collateral & Merch",
     ],
-    hoverBorder: "hover:border-hovs-emerald",
+    hoverBorder: "hover:border-hovs-warm",
   },
 ] as const;

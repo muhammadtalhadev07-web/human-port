@@ -8,7 +8,7 @@ const artifacts = [
   { file: "artifact-01.jpg", label: "Artifact 01 • Vector Badge", labelColor: "text-hovs-lime", desc: "Commemorative anniversary emblem designed on a radial grid." },
   { file: "artifact-02.jpg", label: "Artifact 02 • Custom Concept", labelColor: "text-hovs-emerald", desc: "Bespoke industrial footwear tag & technical blueprint packaging." },
   { file: "artifact-03.jpg", label: "Artifact 03 • Book Cover", labelColor: "text-hovs-warm", desc: "Exploratory architectural monograph cover with bold display typography." },
-  { file: "artifact-04.jpg", label: "Artifact 04 • Figma Prototype", labelColor: "text-hovs-lime", desc: "Minimalist sound-wave meditation app interface & haptics." },
+  { file: "artifact-04.jpg", label: "Artifact 04 • Figma UI Kit", labelColor: "text-hovs-lime", desc: "Minimalist sound-wave brand pattern, poster and social kit." },
   { file: "artifact-05.jpg", label: "Artifact 05 • Print Identity", labelColor: "text-hovs-emerald", desc: "Matte-black cotton business cards with acid-lime edge painting." },
 ];
 

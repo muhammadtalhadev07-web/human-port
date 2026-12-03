@@ -10,24 +10,24 @@ const ParticleField = dynamic(() => import("@/components/webgl/ParticleField"), 
 const reviews = [
   {
     quote:
-      "Rarely do you find someone who can design a world-class brand and Figma system, and then build the entire mobile app and web platform with zero compromise.",
-    name: "Marcus Vance",
-    role: "Founder & CEO, Vanguard Fintech",
-    avatar: "avatar-marcus.jpg",
+      "Humaira turned our rough idea into a logo and brand we are proud to show everywhere — the Figma files were so clean our printer and our social team could use them straight away.",
+    name: "Ayesha Khan",
+    role: "Founder, Glow Skin Studio (Skincare Brand)",
+    avatar: "avatar-ayesha.jpg",
   },
   {
     quote:
-      "Our conversion rate jumped 140% after the redesign. The typography hierarchy and fluid animations feel like an Apple-grade product.",
-    name: "Elena Rostova",
-    role: "VP of Design, Kinetix AI",
-    avatar: "avatar-elena.jpg",
+      "From the logo to the menu cards and packaging, everything finally looks like one brand. Our café feels completely different now — customers notice it every day.",
+    name: "Bilal Ahmed",
+    role: "Owner, Chai & Co. Café",
+    avatar: "avatar-bilal.jpg",
   },
   {
     quote:
-      "From our exhibition posters and packaging dielines to our custom Next.js storefront — every pixel is aligned to perfection.",
-    name: "Sora Takahashi",
-    role: "Creative Director, Botanica Labs",
-    avatar: "avatar-sora.jpg",
+      "The brand book, the social media kit and the packaging all arrived on time and perfectly organised. Working in Figma meant we could see every step and give feedback easily.",
+    name: "Sana Malik",
+    role: "Founder, Sana's Boutique",
+    avatar: "avatar-sana.jpg",
   },
 ];
 
@@ -92,11 +92,11 @@ export default function ClientReviews() {
               // 08 &bull; PARTNER ENDORSEMENTS
             </span>
             <h2 className="font-nehomi section-heading font-black text-hovs-cream">
-              Trusted by Founders &amp; Product Leaders.
+              Trusted by Founders &amp; Small Brands.
             </h2>
           </div>
           <span className="font-menutal text-xs sm:text-sm text-hovs-muted">
-            100% On-Time Delivery &bull; Design + Code
+            100% On-Time Delivery &bull; Figma &amp; Brand Design
           </span>
         </div>
 

@@ -6,13 +6,12 @@ import { gsap } from "@/lib/gsap";
 const socialLinks = [
   { label: "Behance", abbr: "Be", href: "#" },
   { label: "Dribbble", abbr: "Dr", href: "#" },
+  { label: "Instagram", abbr: "Ig", href: "#" },
   { label: "LinkedIn", abbr: "Li", href: "#" },
-  { label: "GitHub", abbr: "Gh", href: "#" },
 ];
 
 const navLinks = [
   { label: "Services", href: "#services-bento" },
-  { label: "Lab", href: "#app-web-lab" },
   { label: "Projects", href: "#work-01" },
   { label: "Experience", href: "#experience-praxis" },
   { label: "Process", href: "#process-workflow" },
@@ -138,7 +137,7 @@ export default function Footer() {
   }, []);
 
   const copyEmail = useCallback(() => {
-    navigator.clipboard.writeText("studio@houseofdesign.fig").then(() => {
+    navigator.clipboard.writeText("hello@humairashaheen.design").then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     });
@@ -165,7 +164,7 @@ export default function Footer() {
           </h2>
 
           <p data-footer-desc className="font-menutal text-sm sm:text-base text-hovs-muted leading-relaxed mt-6 max-w-lg mx-auto">
-            From design systems to production apps &mdash; let&apos;s turn your vision into a polished, high-performance product.
+            From logos and Figma design systems to packaging and print &mdash; let&apos;s turn your idea into a brand people remember.
           </p>
 
           <div data-footer-cta className="mt-10 flex flex-wrap justify-center gap-3">
@@ -179,7 +178,7 @@ export default function Footer() {
               </svg>
             </button>
             <a
-              href="mailto:studio@houseofdesign.fig"
+              href="mailto:hello@humairashaheen.design"
               className="group px-8 py-4 rounded-full bg-hovs-surface/70 border border-hovs-border/60 hover:border-hovs-emerald/60 text-hovs-cream font-menutal text-sm transition-all duration-300 backdrop-blur-xl flex items-center gap-3"
             >
               <span>Send a Message</span>
@@ -194,7 +193,7 @@ export default function Footer() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hovs-emerald opacity-50" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-hovs-emerald" />
             </span>
-            <span className="font-menutal text-xs text-hovs-muted tracking-wider">studio@houseofdesign.fig</span>
+            <span className="font-menutal text-xs text-hovs-muted tracking-wider">hello@humairashaheen.design</span>
           </div>
         </div>
 
@@ -228,8 +227,8 @@ export default function Footer() {
           data-footer-bottom
           className="pt-6 border-t border-hovs-border/30 flex flex-wrap items-center justify-between gap-4 text-[10px] font-menutal text-hovs-muted/50 uppercase tracking-[0.2em]"
         >
-          <span className="text-hovs-cream/70 font-semibold tracking-wider">&#10019; HOUSE OF DESIGN</span>
-          <span className="text-hovs-muted/40">Figma &bull; Graphics &bull; Mobile &bull; Web</span>
+          <span className="text-hovs-cream/70 font-semibold tracking-wider">&#10019; HUMAIRA SHAHEEN</span>
+          <span className="text-hovs-muted/40">Figma &bull; Graphic &bull; Branding</span>
           <span>&copy; {year} All rights reserved</span>
         </div>
       </div>

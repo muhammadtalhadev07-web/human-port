@@ -1,5 +1,7 @@
 "use client";
 
+import { projects } from "@/lib/data";
+
 interface ReaderModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -12,6 +14,8 @@ export default function ReaderModal({
   projectIndex,
 }: ReaderModalProps) {
   if (!isOpen) return null;
+
+  const project = projects[projectIndex] ?? projects[0];
 
   return (
     <div className="fixed inset-0 z-[110] bg-hovs-bg/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8">
@@ -27,14 +31,10 @@ export default function ReaderModal({
             CASE STUDY SPECIFICATION // 0{projectIndex + 1}
           </span>
           <h2 className="font-nehomi text-3xl sm:text-5xl font-black text-hovs-cream mt-3 mb-6">
-            Complete Figma & Brand Architecture
+            {project.caption.title}
           </h2>
           <p className="font-menutal text-base text-hovs-muted leading-relaxed mb-6">
-            Engineered from the ground up with multi-brand Figma variable tokens,
-            custom vector logomarks, and responsive Auto-Layout 5.0 components.
-            All display headings utilize a bold geometric typeface while all
-            technical telemetry and descriptions use a refined sans-serif
-            body face.
+            {project.caption.description}
           </p>
           <div className="grid grid-cols-2 gap-4 text-xs font-menutal">
             <div className="p-4 rounded-xl bg-hovs-bg border border-hovs-border text-hovs-lime">

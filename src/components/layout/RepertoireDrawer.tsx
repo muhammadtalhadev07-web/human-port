@@ -20,7 +20,7 @@ export default function RepertoireDrawer({
         <div className="flex items-center gap-3">
           <span className="text-hovs-lime text-xl">✣</span>
           <span className="font-nehomi font-extrabold text-sm tracking-widest uppercase">
-            HOUSE OF FIGMA & GRAPHIC PRAXIS
+            HUMAIRA SHAHEEN — FIGMA & GRAPHIC DESIGN
           </span>
         </div>
         <button
@@ -47,11 +47,11 @@ export default function RepertoireDrawer({
             <sup className="text-xs font-menutal text-hovs-emerald">NEW</sup>
           </a>
           <a
-            href="#app-web-lab"
+            href="#work-01"
             onClick={onClose}
             className="block font-nehomi text-2xl sm:text-4xl font-extrabold hover:text-hovs-emerald transition"
           >
-            02 Mobile & Web Lab
+            02 Logo & Branding
           </a>
           <a
             href="#work-01"
@@ -70,14 +70,14 @@ export default function RepertoireDrawer({
             onClick={onClose}
             className="block font-nehomi text-2xl sm:text-4xl font-extrabold hover:text-hovs-emerald transition"
           >
-            04 Design-to-Code
+            04 Design Process
           </a>
           <a
-            href="#scroll-stack-showcase"
+            href="#work-02"
             onClick={onClose}
             className="block font-nehomi text-2xl sm:text-4xl font-extrabold hover:text-hovs-emerald transition"
           >
-            05 Project Stack
+            05 Packaging & Print
           </a>
           <a
             href="#experience-praxis"
@@ -90,15 +90,15 @@ export default function RepertoireDrawer({
         <div className="bg-hovs-surface border border-hovs-border rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <span className="px-2.5 py-1 rounded bg-hovs-emerald/15 text-hovs-emerald text-xs font-menutal">
-              Full-Stack Creative Studio
+              Figma & Brand Design Studio
             </span>
             <h4 className="font-nehomi text-xl font-bold mt-4 text-hovs-cream">
-              Figma • Graphic • Web • Mobile
+              Figma • Graphic • Branding
             </h4>
             <p className="font-menutal text-sm text-hovs-muted mt-2 leading-relaxed">
               Set in monumental display headings and refined body
-              typography—bridging design systems, brand identity, and
-              full-stack web & mobile apps.
+              typography—bridging Figma design systems, brand identity,
+              logos and packaging.
             </p>
           </div>
           <a
@@ -114,7 +114,7 @@ export default function RepertoireDrawer({
 
       {/* Bottom Bar */}
       <div className="flex flex-wrap items-center justify-between text-xs font-menutal text-hovs-muted border-t border-hovs-border pt-4 gap-4">
-        <span>EST. 2020 — FIGMA UI/UX • GRAPHIC DESIGN • WEB & MOBILE APPS</span>
+        <span>EST. 2020 — FIGMA UI/UX • GRAPHIC DESIGN • BRANDING • PACKAGING</span>
         <span>DISPLAY & BODY TYPOGRAPHY SYSTEM</span>
       </div>
     </div>

@@ -231,8 +231,8 @@ export default function HeroSection() {
               pos: "-right-20 top-2 sm:-right-28 sm:top-6",
               float: "float-badge-2",
               dot: "bg-hovs-warm",
-              t: "Mobile",
-              sub: "iOS & Android",
+              t: "Logo",
+              sub: "Brand & Identity",
             },
             {
               pos: "-left-12 bottom-8 sm:-left-20 sm:bottom-12",
@@ -245,8 +245,8 @@ export default function HeroSection() {
               pos: "-right-12 bottom-6 sm:-right-20 sm:bottom-10",
               float: "float-badge-4",
               dot: "bg-hovs-warm",
-              t: "Web Dev",
-              sub: "Next.js & React",
+              t: "Packaging",
+              sub: "Print & Social",
             },
           ].map((b, i) => (
             <div
@@ -265,6 +265,13 @@ export default function HeroSection() {
               </div>
             </div>
           ))}
+
+          <p
+            data-h-sub
+            className="font-nehomi text-sm sm:text-base font-bold text-hovs-emerald uppercase tracking-[0.3em] mb-5"
+          >
+            Humaira Shaheen — Figma &amp; Graphic Designer
+          </p>
 
           <div data-h-heading style={{ perspective: "800px" }}>
             <h1 className="font-nehomi hero-display font-bold uppercase text-hovs-cream select-none tracking-tight text-center">
@@ -319,9 +326,9 @@ export default function HeroSection() {
             </span>
             , and{" "}
             <span className="text-hovs-cream font-medium">
-              production applications
+              logos
             </span>{" "}
-            for ambitious teams.
+            for ambitious brands.
           </p>
 
           <div
@@ -332,9 +339,9 @@ export default function HeroSection() {
             <span className="w-1 h-1 rounded-full bg-hovs-border" />
             <span>Graphics</span>
             <span className="w-1 h-1 rounded-full bg-hovs-border" />
-            <span>Mobile</span>
+            <span>Branding</span>
             <span className="w-1 h-1 rounded-full bg-hovs-border" />
-            <span>Web</span>
+            <span>Packaging</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
@@ -360,10 +367,10 @@ export default function HeroSection() {
             </a>
             <a
               data-h-cta
-              href="#app-web-lab"
+              href="#work-01"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-hovs-surface/50 border border-hovs-border/40 hover:border-hovs-emerald/40 text-hovs-cream font-menutal text-xs sm:text-sm transition-all duration-300 backdrop-blur-xl"
             >
-              Live Lab
+              Selected Work
               <svg
                 className="w-3 h-3"
                 fill="none"
@@ -399,18 +406,18 @@ export default function HeroSection() {
             </div>
             <div className="flex items-center gap-6 text-[10px] font-menutal text-hovs-muted/70 uppercase tracking-[0.2em]">
               <div className="text-center">
-                <span className="font-nehomi text-hovs-emerald font-black text-sm block">85+</span>
-                <span>Products Shipped</span>
+                <span className="font-nehomi text-hovs-emerald font-black text-sm block">60+</span>
+                <span>Brand Projects</span>
               </div>
               <span className="w-px h-6 bg-hovs-border" />
               <div className="text-center">
-                <span className="font-nehomi text-hovs-lime font-black text-sm block">6+</span>
+                <span className="font-nehomi text-hovs-lime font-black text-sm block">5+</span>
                 <span>Years Active</span>
               </div>
               <span className="w-px h-6 bg-hovs-border" />
               <div className="text-center">
-                <span className="font-nehomi text-hovs-cream font-black text-sm block">14</span>
-                <span>Design Awards</span>
+                <span className="font-nehomi text-hovs-cream font-black text-sm block">40+</span>
+                <span>Happy Clients</span>
               </div>
             </div>
             <button

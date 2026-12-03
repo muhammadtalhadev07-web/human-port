@@ -25,9 +25,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HOUSE OF DESIGN — Senior Figma & Graphic Direction",
+  title: "Humaira Shaheen — Figma & Graphic Designer | Brand Identity & Logo Design",
   description:
-    "Crafting iconic Figma design systems, graphic brand identities, and high-performance mobile & web applications.",
+    "Humaira Shaheen is a Figma & graphic designer crafting brand identities, company logos, packaging, print and social media design — from Figma design systems to complete brand books.",
 };
 
 export default function RootLayout({

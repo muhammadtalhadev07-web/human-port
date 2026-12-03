@@ -89,23 +89,23 @@ export default function BioManifesto() {
           <span>✣ THE PRAXIS MANIFESTO</span>
         </div>
         <h2 className="font-nehomi editorial-lead font-bold text-hovs-cream">
-          I&apos;m the founder & principal creator at{" "}
-          <span className="text-hovs-emerald">✣ HOUSE OF DESIGN</span>,
-          bridging{" "}
+          I&apos;m{" "}
+          <span className="text-hovs-emerald">Humaira Shaheen</span> — a
+          Figma &amp; Graphic Designer, bridging{" "}
           <span className="underline decoration-hovs-emerald decoration-2 underline-offset-8">
             Figma UI/UX & Graphic Design
           </span>{" "}
-          with production{" "}
+          with{" "}
           <span className="text-hovs-emerald">
-            Mobile & Web Development
+            brand identity, logos & packaging
           </span>
           .
         </h2>
         <p className="font-menutal text-base sm:text-lg text-hovs-muted leading-relaxed max-w-2xl">
-          We believe in digital products and graphic systems that have a strong
+          I believe in brands and graphic systems that have a strong
           point of view. By combining Swiss editorial grid precision with modern
-          Figma component architecture and full-stack engineering, every app and
-          brand is built to endure.
+          Figma component architecture, every logo, brand and package is
+          designed to endure.
         </p>
         <div
           data-bio-tags
@@ -117,15 +117,15 @@ export default function BioManifesto() {
           </div>
           <div data-bio-tag className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-hovs-warm" />
-            <span>Brand & Graphic Art</span>
+            <span>Brand & Logo Design</span>
           </div>
           <div data-bio-tag className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-hovs-emerald" />
-            <span>iOS & Android Apps</span>
+            <span>Packaging & Print</span>
           </div>
           <div data-bio-tag className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-hovs-warm" />
-            <span>Next.js Web Platforms</span>
+            <span>Social & Editorial</span>
           </div>
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function BioManifesto() {
           <div className="portrait-inner-box aspect-[4/4.3] rounded-xl border border-hovs-border relative overflow-hidden flex flex-col justify-between">
             <Image
               src="/images/portrait.png"
-              alt="Creative Director portrait"
+              alt="Humaira Shaheen portrait"
               fill
               className="object-cover object-top"
               priority
@@ -149,17 +149,17 @@ export default function BioManifesto() {
             <div className="absolute bottom-14 right-3 w-5 h-5 border-b-2 border-r-2 border-hovs-emerald/50 rounded-br z-20" />
 
             <div className="relative z-20 p-5 flex justify-between items-center text-[11px] font-menutal text-hovs-emerald uppercase tracking-widest">
-              <span className="bg-hovs-bg/70 backdrop-blur-sm px-2 py-0.5 rounded">✣ PRINCIPAL</span>
-              <span className="bg-hovs-bg/70 backdrop-blur-sm px-2 py-0.5 rounded">DESIGN + CODE</span>
+              <span className="bg-hovs-bg/70 backdrop-blur-sm px-2 py-0.5 rounded">✣ DESIGN</span>
+              <span className="bg-hovs-bg/70 backdrop-blur-sm px-2 py-0.5 rounded">FIGMA + BRAND</span>
             </div>
 
             <div className="relative z-20 mt-auto p-5 pt-3 border-t border-hovs-border/60 flex items-end justify-between bg-gradient-to-t from-hovs-bg/80 to-transparent">
               <div>
                 <h3 className="font-nehomi text-lg font-extrabold text-hovs-cream">
-                  CREATIVE DIRECTOR
+                  HUMAIRA SHAHEEN
                 </h3>
                 <p className="font-menutal text-xs text-hovs-muted">
-                  Figma, Graphics, Mobile & Web
+                  Figma & Graphic Designer
                 </p>
               </div>
               <span className="theme-pill-lime px-2.5 py-1 rounded bg-hovs-lime text-hovs-bg font-nehomi font-black text-[10px]">

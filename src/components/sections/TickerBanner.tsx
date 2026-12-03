@@ -47,9 +47,9 @@ export default function TickerBanner() {
     <>
       <span className="flex items-center gap-3 shrink-0">
         <span className="theme-pill-lime px-2 py-0.5 bg-hovs-lime text-hovs-bg font-bold rounded text-[11px] uppercase">
-          FULL-STACK STUDIO
+          FIGMA &amp; GRAPHIC DESIGN
         </span>{" "}
-        Figma UI/UX &middot; Graphic Design &middot; Mobile Apps &middot; Web Development &rarr;
+        Figma UI/UX &middot; Graphic Design &middot; Brand Identity &middot; Logo Design &middot; Packaging &middot; Print &amp; Social &rarr;
       </span>
       <span className="text-hovs-emerald shrink-0">&#10019;</span>
       <span className="shrink-0">
@@ -57,7 +57,7 @@ export default function TickerBanner() {
       </span>
       <span className="text-hovs-emerald shrink-0">&#10019;</span>
       <span className="shrink-0">
-        Full-Stack Creative Studio &mdash; Design &bull; Code &bull; Ship &rarr;
+        Figma &amp; Graphic Design Studio &mdash; Logos &bull; Branding &bull; Packaging &rarr;
       </span>
       <span className="text-hovs-emerald shrink-0">&#10019;</span>
     </>
