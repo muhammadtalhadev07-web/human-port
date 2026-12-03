@@ -36,14 +36,26 @@ export default function ReaderModal({
           <p className="font-menutal text-base text-hovs-muted leading-relaxed mb-6">
             {project.caption.description}
           </p>
-          <div className="grid grid-cols-2 gap-4 text-xs font-menutal">
-            <div className="p-4 rounded-xl bg-hovs-bg border border-hovs-border text-hovs-lime">
-              ✓ 320+ Figma Component Variants
-            </div>
-            <div className="p-4 rounded-xl bg-hovs-bg border border-hovs-border text-hovs-emerald">
-              ✓ Golden-Ratio Vector Brand Grid
-            </div>
+          <div className="text-xs font-menutal text-hovs-muted uppercase tracking-widest mb-3">
+            {project.category}
           </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-menutal">
+            {project.slides.map((slide, i) => (
+              <div
+                key={slide.label}
+                className="p-4 rounded-xl bg-hovs-bg border border-hovs-border text-hovs-cream"
+              >
+                <span className="block font-nehomi font-black text-hovs-coral mb-1">
+                  0{i + 1}
+                </span>
+                {slide.label.replace(/^\d+ \/\/ /, "")}
+              </div>
+            ))}
+          </div>
+          <p className="font-menutal text-xs text-hovs-muted mt-5 leading-relaxed">
+            Fictional placeholder brand — the logo, Figma system and brand-in-use
+            mockups above show what a finished identity looks like.
+          </p>
         </div>
       </div>
     </div>

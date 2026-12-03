@@ -56,39 +56,38 @@ export const projects: ProjectData[] = [
     id: "slider-1",
     number: "01",
     total: "03",
-    accentColor: "lime",
-    category: "FIGMA DESIGN SYSTEM & BRAND IDENTITY",
+    accentColor: "warm",
+    category: "LUXURY SKINCARE • BRAND IDENTITY & LOGO",
     slides: [
       {
-        label: "01 // ORBIT TELEMETRY",
+        label: "01 // LOGO",
         sublabel: "01",
       },
       {
-        label: "02 // FIGMA TOKENS",
+        label: "02 // FIGMA SYSTEM",
         sublabel: "02",
       },
       {
-        label: "03 // FLIGHT PATCHES",
+        label: "03 // BRAND IN USE",
         sublabel: "03",
       },
     ],
     caption: {
-      tag: "Brand Identity, Figma UI/UX System",
-      title:
-        "AETHER — Branding & Figma Design System for Orbital Telemetry",
+      tag: "Brand Identity, Logo Design & Packaging",
+      title: "NOOR — Luxury Skincare Brand Identity",
       description:
-        "A fictional brand identity built around deep-space exploration: the logomark reflects elliptical orbital dips, the Figma design system holds the typography, colour tokens and components, and the print work covers embroidered mission patches and launch graphics.",
+        "A fictional luxury skincare brand, designed from the first sketch: a soft, glowing logomark, a warm Figma colour and type system, and packaging that feels calm and premium on the shelf — jars, boxes and labels, all in one identity.",
     },
     thumbs: [
       {
-        title: "[ AETHER // 01 ]",
-        titleColor: "text-hovs-lime",
-        description: "The mission type identifier and logomark lockup.",
+        title: "[ NOOR // 01 ]",
+        titleColor: "text-hovs-coral",
+        description: "The NOOR logomark — a glowing drop drawn on a grid.",
       },
       {
-        title: "❖ 320+ Tokens",
-        titleColor: "text-hovs-emerald",
-        description: "Figma Smart-Animate brand widgets and tokens.",
+        title: "❖ Figma System",
+        titleColor: "text-hovs-violet",
+        description: "Colour tokens, type scale and Figma components.",
       },
     ],
   },
@@ -97,27 +96,27 @@ export const projects: ProjectData[] = [
     number: "02",
     total: "03",
     accentColor: "emerald",
-    category: "PRODUCT DESIGN, BRAND IDENTITY & PACKAGING",
+    category: "FIGMA UI/UX • BRAND IDENTITY & MASCOT",
     slides: [
       {
-        label: "01 // VISUAL ENGINE",
+        label: "01 // LOGO",
         sublabel: "01",
       },
       {
-        label: "02 // MASCOT VECTOR",
+        label: "02 // FIGMA SYSTEM",
         sublabel: "02",
       },
       {
-        label: "03 // BRAND PRINT",
+        label: "03 // BRAND IN USE",
         sublabel: "03",
       },
     ],
     caption: {
       tag: "Brand Identity, Figma Product Design",
       title:
-        "KINETIX — Building a Peaceful Oasis Within the Chaos of the Internet",
+        "KINETIX — Figma UI/UX for a Calm Reading App",
       description:
-        "A fictional product brand designed end to end in Figma: the complete product design, the custom mascot illustration, and an editorial typography pairing — bold display for expressive cards and a refined sans-serif for frictionless reading — plus print postcards and packaging.",
+        "A fictional calm reading app, designed end to end in Figma: the app screens and components, the custom mascot illustration, and an editorial typography pairing — bold display for expressive cards and a refined sans-serif for easy reading — plus the mascot poster and print postcards.",
     },
     thumbs: [
       {
@@ -127,8 +126,8 @@ export const projects: ProjectData[] = [
       },
       {
         title: "The Mind Guy™",
-        titleColor: "text-hovs-lime",
-        description: "Our beloved vector mascot & enamel pin.",
+        titleColor: "text-hovs-violet",
+        description: "Hand-drawn vector mascot, poster & enamel pin.",
       },
     ],
   },
@@ -136,39 +135,38 @@ export const projects: ProjectData[] = [
     id: "slider-3",
     number: "03",
     total: "03",
-    accentColor: "warm",
-    category: "GRAPHIC POSTER DESIGN, BRANDING & PACKAGING",
+    accentColor: "lime",
+    category: "PACKAGING • POSTER SYSTEM & BRAND IDENTITY",
     slides: [
       {
-        label: "01 // SWISS POSTERS",
+        label: "01 // LOGO",
         sublabel: "01",
       },
       {
-        label: "02 // PACKAGING SYSTEM",
+        label: "02 // FIGMA SYSTEM",
         sublabel: "02",
       },
       {
-        label: "03 // PRINT EDITION",
+        label: "03 // BRAND IN USE",
         sublabel: "03",
       },
     ],
     caption: {
       tag: "Graphic Design, Brand Identity & Packaging",
-      title:
-        "AD ASTRA & BOTANICA — Graphic Poster Systems & Packaging Identity",
+      title: "BOTANICA — Packaging & Poster System",
       description:
-        "Combining classic Swiss typographic poster design with custom packaging dielines and print-ready artwork. Every headline uses bold display type with archival specifications, and every pack is built on a precise dieline.",
+        "A fictional botanical brand: a leaf logomark, a fresh Figma colour and type system, and a full packaging dieline — foil-stamped boxes, embossed sleeves and a Swiss poster series, all printed on archival paper.",
     },
     thumbs: [
       {
-        title: "LOS // POSTER",
-        titleColor: "text-hovs-warm",
-        description: "Limited museum-grade screenprint series.",
+        title: "B™ // LOGO",
+        titleColor: "text-hovs-lime",
+        description: "The BOTANICA leaf logomark and lockup.",
       },
       {
         title: "500 PRINTS ↗",
         titleColor: "text-hovs-emerald",
-        description: "Foil-stamped packaging & print edition.",
+        description: "Foil-stamped packaging & poster edition.",
       },
     ],
   },
@@ -193,7 +191,7 @@ export const timelineRoles: TimelineRole[] = [
     title: "Humaira Shaheen — Senior Figma & Brand Designer",
     description:
       "Leading brand identity, logo design and Figma design systems for small brands and studios — from first sketch to a complete brand book, packaging and social media kit.",
-    dotColor: "bg-hovs-emerald shadow-[0_0_15px_#00E599]",
+    dotColor: "bg-hovs-emerald shadow-[0_0_15px_#FF5C38]",
     hoverBorder: "hover:border-hovs-emerald",
   },
   {
@@ -224,7 +222,7 @@ export const masteryBars = [
   {
     label: "Figma UI/UX & Design Systems",
     value: 98,
-    gradient: "from-hovs-lime to-hovs-emerald",
+    gradient: "from-hovs-coral to-hovs-violet",
   },
   {
     label: "Logo & Brand Identity",

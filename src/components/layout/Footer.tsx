@@ -57,13 +57,13 @@ export default function Footer() {
       const coreRadius = 55 + Math.sin(tick * 2.5) * 18;
       const coreGrad = ctx!.createRadialGradient(vanishX, horizonY, 2, vanishX, horizonY, coreRadius);
       if (isLight) {
-        coreGrad.addColorStop(0, "rgba(0, 158, 102, 0.5)");
-        coreGrad.addColorStop(0.5, "rgba(0, 158, 102, 0.15)");
-        coreGrad.addColorStop(1, "rgba(0, 158, 102, 0)");
+        coreGrad.addColorStop(0, "rgba(232, 72, 31, 0.5)");
+        coreGrad.addColorStop(0.5, "rgba(91, 75, 214, 0.18)");
+        coreGrad.addColorStop(1, "rgba(232, 72, 31, 0)");
       } else {
-        coreGrad.addColorStop(0, "rgba(210, 255, 40, 0.7)");
-        coreGrad.addColorStop(0.4, "rgba(0, 229, 153, 0.35)");
-        coreGrad.addColorStop(1, "rgba(6, 8, 7, 0)");
+        coreGrad.addColorStop(0, "rgba(255, 92, 56, 0.7)");
+        coreGrad.addColorStop(0.4, "rgba(139, 124, 255, 0.35)");
+        coreGrad.addColorStop(1, "rgba(16, 18, 16, 0)");
       }
       ctx!.fillStyle = coreGrad;
       ctx!.fillRect(0, 0, w, h);
@@ -74,7 +74,7 @@ export default function Footer() {
         ctx!.beginPath();
         ctx!.moveTo(vanishX, horizonY);
         ctx!.lineTo(bottomX, h);
-        ctx!.strokeStyle = isLight ? "rgba(0, 158, 102, 0.1)" : "rgba(0, 229, 153, 0.12)";
+        ctx!.strokeStyle = isLight ? "rgba(232, 72, 31, 0.12)" : "rgba(139, 124, 255, 0.14)";
         ctx!.lineWidth = i === 0 ? 1.5 : 0.8;
         ctx!.stroke();
       }
@@ -87,7 +87,7 @@ export default function Footer() {
         ctx!.beginPath();
         ctx!.moveTo(0, py);
         ctx!.lineTo(w, py);
-        ctx!.strokeStyle = isLight ? `rgba(17, 26, 21, ${alpha})` : `rgba(210, 255, 40, ${alpha})`;
+        ctx!.strokeStyle = isLight ? `rgba(22, 19, 14, ${alpha})` : `rgba(255, 92, 56, ${alpha})`;
         ctx!.lineWidth = 0.8;
         ctx!.stroke();
       }
@@ -170,7 +170,7 @@ export default function Footer() {
           <div data-footer-cta className="mt-10 flex flex-wrap justify-center gap-3">
             <button
               onClick={copyEmail}
-              className="theme-pill-lime group px-8 py-4 rounded-full bg-hovs-lime text-hovs-bg font-nehomi font-bold text-sm uppercase tracking-wider hover:scale-[1.03] active:scale-[0.97] transition-transform duration-300 shadow-[0_0_60px_rgba(0,229,153,0.12)] flex items-center gap-3"
+              className="theme-pill-lime group px-8 py-4 rounded-full bg-hovs-coral text-white font-nehomi font-bold text-sm uppercase tracking-wider hover:scale-[1.03] active:scale-[0.97] transition-transform duration-300 shadow-[0_0_60px_rgba(255,92,56,0.25)] flex items-center gap-3"
             >
               <span>{copied ? "Copied!" : "Copy Email"}</span>
               <svg className="w-4 h-4 group-hover:rotate-45 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

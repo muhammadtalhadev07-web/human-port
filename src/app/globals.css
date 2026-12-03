@@ -1,31 +1,38 @@
 @import "tailwindcss";
 
-/* ── Design Token Variables (Dark Default, Light via .light-mode) ── */
+/* ── Warm Editorial Studio Tokens (Dark Default, Light via .light-mode) ──
+   Dark: deep ink #101210, cream text, coral #FF5C38, violet #8B7CFF,
+   lime #D8FF3E, emerald #00D68F. Light: warm paper #FFF7E8, ink #16130E. */
 :root {
-  --bg: #060807;
-  --surface: #0D1210;
-  --panel: #131A17;
-  --border: #1F2B25;
-  --cream: #F4F3EF;
-  --muted: #8E9893;
-  --lime: #D2FF28;
-  --emerald: #00E599;
-  --warm: #FF5E36;
-  --card-grad-start: #0E1914;
-  --card-grad-end: #060807;
+  --bg: #101210;
+  --surface: #1A1D1A;
+  --panel: #222622;
+  --border: #333833;
+  --cream: #FFF6E9;
+  --muted: #A8AFA4;
+  --lime: #D8FF3E;
+  --emerald: #00D68F;
+  --warm: #FF5C38;
+  --coral: #FF5C38;
+  --violet: #8B7CFF;
+  --card-grad-start: #1C201C;
+  --card-grad-end: #101210;
 }
 
 html.light-mode {
-  --bg: #F6F5F0;
+  --bg: #FFF7E8;
   --surface: #FFFFFF;
-  --panel: #EBE9E0;
-  --border: #DCD9CE;
-  --cream: #0B110E;
-  --muted: #57635D;
-  --lime: #111A15;
-  --emerald: #009E66;
+  --panel: #F3EAD6;
+  --border: #E3D6BC;
+  --cream: #16130E;
+  --muted: #6B6252;
+  --lime: #9DBB12;
+  --emerald: #008A5C;
+  --warm: #E8481F;
+  --coral: #E8481F;
+  --violet: #5B4BD6;
   --card-grad-start: #FFFFFF;
-  --card-grad-end: #EFECE4;
+  --card-grad-end: #F7EDDA;
 }
 
 /* ── Tailwind v4 Theme Extension ── */
@@ -39,6 +46,8 @@ html.light-mode {
   --color-hovs-lime: var(--lime);
   --color-hovs-emerald: var(--emerald);
   --color-hovs-warm: var(--warm);
+  --color-hovs-coral: var(--coral);
+  --color-hovs-violet: var(--violet);
 }
 
 @theme inline {
@@ -71,8 +80,8 @@ h1, h2, h3, h4, .font-heading {
 }
 
 ::selection {
-  background-color: var(--lime);
-  color: var(--bg);
+  background-color: var(--coral);
+  color: #FFF6E9;
 }
 
 /* ── Fluid Typography Scale ── */
@@ -103,11 +112,49 @@ h1, h2, h3, h4, .font-heading {
   padding-right: clamp(1.25rem, 4vw, 4rem);
 }
 
-/* ── Film Grain Overlay ── */
+/* ── Warm Paper Grain Overlay ── */
 .film-grain {
-  background-image: radial-gradient(rgba(210, 255, 40, 0.06) 1px, transparent 0);
+  background-image: radial-gradient(rgba(255, 92, 56, 0.05) 1px, transparent 0);
   background-size: 32px 32px;
 }
+
+/* ── Hero Backdrop: soft gradient blobs + dotted Figma grid ── */
+.hero-backdrop {
+  background:
+    radial-gradient(ellipse 55% 45% at 18% 20%, rgba(255, 92, 56, 0.20) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 42% at 84% 18%, rgba(139, 124, 255, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 40% at 70% 88%, rgba(216, 255, 62, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 36% at 22% 85%, rgba(0, 214, 143, 0.12) 0%, transparent 65%);
+}
+html.light-mode .hero-backdrop {
+  background:
+    radial-gradient(ellipse 55% 45% at 18% 20%, rgba(255, 92, 56, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 42% at 84% 18%, rgba(91, 75, 214, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 40% at 70% 88%, rgba(157, 187, 18, 0.20) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 36% at 22% 85%, rgba(0, 138, 92, 0.12) 0%, transparent 65%);
+}
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+  will-change: transform;
+}
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(255, 246, 233, 0.16) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 78%);
+}
+html.light-mode .hero-dot-grid {
+  background-image: radial-gradient(rgba(22, 19, 14, 0.14) 1.2px, transparent 1.2px);
+}
+@keyframes blobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(36px, -28px) scale(1.12); }
+}
+.hero-blob-drift { animation: blobDrift 12s ease-in-out infinite; }
+.hero-blob-drift-slow { animation: blobDrift 17s ease-in-out infinite reverse; }
 
 /* ── Ticker Animations ── */
 @keyframes ticker {
@@ -160,7 +207,6 @@ h1, h2, h3, h4, .font-heading {
 }
 .spin-seal { animation: spinSlow 18s linear infinite; }
 
-
 /* ── Interactive Card ── */
 .interactive-card {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -169,15 +215,18 @@ h1, h2, h3, h4, .font-heading {
 }
 .interactive-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 24px 48px -12px rgba(0, 229, 153, 0.14);
+  box-shadow: 0 24px 48px -12px rgba(255, 92, 56, 0.18);
+}
+html.light-mode .interactive-card:hover {
+  box-shadow: 0 24px 48px -16px rgba(22, 19, 14, 0.28);
 }
 
-/* ── Hero Grid Background ── */
+/* ── Hero Grid Background (legacy, kept for other sections) ── */
 .hero-grid-bg {
   background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(0, 229, 153, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 229, 153, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(139, 124, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 124, 255, 0.08) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
 }
@@ -197,7 +246,7 @@ h1, h2, h3, h4, .font-heading {
 .slide-progress-fill {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #D2FF28, #00E599);
+  background: linear-gradient(90deg, var(--coral), var(--violet), var(--lime));
   transition: width 0.1s linear;
 }
 
@@ -240,17 +289,21 @@ h1, h2, h3, h4, .font-heading {
 
 /* ── Light Mode Overrides ── */
 html.light-mode .bg-hovs-lime {
-  color: #F6F5F0 !important;
+  color: #16130E !important;
 }
 html.light-mode .theme-pill-lime {
-  background-color: #0B110E !important;
-  color: #D2FF28 !important;
+  background-color: #16130E !important;
+  color: #D8FF3E !important;
 }
 html.light-mode .hero-adaptive-slide {
-  background: linear-gradient(135deg, #FFFFFF 0%, #ECE9DF 100%) !important;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7EDDA 100%) !important;
 }
 html.light-mode .portrait-inner-box {
-  background-color: #F6F5F0 !important;
+  background-color: #FFF7E8 !important;
+}
+html.light-mode .interactive-card,
+html.light-mode .glow-border-hover:hover {
+  box-shadow: 0 18px 40px -18px rgba(22, 19, 14, 0.25);
 }
 
 /* ── Shimmer Gradient Animation ── */
@@ -263,9 +316,9 @@ html.light-mode .portrait-inner-box {
   background: linear-gradient(
     90deg,
     var(--cream) 0%,
-    var(--emerald) 25%,
-    var(--lime) 50%,
-    var(--emerald) 75%,
+    var(--coral) 25%,
+    var(--violet) 50%,
+    var(--lime) 75%,
     var(--cream) 100%
   );
   background-size: 200% 100%;
@@ -286,11 +339,11 @@ html.light-mode .portrait-inner-box {
   transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
 .glow-border-hover:hover {
-  box-shadow: 0 0 30px rgba(0, 229, 153, 0.1), 0 0 60px rgba(0, 229, 153, 0.05);
+  box-shadow: 0 0 30px rgba(255, 92, 56, 0.12), 0 0 60px rgba(139, 124, 255, 0.08);
 }
 
 /* ── Custom Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--emerald); }
+::-webkit-scrollbar-thumb:hover { background: var(--coral); }

@@ -12,7 +12,7 @@ interface ParticleFieldProps {
 
 export default function ParticleField({
   count = 80,
-  color = "#00E599",
+  color = "#8B7CFF",
   speed = 0.3,
   className = "",
 }: ParticleFieldProps) {
@@ -103,7 +103,7 @@ export default function ParticleField({
 
     const obs = new MutationObserver(() => {
       const isLight = document.documentElement.classList.contains("light-mode");
-      material.color.set(isLight ? "#0D7A53" : color);
+      material.color.set(isLight ? "#5B4BD6" : color);
     });
     obs.observe(document.documentElement, {
       attributes: true,

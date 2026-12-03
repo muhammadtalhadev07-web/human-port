@@ -64,7 +64,7 @@ export default function ImageSlot({
         className="absolute inset-0 opacity-[0.035]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #00E599 1px, transparent 1px), linear-gradient(to bottom, #00E599 1px, transparent 1px)",
+            "linear-gradient(to right, #00D68F 1px, transparent 1px), linear-gradient(to bottom, #00D68F 1px, transparent 1px)",
           backgroundSize: "18px 18px",
         }}
       />

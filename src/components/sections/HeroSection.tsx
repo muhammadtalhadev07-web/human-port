@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useTheme } from "@/providers/ThemeProvider";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import HeroGL from "@/components/webgl/HeroGL";
+import HeroBackdrop from "@/components/ui/HeroBackdrop";
 
 export default function HeroSection() {
   const { toggleTheme } = useTheme();
@@ -15,26 +15,32 @@ export default function HeroSection() {
 
     const ctx = gsap.context(() => {
       gsap.set("[data-h-line]", { yPercent: 120, rotateX: -40, opacity: 0 });
+      gsap.set("[data-h-name]", { y: 40, opacity: 0 });
       gsap.set("[data-h-pill]", { y: 20, opacity: 0, scale: 0.95 });
       gsap.set("[data-h-rule]", { scaleX: 0 });
       gsap.set("[data-h-sub]", { y: 16, opacity: 0 });
       gsap.set("[data-h-cta]", { y: 20, opacity: 0 });
       gsap.set("[data-h-badge]", { scale: 0, opacity: 0 });
       gsap.set("[data-h-bottom]", { y: 10, opacity: 0 });
-      gsap.set("[data-h-mesh]", { opacity: 0 });
+      gsap.set("[data-h-backdrop]", { opacity: 0 });
       gsap.set("[data-h-glow]", { opacity: 0, scale: 0.8 });
 
       const tl = gsap.timeline({ delay: 0.1 });
 
-      tl.to("[data-h-mesh]", {
+      tl.to("[data-h-backdrop]", {
         opacity: 1,
-        duration: 2.4,
+        duration: 1.6,
         ease: "power2.inOut",
       })
         .to(
           "[data-h-glow]",
           { opacity: 1, scale: 1, duration: 2, ease: "power2.out" },
           0
+        )
+        .to(
+          "[data-h-name]",
+          { y: 0, opacity: 1, duration: 1, ease: "expo.out" },
+          0.15
         )
         .to(
           "[data-h-line]",
@@ -46,17 +52,17 @@ export default function HeroSection() {
             stagger: 0.14,
             ease: "expo.out",
           },
-          0.2
+          0.35
         )
         .to(
           "[data-h-pill]",
           { y: 0, opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" },
-          0.5
+          0.6
         )
         .to(
           "[data-h-rule]",
           { scaleX: 1, duration: 1.4, ease: "power2.inOut" },
-          0.6
+          0.7
         )
         .to(
           "[data-h-sub]",
@@ -67,7 +73,7 @@ export default function HeroSection() {
             stagger: 0.1,
             ease: "power3.out",
           },
-          0.8
+          0.9
         )
         .to(
           "[data-h-cta]",
@@ -78,7 +84,7 @@ export default function HeroSection() {
             stagger: 0.1,
             ease: "power3.out",
           },
-          1.0
+          1.1
         )
         .to(
           "[data-h-badge]",
@@ -89,16 +95,16 @@ export default function HeroSection() {
             stagger: 0.06,
             ease: "elastic.out(1, 0.6)",
           },
-          1.0
+          1.1
         )
         .to(
           "[data-h-bottom]",
           { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
-          1.2
+          1.3
         );
 
       gsap.to("[data-h-heading]", {
-        yPercent: -15,
+        yPercent: -12,
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -108,8 +114,8 @@ export default function HeroSection() {
         },
       });
 
-      gsap.to("[data-h-mesh]", {
-        yPercent: 10,
+      gsap.to("[data-h-backdrop]", {
+        yPercent: 8,
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -119,8 +125,8 @@ export default function HeroSection() {
         },
       });
 
-      gsap.to("[data-h-emerald]", {
-        textShadow: "0 0 40px rgba(0,229,153,0.4)",
+      gsap.to("[data-h-accent]", {
+        textShadow: "0 0 40px rgba(255,92,56,0.45)",
         duration: 2,
         repeat: -1,
         yoyo: true,
@@ -171,11 +177,9 @@ export default function HeroSection() {
       id="hero-section"
       className="relative w-full min-h-screen flex flex-col justify-between pt-6 sm:pt-10 pb-8 overflow-hidden bg-hovs-bg"
     >
-      <div
-        data-h-mesh
-        className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
-      >
-        <HeroGL />
+      {/* Warm editorial backdrop: gradient blobs + dotted grid + tools */}
+      <div data-h-backdrop className="absolute inset-0 z-0 overflow-hidden">
+        <HeroBackdrop />
       </div>
 
       <div
@@ -183,17 +187,7 @@ export default function HeroSection() {
         className="absolute inset-0 pointer-events-none z-[1]"
         style={{
           background:
-            "radial-gradient(ellipse 40% 35% at 50% 45%, rgba(0,229,153,0.06) 0%, transparent 70%)",
-        }}
-      />
-
-      <div
-        className="absolute inset-0 pointer-events-none z-[2] bg-hovs-bg"
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 55% 60% at 50% 48%, transparent 20%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.85) 80%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 55% 60% at 50% 48%, transparent 20%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.85) 80%)",
+            "radial-gradient(ellipse 40% 35% at 50% 45%, rgba(255,92,56,0.10) 0%, transparent 70%)",
         }}
       />
 
@@ -211,10 +205,10 @@ export default function HeroSection() {
         >
           <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-hovs-surface/60 border border-hovs-border/40 backdrop-blur-2xl text-[10px] sm:text-[11px] font-menutal text-hovs-muted uppercase tracking-[0.22em]">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hovs-emerald opacity-50" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-hovs-emerald" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hovs-coral opacity-50" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-hovs-coral" />
             </span>
-            Available for Projects &bull; 2025
+            Available for Projects &bull; 2026
           </div>
         </div>
 
@@ -223,16 +217,16 @@ export default function HeroSection() {
             {
               pos: "-left-20 top-4 sm:-left-28 sm:top-8",
               float: "float-badge-1",
-              dot: "bg-hovs-emerald",
-              t: "UI/UX",
-              sub: "Design Systems",
+              dot: "bg-hovs-coral",
+              t: "Logo",
+              sub: "Brand & Identity",
             },
             {
               pos: "-right-20 top-2 sm:-right-28 sm:top-6",
               float: "float-badge-2",
-              dot: "bg-hovs-warm",
-              t: "Logo",
-              sub: "Brand & Identity",
+              dot: "bg-hovs-violet",
+              t: "Figma",
+              sub: "UI/UX Systems",
             },
             {
               pos: "-left-12 bottom-8 sm:-left-20 sm:bottom-12",
@@ -244,7 +238,7 @@ export default function HeroSection() {
             {
               pos: "-right-12 bottom-6 sm:-right-20 sm:bottom-10",
               float: "float-badge-4",
-              dot: "bg-hovs-warm",
+              dot: "bg-hovs-coral",
               t: "Packaging",
               sub: "Print & Social",
             },
@@ -266,12 +260,15 @@ export default function HeroSection() {
             </div>
           ))}
 
-          <p
-            data-h-sub
-            className="font-nehomi text-sm sm:text-base font-bold text-hovs-emerald uppercase tracking-[0.3em] mb-5"
-          >
-            Humaira Shaheen — Figma &amp; Graphic Designer
-          </p>
+          {/* Prominent name — the person behind the work */}
+          <div data-h-name className="mb-5">
+            <p className="font-nehomi text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-hovs-cream leading-none">
+              Humaira <span className="text-hovs-coral">Shaheen</span>
+            </p>
+            <p className="font-menutal text-[11px] sm:text-xs font-semibold text-hovs-violet uppercase tracking-[0.32em] mt-2">
+              Figma &amp; Graphic Designer
+            </p>
+          </div>
 
           <div data-h-heading style={{ perspective: "800px" }}>
             <h1 className="font-nehomi hero-display font-bold uppercase text-hovs-cream select-none tracking-tight text-center">
@@ -286,8 +283,8 @@ export default function HeroSection() {
               <span className="block overflow-hidden pb-1">
                 <span
                   data-h-line
-                  data-h-emerald
-                  className="inline-block will-change-transform origin-bottom text-hovs-emerald"
+                  data-h-accent
+                  className="inline-block will-change-transform origin-bottom text-hovs-coral"
                 >
                   THEREFORE
                 </span>
@@ -308,7 +305,7 @@ export default function HeroSection() {
             className="mt-6 h-px w-56 mx-auto origin-center"
             style={{
               background:
-                "linear-gradient(90deg, transparent, var(--emerald), transparent)",
+                "linear-gradient(90deg, transparent, var(--coral), var(--violet), transparent)",
             }}
           />
 
@@ -318,17 +315,17 @@ export default function HeroSection() {
           >
             Crafting{" "}
             <span className="text-hovs-cream font-medium">
-              design systems
+              logos &amp; brand identities
             </span>
             ,{" "}
             <span className="text-hovs-cream font-medium">
-              brand identities
+              Figma design systems
             </span>
             , and{" "}
             <span className="text-hovs-cream font-medium">
-              logos
+              packaging &amp; print
             </span>{" "}
-            for ambitious brands.
+            for brands people remember.
           </p>
 
           <div
@@ -337,9 +334,9 @@ export default function HeroSection() {
           >
             <span>Figma</span>
             <span className="w-1 h-1 rounded-full bg-hovs-border" />
-            <span>Graphics</span>
-            <span className="w-1 h-1 rounded-full bg-hovs-border" />
             <span>Branding</span>
+            <span className="w-1 h-1 rounded-full bg-hovs-border" />
+            <span>Logos</span>
             <span className="w-1 h-1 rounded-full bg-hovs-border" />
             <span>Packaging</span>
           </div>
@@ -348,7 +345,7 @@ export default function HeroSection() {
             <a
               data-h-cta
               href="#services-bento"
-              className="group theme-pill-lime inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-hovs-lime text-hovs-bg font-nehomi font-bold text-xs sm:text-sm uppercase tracking-wider hover:scale-[1.03] active:scale-[0.97] transition-transform duration-300 shadow-[0_0_60px_rgba(0,229,153,0.12)]"
+              className="group theme-pill-lime inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-hovs-coral text-white font-nehomi font-bold text-xs sm:text-sm uppercase tracking-wider hover:scale-[1.03] active:scale-[0.97] transition-transform duration-300 shadow-[0_0_60px_rgba(255,92,56,0.25)]"
             >
               <span>View Work</span>
               <svg
@@ -368,7 +365,7 @@ export default function HeroSection() {
             <a
               data-h-cta
               href="#work-01"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-hovs-surface/50 border border-hovs-border/40 hover:border-hovs-emerald/40 text-hovs-cream font-menutal text-xs sm:text-sm transition-all duration-300 backdrop-blur-xl"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-hovs-surface/50 border border-hovs-border/40 hover:border-hovs-violet/60 text-hovs-cream font-menutal text-xs sm:text-sm transition-all duration-300 backdrop-blur-xl"
             >
               Selected Work
               <svg
@@ -398,20 +395,20 @@ export default function HeroSection() {
               <span className="hidden sm:block w-px h-3 bg-hovs-border" />
               <div className="hidden sm:flex items-center gap-2 text-hovs-muted/80">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hovs-emerald opacity-40" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-hovs-emerald" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hovs-coral opacity-40" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-hovs-coral" />
                 </span>
                 <span>Scroll to explore</span>
               </div>
             </div>
             <div className="flex items-center gap-6 text-[10px] font-menutal text-hovs-muted/70 uppercase tracking-[0.2em]">
               <div className="text-center">
-                <span className="font-nehomi text-hovs-emerald font-black text-sm block">60+</span>
+                <span className="font-nehomi text-hovs-coral font-black text-sm block">60+</span>
                 <span>Brand Projects</span>
               </div>
               <span className="w-px h-6 bg-hovs-border" />
               <div className="text-center">
-                <span className="font-nehomi text-hovs-lime font-black text-sm block">5+</span>
+                <span className="font-nehomi text-hovs-violet font-black text-sm block">5+</span>
                 <span>Years Active</span>
               </div>
               <span className="w-px h-6 bg-hovs-border" />
@@ -422,7 +419,7 @@ export default function HeroSection() {
             </div>
             <button
               onClick={toggleTheme}
-              className="text-[10px] font-menutal text-hovs-muted/60 uppercase tracking-[0.25em] hover:text-hovs-emerald transition-colors cursor-pointer"
+              className="text-[10px] font-menutal text-hovs-muted/60 uppercase tracking-[0.25em] hover:text-hovs-coral transition-colors cursor-pointer"
             >
               Toggle Theme
             </button>

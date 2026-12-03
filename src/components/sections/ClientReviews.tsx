@@ -82,7 +82,7 @@ export default function ClientReviews() {
       className="editorial-container py-8 overflow-hidden"
     >
       <div className="rounded-3xl bg-hovs-surface border border-hovs-border p-8 sm:p-12 lg:p-16 relative overflow-hidden">
-        <ParticleField count={40} color="#D2FF28" speed={0.1} className="opacity-20" />
+        <ParticleField count={40} color="#FF5C38" speed={0.1} className="opacity-20" />
         <div
           data-cr-heading
           className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 border-b border-hovs-border pb-6 gap-4"

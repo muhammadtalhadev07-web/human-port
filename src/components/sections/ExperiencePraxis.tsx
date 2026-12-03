@@ -137,7 +137,7 @@ export default function ExperiencePraxis() {
       className="editorial-container py-12 overflow-hidden"
     >
       <div className="rounded-3xl bg-hovs-surface border border-hovs-border p-7 sm:p-12 lg:p-16 relative overflow-hidden">
-        <ParticleField count={50} color="#00E599" speed={0.15} className="opacity-30" />
+        <ParticleField count={50} color="#8B7CFF" speed={0.15} className="opacity-30" />
         <div
           data-exp-header
           className="flex flex-col md:flex-row md:items-end justify-between mb-14 border-b border-hovs-border pb-6 gap-4"
@@ -247,7 +247,7 @@ export default function ExperiencePraxis() {
               data-exp-role
               className="relative rounded-2xl bg-hovs-bg border border-hovs-border hover:border-hovs-emerald p-6 sm:p-7 transition"
             >
-              <span className="absolute -left-[35px] sm:-left-[43px] top-7 w-4 h-4 rounded-full bg-hovs-emerald border-4 border-hovs-surface shadow-[0_0_15px_#00E599]" />
+              <span className="absolute -left-[35px] sm:-left-[43px] top-7 w-4 h-4 rounded-full bg-hovs-emerald border-4 border-hovs-surface shadow-[0_0_15px_#00D68F]" />
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-menutal text-hovs-emerald mb-2">
                 <span>2023 &mdash; PRESENT</span>
                 <span className="px-2.5 py-0.5 rounded-full bg-hovs-emerald/15">
