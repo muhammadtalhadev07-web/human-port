@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 
 /* Custom cursor: a small white dot at the pointer plus a thin outlined
-   circle (~40px) that follows with a slight lag (requestAnimationFrame
-   lerp). It grows to ~72px and fills slightly over links, buttons and
-   [data-cursor] elements. Fine-pointer devices only — it never renders on
-   touch devices, and it is pointer-events-none so it can never block a
-   click. The native cursor is hidden only under (pointer: fine), see
-   globals.css. */
+   circle (~44px) that moves WITH the cursor — no trailing lag, the ring
+   sits exactly on the pointer every frame. It grows to ~76px and fills
+   slightly over links, buttons and [data-cursor] elements. Fine-pointer
+   devices only — it never renders on touch devices, and it is
+   pointer-events-none so it can never block a click. The native cursor is
+   hidden only under (pointer: fine), see globals.css. */
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -25,8 +25,6 @@ export default function CustomCursor() {
 
     let x = -100;
     let y = -100;
-    let rx = -100;
-    let ry = -100;
     let hovering = false;
     let visible = false;
     let raf = 0;
@@ -43,9 +41,8 @@ export default function CustomCursor() {
     };
 
     const loop = () => {
-      // Ring follows with lag; dot sits exactly on the pointer.
-      rx += (x - rx) * 0.16;
-      ry += (y - ry) * 0.16;
+      // Ring sits exactly on the pointer — it moves WITH the cursor,
+      // no lag. Dot sits exactly on the pointer too.
       const dot = dotRef.current;
       const ring = ringRef.current;
       if (dot) {
@@ -53,15 +50,15 @@ export default function CustomCursor() {
         dot.style.opacity = visible ? "1" : "0";
       }
       if (ring) {
-        const scale = hovering ? 72 / 40 : 1;
-        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${scale})`;
+        const scale = hovering ? 76 / 44 : 1;
+        ring.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
         ring.style.opacity = visible ? "1" : "0";
         ring.style.backgroundColor = hovering
-          ? "rgba(245, 245, 245, 0.14)"
+          ? "rgba(245, 245, 245, 0.16)"
           : "rgba(245, 245, 245, 0)";
         ring.style.borderColor = hovering
           ? "rgba(245, 245, 245, 1)"
-          : "rgba(245, 245, 245, 0.9)";
+          : "rgba(245, 245, 245, 1)";
       }
       raf = requestAnimationFrame(loop);
     };
