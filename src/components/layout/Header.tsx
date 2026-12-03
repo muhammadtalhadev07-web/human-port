@@ -6,8 +6,10 @@ interface HeaderProps {
   onMenuToggle: () => void;
 }
 
-/* Minimal dark bar: small HS monogram left, Index button right.
-   No theme toggle, no border/shadow. */
+/* Minimal dark bar.
+   Desktop (lg+): HS monogram + name left, plain text links centre/right,
+   white RESUME pill linking to /resume.
+   Mobile (<lg): only the hamburger; it opens the full-screen overlay. */
 export default function Header({ onMenuToggle }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full bg-[#0e0e0e]/90 backdrop-blur-md py-4">
@@ -23,28 +25,36 @@ export default function Header({ onMenuToggle }: HeaderProps) {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-[#a8a8a8]">
+        <nav className="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-[#a8a8a8]">
+          <a href="#projects" className="hover:text-[#f5f5f5] transition-colors">
+            Projects
+          </a>
           <a href="#about" className="hover:text-[#f5f5f5] transition-colors">
             About
           </a>
           <a href="#services" className="hover:text-[#f5f5f5] transition-colors">
             Services
           </a>
-          <a href="#projects" className="hover:text-[#f5f5f5] transition-colors">
-            Projects
-          </a>
           <a href="#contact" className="hover:text-[#f5f5f5] transition-colors">
             Contact
           </a>
         </nav>
 
+        <div className="hidden lg:flex items-center gap-3">
+          <a
+            href="/resume"
+            className="inline-flex items-center rounded-full bg-[#f5f5f5] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] hover:bg-white transition-colors"
+          >
+            Resume
+          </a>
+        </div>
+
         <button
           onClick={onMenuToggle}
-          className="inline-flex items-center gap-2 rounded-full border border-[#333333] px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] hover:border-[#f5f5f5] transition-colors"
-          aria-label="Open index menu"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] hover:border-[#f5f5f5] transition-colors"
+          aria-label="Open menu"
         >
-          <span>Index</span>
-          <Menu className="w-3.5 h-3.5" />
+          <Menu className="w-5 h-5" />
         </button>
       </div>
     </header>

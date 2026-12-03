@@ -113,6 +113,10 @@ h1, h2, h3, h4, .font-heading {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
 }
+@keyframes ticker-reverse {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
 
 .animate-ticker {
   display: flex;
@@ -121,6 +125,98 @@ h1, h2, h3, h4, .font-heading {
 }
 .animate-ticker:hover {
   animation-play-state: paused;
+}
+.animate-ticker-reverse {
+  display: flex;
+  width: max-content;
+  animation: ticker-reverse 36s linear infinite;
+}
+.animate-ticker-reverse:hover {
+  animation-play-state: paused;
+}
+.animate-ticker-slow {
+  display: flex;
+  width: max-content;
+  animation: ticker 48s linear infinite;
+}
+.animate-ticker-slow:hover {
+  animation-play-state: paused;
+}
+
+/* ── Scroll reveal (fade / rise on scroll into view) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Featured project rows: dimmed until scrolled into view / hovered ── */
+.project-row {
+  opacity: 0.35;
+  filter: grayscale(0.6);
+  transition: opacity 0.6s ease, filter 0.6s ease, background-color 0.3s ease;
+}
+.project-row.is-visible,
+.project-row:hover {
+  opacity: 1;
+  filter: grayscale(0);
+}
+.project-row .row-arrow-diagonal {
+  opacity: 1;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.project-row .row-arrow-straight {
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.project-row.is-visible:hover .row-arrow-diagonal,
+.project-row:hover .row-arrow-diagonal {
+  opacity: 0;
+  transform: translate(4px, -4px);
+}
+.project-row.is-visible:hover .row-arrow-straight,
+.project-row:hover .row-arrow-straight {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Serif accent word (Project Estimate heading) ── */
+.font-serif-accent {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* ── Script-style signature (hero) ── */
+.signature {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ── Hero load animation (CSS fallback / complement to GSAP) ── */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(48px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-load {
+  animation: hero-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Mobile overlay menu: staggered link rise ── */
+.menu-link {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu-open .menu-link {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ── Rotating circular badge ── */

@@ -4,12 +4,15 @@ import { useState } from "react";
 import Header from "@/components/layout/Header";
 import RepertoireDrawer from "@/components/layout/RepertoireDrawer";
 import ReaderModal from "@/components/ui/ReaderModal";
+import Reveal from "@/components/ui/Reveal";
 import HeroSimple from "@/components/sections/HeroSimple";
 import Marquee from "@/components/sections/Marquee";
 import AboutSection from "@/components/sections/AboutSection";
 import ServicesList from "@/components/sections/ServicesList";
 import MetricsCards from "@/components/sections/MetricsCards";
+import ProjectEstimate from "@/components/sections/ProjectEstimate";
 import ConnectBanner from "@/components/sections/ConnectBanner";
+import Testimonials from "@/components/sections/Testimonials";
 import LogoGrid from "@/components/sections/LogoGrid";
 import LatestProjects from "@/components/sections/LatestProjects";
 import Footer from "@/components/layout/Footer";
@@ -35,37 +38,46 @@ export default function Home() {
       <main>
         <HeroSimple />
 
-        <Marquee
-          items={[
-            "Figma UI/UX",
-            "Logo Design",
-            "Brand Identity",
-            "Packaging",
-            "Print",
-            "Social Media",
-          ]}
-        />
-
-        <AboutSection />
-
-        <ServicesList />
-
-        <MetricsCards />
-
-        <Marquee
-          items={[
-            "Let's Connect",
-            "Start a Project",
-            "Let's Connect",
-            "Work Together",
-          ]}
-        />
-
-        <ConnectBanner />
-
-        <LogoGrid />
-
         <LatestProjects onOpenCase={openCase} />
+
+        <Reveal>
+          <AboutSection />
+        </Reveal>
+
+        <Marquee
+          variant="skills"
+          items={["Graphic Design", "Figma UI/UX", "Branding", "Visuals"]}
+        />
+
+        <Reveal>
+          <ServicesList />
+        </Reveal>
+
+        <Reveal>
+          <MetricsCards />
+        </Reveal>
+
+        <ProjectEstimate />
+
+        <Marquee
+          variant="cta"
+          items={[
+            "Figma Designer",
+            "Let's Connect",
+            "Graphic Designer",
+            "Let's Connect",
+          ]}
+        />
+
+        <Reveal>
+          <ConnectBanner />
+        </Reveal>
+
+        <Testimonials />
+
+        <Reveal>
+          <LogoGrid />
+        </Reveal>
       </main>
 
       <Footer />
