@@ -73,7 +73,9 @@ export default function Home() {
           <ConnectBanner />
         </Reveal>
 
-        <Testimonials />
+        <Reveal>
+          <Testimonials />
+        </Reveal>
 
         <Reveal>
           <LogoGrid />

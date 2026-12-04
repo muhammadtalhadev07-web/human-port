@@ -1,17 +1,23 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Clock, Mail } from "lucide-react";
+import { Clock, Mail, Phone } from "lucide-react";
 import Header from "@/components/layout/Header";
 import RepertoireDrawer from "@/components/layout/RepertoireDrawer";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
 import Marquee from "@/components/sections/Marquee";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+} from "@/lib/contact";
 
 /* /contact — centred hero, marquee, then a dark form card.
    Submit stays disabled until Name is filled and the email looks
-   valid. On submit (client-side only, no backend) a success state
-   is shown inside the card. No captcha, no phone number anywhere. */
+   valid. On submit the thank-you state is shown AND a pre-addressed
+   email opens in the visitor's mail app (mailto — no backend, no
+   API route). No captcha. */
 
 const serviceOptions = [
   "Hiring a Designer",
@@ -49,6 +55,18 @@ export default function ContactPage() {
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (!canSubmit) return;
+    // Open a pre-addressed email in the visitor's mail app — the
+    // message actually reaches Humaira (no backend involved).
+    const subject = `New project enquiry — ${name.trim()}`;
+    const bodyLines = [
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      company.trim() ? `Company: ${company.trim()}` : null,
+      `Interested in: ${selected.length ? selected.join(", ") : "—"}`,
+      "",
+      message.trim() ? message.trim() : "—",
+    ].filter((line): line is string => line !== null);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
     setSubmitted(true);
   };
 
@@ -70,18 +88,20 @@ export default function ContactPage() {
       <main>
         {/* Hero — centred, no button, no image */}
         <section className="pt-24 sm:pt-32 pb-16 sm:pb-20 text-center">
-          <div className="editorial-container">
-            <p className="eyebrow">Contact</p>
-            <h1 className="hero-display mt-5">
-              Let&apos;s Work
-              <br />
-              Together
-            </h1>
-            <p className="mt-6 max-w-xl mx-auto text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
-              Tell me about your brand — a logo, packaging, or a full Figma
-              design system — and I&apos;ll reply with the next steps.
-            </p>
-          </div>
+          <Reveal>
+            <div className="editorial-container">
+              <p className="eyebrow">Contact</p>
+              <h1 className="hero-display mt-5">
+                Let&apos;s Work
+                <br />
+                Together
+              </h1>
+              <p className="mt-6 max-w-xl mx-auto text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
+                Tell me about your brand — a logo, packaging, or a full Figma
+                design system — and I&apos;ll reply with the next steps.
+              </p>
+            </div>
+          </Reveal>
         </section>
 
         {/* Marquee below the hero */}
@@ -111,10 +131,10 @@ export default function ContactPage() {
                       directly by email any time.
                     </p>
                     <a
-                      href="mailto:hello@humairashaheen.design"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="btn-outline mt-8"
                     >
-                      hello@humairashaheen.design
+                      {CONTACT_EMAIL}
                     </a>
                     <div className="mt-6">
                       <button
@@ -234,10 +254,10 @@ export default function ContactPage() {
             </Reveal>
 
             {/* Contact-info cards */}
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-3xl mx-auto">
               <Reveal>
                 <a
-                  href="mailto:hello@humairashaheen.design"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="flat-card block p-8 h-full"
                 >
                   <Mail className="w-5 h-5 text-[#f5f5f5]" />
@@ -245,11 +265,25 @@ export default function ContactPage() {
                     Email
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#a8a8a8] break-all">
-                    hello@humairashaheen.design
+                    {CONTACT_EMAIL}
                   </p>
                 </a>
               </Reveal>
               <Reveal delay={80}>
+                <a
+                  href={CONTACT_PHONE_TEL}
+                  className="flat-card block p-8 h-full"
+                >
+                  <Phone className="w-5 h-5 text-[#f5f5f5]" />
+                  <h3 className="mt-4 text-xl font-medium tracking-tight">
+                    Phone
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#a8a8a8]">
+                    {CONTACT_PHONE_DISPLAY}
+                  </p>
+                </a>
+              </Reveal>
+              <Reveal delay={160}>
                 <div className="flat-card p-8 h-full">
                   <Clock className="w-5 h-5 text-[#f5f5f5]" />
                   <h3 className="mt-4 text-xl font-medium tracking-tight">

@@ -40,20 +40,22 @@ export default function AboutPage() {
         {/* Hero — faint grid, left-aligned, rotating badge bottom-right */}
         <section className="relative overflow-hidden pt-24 sm:pt-32 pb-28 sm:pb-36">
           <div className="hero-grid-bg absolute inset-0 pointer-events-none" />
-          <div className="editorial-container relative">
-            <p className="eyebrow">About — Humaira Shaheen</p>
-            <h1 className="hero-display mt-5 max-w-4xl">
-              Crafting Brands
-              <br />
-              with Clarity &amp; Care
-            </h1>
-            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
-              I&apos;m Humaira, a Figma &amp; graphic designer. I turn small
-              ideas into clear, complete brands — logos, identities,
-              packaging and Figma design systems that are easy to use and
-              easy to remember.
-            </p>
-          </div>
+          <Reveal>
+            <div className="editorial-container relative">
+              <p className="eyebrow">About — Humaira Shaheen</p>
+              <h1 className="hero-display mt-5 max-w-4xl">
+                Crafting Brands
+                <br />
+                with Clarity &amp; Care
+              </h1>
+              <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
+                I&apos;m Humaira, a Figma &amp; graphic designer. I turn small
+                ideas into clear, complete brands — logos, identities,
+                packaging and Figma design systems that are easy to use and
+                easy to remember.
+              </p>
+            </div>
+          </Reveal>
 
           {/* Rotating circular text badge with a script signature */}
           <div className="absolute bottom-8 right-6 sm:right-12 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#0e0e0e] border border-[#333333] flex items-center justify-center">
@@ -190,7 +192,9 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <div className="mt-12">
-              <MetricsCards />
+              <Reveal>
+                <MetricsCards />
+              </Reveal>
             </div>
           </div>
         </section>

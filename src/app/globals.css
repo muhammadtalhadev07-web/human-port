@@ -154,6 +154,32 @@ h1, h2, h3, h4, .font-heading {
   transform: translateY(0);
 }
 
+/* ── Reduced motion: everything visible at once, no animation ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .project-row {
+    opacity: 1;
+    filter: none;
+    transition: none;
+  }
+  .menu-link {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .spin-seal,
+  .animate-ticker,
+  .animate-ticker-reverse,
+  .animate-ticker-slow,
+  .hero-load {
+    animation: none;
+  }
+}
+
 /* ── Featured project rows: dimmed until scrolled into view / hovered ── */
 .project-row {
   opacity: 0.35;

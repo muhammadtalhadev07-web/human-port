@@ -34,18 +34,20 @@ export default function ProjectsPage() {
       <main>
         {/* Hero — centred, no button, no image */}
         <section className="pt-24 sm:pt-32 pb-16 sm:pb-20 text-center">
-          <div className="editorial-container">
-            <p className="eyebrow">Projects</p>
-            <h1 className="hero-display mt-5">
-              Selected Work
-              <br />
-              in Branding &amp; Figma
-            </h1>
-            <p className="mt-6 max-w-xl mx-auto text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
-              Eight fictional brand projects — logos, Figma systems,
-              packaging and print, each designed as one clear identity.
-            </p>
-          </div>
+          <Reveal>
+            <div className="editorial-container">
+              <p className="eyebrow">Projects</p>
+              <h1 className="hero-display mt-5">
+                Selected Work
+                <br />
+                in Branding &amp; Figma
+              </h1>
+              <p className="mt-6 max-w-xl mx-auto text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
+                Eight fictional brand projects — logos, Figma systems,
+                packaging and print, each designed as one clear identity.
+              </p>
+            </div>
+          </Reveal>
         </section>
 
         {/* Marquee at the hero's bottom edge */}

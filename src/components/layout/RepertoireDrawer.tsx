@@ -3,6 +3,11 @@
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import LogoMark from "@/components/ui/LogoMark";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+} from "@/lib/contact";
 
 interface RepertoireDrawerProps {
   isOpen: boolean;
@@ -70,9 +75,14 @@ export default function RepertoireDrawer({
 
       <div className="flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.18em] text-[#a8a8a8] border-t border-[#262626] pt-4">
         <span>Figma • Graphic • Branding</span>
-        <a href="mailto:hello@humairashaheen.design" className="hover:text-[#f5f5f5]">
-          hello@humairashaheen.design
-        </a>
+        <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#f5f5f5] normal-case tracking-normal">
+            {CONTACT_EMAIL}
+          </a>
+          <a href={CONTACT_PHONE_TEL} className="hover:text-[#f5f5f5] normal-case tracking-normal">
+            {CONTACT_PHONE_DISPLAY}
+          </a>
+        </span>
       </div>
     </div>
   );

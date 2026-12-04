@@ -20,6 +20,9 @@ export default function HeroSimple() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // Reduced motion: skip the entrance animation entirely — the
+    // hero stays fully visible.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.from("[data-hero-portrait]", {
         clipPath: "inset(100% 0% 0% 0%)",

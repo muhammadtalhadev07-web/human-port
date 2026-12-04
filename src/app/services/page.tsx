@@ -39,19 +39,21 @@ export default function ServicesPage() {
       <main>
         {/* Hero — left-aligned, no button, no image */}
         <section className="pt-24 sm:pt-32 pb-16 sm:pb-20">
-          <div className="editorial-container">
-            <p className="eyebrow">Services</p>
-            <h1 className="hero-display mt-5 max-w-4xl">
-              What I Can
-              <br />
-              Design For You
-            </h1>
-            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
-              Five clear services, from the first idea to the finished brand
-              book. Every project ends with organised files you can actually
-              use.
-            </p>
-          </div>
+          <Reveal>
+            <div className="editorial-container">
+              <p className="eyebrow">Services</p>
+              <h1 className="hero-display mt-5 max-w-4xl">
+                What I Can
+                <br />
+                Design For You
+              </h1>
+              <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
+                Five clear services, from the first idea to the finished brand
+                book. Every project ends with organised files you can actually
+                use.
+              </p>
+            </div>
+          </Reveal>
         </section>
 
         {/* Terms marquee along the hero's bottom edge */}
