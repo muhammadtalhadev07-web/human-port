@@ -11,7 +11,6 @@ import AboutSection from "@/components/sections/AboutSection";
 import ServicesList from "@/components/sections/ServicesList";
 import MetricsCards from "@/components/sections/MetricsCards";
 import ProjectEstimate from "@/components/sections/ProjectEstimate";
-import ConnectBanner from "@/components/sections/ConnectBanner";
 import Testimonials from "@/components/sections/Testimonials";
 import LogoGrid from "@/components/sections/LogoGrid";
 import LatestProjects from "@/components/sections/LatestProjects";
@@ -68,10 +67,6 @@ export default function Home() {
             "Let's Connect",
           ]}
         />
-
-        <Reveal>
-          <ConnectBanner />
-        </Reveal>
 
         <Reveal>
           <Testimonials />

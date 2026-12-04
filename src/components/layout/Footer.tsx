@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp, Mail, Phone } from "lucide-react";
-import LogoMark from "@/components/ui/LogoMark";
 import Reveal from "@/components/ui/Reveal";
 import {
   CONTACT_EMAIL,
@@ -40,9 +39,9 @@ export default function Footer() {
       {/* Hiring CTA */}
       <div className="editorial-container pt-20 sm:pt-24 pb-16 text-center">
         <Reveal>
-          <LogoMark className="h-24 w-auto mx-auto" />
-          {/* Small badge / seal */}
-          <div className="mx-auto mt-4 w-8 h-8 rounded-full border border-[#333333] flex items-center justify-center text-xs text-[#a8a8a8]">
+          {/* Small badge / seal — the logo now appears only once in the
+              footer, as the large wordmark below, so nothing is doubled. */}
+          <div className="mx-auto w-8 h-8 rounded-full border border-[#333333] flex items-center justify-center text-xs text-[#a8a8a8]">
             ✦
           </div>
           <p className="eyebrow mt-8">
