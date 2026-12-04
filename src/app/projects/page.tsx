@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Header from "@/components/layout/Header";
 import RepertoireDrawer from "@/components/layout/RepertoireDrawer";
@@ -8,7 +9,6 @@ import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
 import Marquee from "@/components/sections/Marquee";
 import ImageSlot from "@/components/ui/ImageSlot";
-import ReaderModal from "@/components/ui/ReaderModal";
 import { projects } from "@/lib/data";
 
 /* /projects — centred hero, then the 9 projects stacked
@@ -17,13 +17,6 @@ import { projects } from "@/lib/data";
    case-study modal), short description and a "View case" link. */
 export default function ProjectsPage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalIndex, setModalIndex] = useState(0);
-
-  const openCase = (index: number) => {
-    setModalIndex(index);
-    setModalOpen(true);
-  };
 
   return (
     <div className="bg-[#0e0e0e] text-[#f5f5f5] min-h-screen">
@@ -98,24 +91,24 @@ export default function ProjectsPage() {
                         </div>
                       </div>
 
-                      <button
-                        onClick={() => openCase(index)}
+                      <Link
+                        href={`/projects/${project.id}`}
                         className="mt-6 text-left group"
                       >
                         <h2 className="text-3xl sm:text-4xl font-light tracking-tight leading-tight group-hover:text-white transition-colors">
                           {project.title}
                         </h2>
-                      </button>
+                      </Link>
                       <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#a8a8a8]">
                         {project.description}
                       </p>
-                      <button
-                        onClick={() => openCase(index)}
+                      <Link
+                        href={`/projects/${project.id}`}
                         className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#f5f5f5] underline underline-offset-4 hover:text-white"
                       >
                         View case
                         <ArrowRight className="w-4 h-4" />
-                      </button>
+                      </Link>
                     </article>
                   </Reveal>
                 );
@@ -154,12 +147,6 @@ export default function ProjectsPage() {
       </main>
 
       <Footer />
-
-      <ReaderModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        projectIndex={modalIndex}
-      />
     </div>
   );
 }

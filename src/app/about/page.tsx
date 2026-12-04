@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import RepertoireDrawer from "@/components/layout/RepertoireDrawer";
 import Footer from "@/components/layout/Footer";
@@ -10,7 +11,6 @@ import Marquee from "@/components/sections/Marquee";
 import MetricsCards from "@/components/sections/MetricsCards";
 import LogoGrid from "@/components/sections/LogoGrid";
 import ImageSlot from "@/components/ui/ImageSlot";
-import ReaderModal from "@/components/ui/ReaderModal";
 import { PORTRAIT_CUTOUT_SRC } from "@/lib/portrait";
 import { projects, services } from "@/lib/data";
 
@@ -20,13 +20,6 @@ import { projects, services } from "@/lib/data";
    latest three projects. */
 export default function AboutPage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalIndex, setModalIndex] = useState(0);
-
-  const openCase = (index: number) => {
-    setModalIndex(index);
-    setModalOpen(true);
-  };
 
   const latest = projects.slice(0, 3);
 
@@ -270,8 +263,8 @@ export default function AboutPage() {
               {latest.map((project, index) => (
                 <Reveal key={project.id} delay={index * 80}>
                   <article className="flat-card overflow-hidden h-full">
-                    <button
-                      onClick={() => openCase(index)}
+                    <Link
+                      href={`/projects/${project.id}`}
                       className="block w-full text-left"
                       aria-label={`View ${project.title}`}
                     >
@@ -283,14 +276,14 @@ export default function AboutPage() {
                         className="aspect-[4/3] w-full"
                         imgClassName="object-cover"
                       />
-                    </button>
+                    </Link>
                     <div className="p-6">
-                      <button
-                        onClick={() => openCase(index)}
+                      <Link
+                        href={`/projects/${project.id}`}
                         className="text-left text-xl font-light tracking-tight leading-snug hover:text-white transition-colors"
                       >
                         {project.title}
-                      </button>
+                      </Link>
                       <div className="mt-4 flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
                           <span
@@ -311,12 +304,6 @@ export default function AboutPage() {
       </main>
 
       <Footer />
-
-      <ReaderModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        projectIndex={modalIndex}
-      />
     </div>
   );
 }

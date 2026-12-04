@@ -1,23 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ImageSlot from "@/components/ui/ImageSlot";
 import { projects } from "@/lib/data";
 
-interface LatestProjectsProps {
-  onOpenCase: (index: number) => void;
-}
-
 /* Featured Projects — vertical list of 9 rows, hairline dividers.
    Rows start dimmed grey and brighten on scroll into view and on hover;
-   the arrow changes from diagonal to horizontal when active.
+   the arrow changes from diagonal to horizontal when active. Each row
+   links to its own full case-study page at /projects/<slug> — no modal.
    PROJECT IMAGE SLOTS: /images/<slug>.jpg — drop the real images into
    /public/images/ to show them; until then a clean styled placeholder
    with the brand initials and the filename to drop in is shown.
    TECBE is the exception: its images are embedded data URIs
    (src/lib/tecbe.ts), so they show on the live site too. */
-export default function LatestProjects({ onOpenCase }: LatestProjectsProps) {
+export default function LatestProjects() {
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,10 +45,10 @@ export default function LatestProjects({ onOpenCase }: LatestProjectsProps) {
         </p>
 
         <div ref={listRef} className="mt-12 border-t border-[#262626]">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <article key={project.id} className="project-row border-b border-[#262626]">
-              <button
-                onClick={() => onOpenCase(index)}
+              <Link
+                href={`/projects/${project.id}`}
                 className="w-full grid grid-cols-12 gap-4 sm:gap-6 items-center py-6 text-left"
                 aria-label={`View ${project.title}`}
               >
@@ -88,7 +86,7 @@ export default function LatestProjects({ onOpenCase }: LatestProjectsProps) {
                     <ArrowRight className="row-arrow-straight absolute inset-0 w-7 h-7 translate-x-[-4px]" />
                   </span>
                 </div>
-              </button>
+              </Link>
             </article>
           ))}
         </div>

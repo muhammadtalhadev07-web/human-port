@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Header from "@/components/layout/Header";
 import RepertoireDrawer from "@/components/layout/RepertoireDrawer";
-import ReaderModal from "@/components/ui/ReaderModal";
 import Reveal from "@/components/ui/Reveal";
 import HeroSimple from "@/components/sections/HeroSimple";
 import Marquee from "@/components/sections/Marquee";
@@ -18,15 +17,8 @@ import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalIndex, setModalIndex] = useState(0);
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
-
-  const openCase = (index: number) => {
-    setModalIndex(index);
-    setModalOpen(true);
-  };
 
   return (
     <div id="top" className="bg-[#0e0e0e] text-[#f5f5f5] min-h-screen">
@@ -37,7 +29,7 @@ export default function Home() {
       <main>
         <HeroSimple />
 
-        <LatestProjects onOpenCase={openCase} />
+        <LatestProjects />
 
         <Reveal>
           <AboutSection />
@@ -78,12 +70,6 @@ export default function Home() {
       </main>
 
       <Footer />
-
-      <ReaderModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        projectIndex={modalIndex}
-      />
     </div>
   );
 }
