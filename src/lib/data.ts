@@ -1,8 +1,11 @@
-// ── Humaira Shaheen — portfolio data ──
-// All brands below are fictional placeholders. Replace them with real
-// client work when available; do not present them as real clients.
+import { TECBE_PREVIEW_SRC, TECBE_SHOWCASE_SRC } from "./tecbe";
 
-// ── Featured Projects (8 rows) ──
+// ── Humaira Shaheen — portfolio data ──
+// TECBE is a real client project (images embedded in src/lib/tecbe.ts).
+// The other brands below are fictional placeholders. Replace them with
+// real client work when available; do not present them as real clients.
+
+// ── Featured Projects (9 rows) ──
 export interface ProjectData {
   id: string;
   number: string;
@@ -11,13 +14,32 @@ export interface ProjectData {
   description: string;
   /** Drop the project image into /public/images/<file> to show it. */
   imageFile: string;
+  /** Embedded image (data URI) — used instead of imageFile when set. */
+  imageSrc?: string;
+  /** Second embedded image shown in the case-study modal, when set. */
+  detailImageSrc?: string;
+  /** True for real client work; the modal says so instead of "fictional". */
+  real?: boolean;
   tags: string[];
 }
 
 export const projects: ProjectData[] = [
   {
-    id: "noor",
+    id: "tecbe",
     number: "01",
+    title: "TECBE — Governance for Agentic AI Tools",
+    category: "Figma UI/UX, Website Design",
+    description:
+      "A real client project: a dark, blue-lit website designed in Figma for Tecbe, a governance platform for agentic AI tools — “Explore. Vet. Monitor.” The design covers the full landing page: the hero with the Tecbe wordmark and Try Now button, audience cards for professionals, students, developers and businesses, the “Seamless Living with AI” story, machine-learning feature sections and a stats band — desktop and tablet, in one system.",
+    imageFile: "tecbe-showcase.webp",
+    imageSrc: TECBE_SHOWCASE_SRC,
+    detailImageSrc: TECBE_PREVIEW_SRC,
+    real: true,
+    tags: ["Figma", "UI/UX", "Website Design"],
+  },
+  {
+    id: "noor",
+    number: "02",
     title: "NOOR — Luxury Skincare Brand Identity",
     category: "Brand Identity, Logo Design & Packaging",
     description:
@@ -27,7 +49,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "kinetix",
-    number: "02",
+    number: "03",
     title: "KINETIX — Figma UI/UX for a Calm Reading App",
     category: "Brand Identity, Figma Product Design",
     description:
@@ -37,7 +59,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "botanica",
-    number: "03",
+    number: "04",
     title: "BOTANICA — Packaging & Poster System",
     category: "Graphic Design, Brand Identity & Packaging",
     description:
@@ -47,7 +69,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "aurelle",
-    number: "04",
+    number: "05",
     title: "AURELLE — Jewellery Logo & Identity",
     category: "Logo Design, Brand Identity & Print",
     description:
@@ -57,7 +79,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "zest",
-    number: "05",
+    number: "06",
     title: "ZEST — Coffee Packaging",
     category: "Packaging, Logo Design & Print",
     description:
@@ -67,7 +89,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "mono",
-    number: "06",
+    number: "07",
     title: "MONO — Festival Brand Identity",
     category: "Brand Identity, Graphic Design & Print",
     description:
@@ -77,7 +99,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "lumen",
-    number: "07",
+    number: "08",
     title: "LUMEN — Fitness App UI in Figma",
     category: "Figma UI/UX, Brand Identity",
     description:
@@ -87,7 +109,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "solace",
-    number: "08",
+    number: "09",
     title: "SOLACE — Tea Brand & Labels",
     category: "Packaging, Logo Design & Brand Identity",
     description:
@@ -97,8 +119,9 @@ export const projects: ProjectData[] = [
   },
 ];
 
-// ── Client / logo grid — fictional wordmarks only, no image files needed ──
+// ── Client / logo grid — one real client (TECBE) + fictional wordmarks ──
 export const logoBrands = [
+  { name: "TECBE", note: "AI Platform" },
   { name: "NOOR", note: "Skincare" },
   { name: "KINETIX", note: "Reading App" },
   { name: "BOTANICA", note: "Botanical" },

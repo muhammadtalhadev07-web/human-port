@@ -1,7 +1,8 @@
 import { logoBrands } from "@/lib/data";
 
-/* Client / logo grid — 6 monochrome TEXT wordmarks for fictional brands
-   only. No image files needed; no real client logos are used. */
+/* Client / logo grid — 7 monochrome TEXT wordmarks: one real client
+   (TECBE) plus six fictional brands. No image files needed; no other
+   real client logos are used. */
 export default function LogoGrid() {
   return (
     <section id="clients" className="py-24 sm:py-28 border-t border-[#262626]">
@@ -9,8 +10,9 @@ export default function LogoGrid() {
         <p className="eyebrow">Selected Clients</p>
         <h2 className="section-heading mt-4">Brands I&apos;ve Designed For</h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a8a8a8]">
-          Fictional placeholder brands, showing the range of identities —
-          skincare, apps, botanical, jewellery, café and studio.
+          One real client and six fictional placeholder brands, showing the
+          range of identities — AI platform, skincare, apps, botanical,
+          jewellery, café and studio.
         </p>
 
         <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-4">

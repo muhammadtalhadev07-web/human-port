@@ -11,7 +11,7 @@ import ImageSlot from "@/components/ui/ImageSlot";
 import ReaderModal from "@/components/ui/ReaderModal";
 import { projects } from "@/lib/data";
 
-/* /projects — centred hero, then the 8 fictional projects stacked
+/* /projects — centred hero, then the 9 projects stacked
    vertically with alternating horizontal offset. Each entry: large
    rounded image with pill tags at its top-left, large title (opens the
    case-study modal), short description and a "View case" link. */
@@ -43,8 +43,9 @@ export default function ProjectsPage() {
                 in Branding &amp; Figma
               </h1>
               <p className="mt-6 max-w-xl mx-auto text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
-                Eight fictional brand projects — logos, Figma systems,
-                packaging and print, each designed as one clear identity.
+                Nine brand projects — one real client website in Figma, plus
+                fictional logos, Figma systems, packaging and print, each
+                designed as one clear identity.
               </p>
             </div>
           </Reveal>
@@ -78,7 +79,7 @@ export default function ProjectsPage() {
                     >
                       <div className="relative rounded-2xl overflow-hidden border border-[#262626]">
                         <ImageSlot
-                          src={`/images/${project.imageFile}`}
+                          src={project.imageSrc ?? `/images/${project.imageFile}`}
                           file={project.imageFile}
                           alt={`${project.title} — project image`}
                           fill

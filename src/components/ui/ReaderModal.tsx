@@ -30,6 +30,16 @@ export default function ReaderModal({
         <h2 className="text-3xl sm:text-4xl font-light tracking-tight mt-3 mb-5">
           {project.title}
         </h2>
+        {project.detailImageSrc ? (
+          <div className="rounded-xl overflow-hidden border border-[#262626] mb-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.detailImageSrc}
+              alt={`${project.title} — full preview`}
+              className="w-full h-auto"
+            />
+          </div>
+        ) : null}
         <p className="text-base text-[#a8a8a8] leading-relaxed mb-6">
           {project.description}
         </p>
@@ -47,8 +57,9 @@ export default function ReaderModal({
           ))}
         </div>
         <p className="text-xs text-[#a8a8a8] mt-6 leading-relaxed">
-          Fictional placeholder brand — replace with a real client project
-          when available. Project image: /images/{project.imageFile}
+          {project.real
+            ? "Real client project — website designed in Figma for Tecbe."
+            : `Fictional placeholder brand — replace with a real client project when available. Project image: /images/${project.imageFile}`}
         </p>
       </div>
     </div>

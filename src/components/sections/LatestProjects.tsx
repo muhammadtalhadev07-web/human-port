@@ -9,12 +9,14 @@ interface LatestProjectsProps {
   onOpenCase: (index: number) => void;
 }
 
-/* Featured Projects — vertical list of 8 rows, hairline dividers.
+/* Featured Projects — vertical list of 9 rows, hairline dividers.
    Rows start dimmed grey and brighten on scroll into view and on hover;
    the arrow changes from diagonal to horizontal when active.
    PROJECT IMAGE SLOTS: /images/<slug>.jpg — drop the real images into
    /public/images/ to show them; until then a clean styled placeholder
-   with the brand initials and the filename to drop in is shown. */
+   with the brand initials and the filename to drop in is shown.
+   TECBE is the exception: its images are embedded data URIs
+   (src/lib/tecbe.ts), so they show on the live site too. */
 export default function LatestProjects({ onOpenCase }: LatestProjectsProps) {
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -40,8 +42,8 @@ export default function LatestProjects({ onOpenCase }: LatestProjectsProps) {
         <p className="eyebrow">Featured Projects</p>
         <h2 className="section-heading mt-4">Featured Projects</h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a8a8a8]">
-          Eight fictional brand projects — logos, Figma systems, packaging
-          and print, each in one identity.
+          Nine brand projects — including one real client website in Figma —
+          logos, Figma systems, packaging and print, each in one identity.
         </p>
 
         <div ref={listRef} className="mt-12 border-t border-[#262626]">
@@ -54,7 +56,7 @@ export default function LatestProjects({ onOpenCase }: LatestProjectsProps) {
               >
                 <div className="col-span-4 sm:col-span-2 rounded-xl overflow-hidden border border-[#262626]">
                   <ImageSlot
-                    src={`/images/${project.imageFile}`}
+                    src={project.imageSrc ?? `/images/${project.imageFile}`}
                     file={project.imageFile}
                     alt={`${project.title} — project image`}
                     fill

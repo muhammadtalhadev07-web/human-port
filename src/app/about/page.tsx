@@ -248,7 +248,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Clients — the 6 fictional logo wordmarks */}
+        {/* Clients — one real client (TECBE) + 6 fictional wordmarks */}
         <Reveal>
           <LogoGrid />
         </Reveal>
@@ -260,8 +260,9 @@ export default function AboutPage() {
               <p className="eyebrow">Latest Projects</p>
               <h2 className="section-heading mt-4">Recent Work</h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a8a8a8]">
-                Three recent fictional brand projects — each one a complete
-                identity, from logo to packaging.
+                Three recent brand projects — a real client website and two
+                fictional identities, each one complete from logo to
+                packaging.
               </p>
             </Reveal>
 
@@ -275,7 +276,7 @@ export default function AboutPage() {
                       aria-label={`View ${project.title}`}
                     >
                       <ImageSlot
-                        src={`/images/${project.imageFile}`}
+                        src={project.imageSrc ?? `/images/${project.imageFile}`}
                         file={project.imageFile}
                         alt={`${project.title} — project image`}
                         fill

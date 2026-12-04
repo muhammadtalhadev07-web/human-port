@@ -28,6 +28,36 @@ export default function ImageSlot({
 }: ImageSlotProps) {
   const [error, setError] = useState(false);
 
+  /* Embedded data-URI images (e.g. Tecbe) render with a plain <img> —
+     next/image does not optimise data URIs, and this is the same
+     pattern the hero portrait and header logo already use. */
+  if (src && src.startsWith("data:") && !error) {
+    if (fill) {
+      return (
+        <div className={`relative overflow-hidden ${className}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={alt}
+            className={`absolute inset-0 h-full w-full ${imgClassName}`}
+            onError={() => setError(true)}
+          />
+        </div>
+      );
+    }
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={alt}
+        width={width ?? 400}
+        height={height ?? 400}
+        className={`${imgClassName} ${className}`}
+        onError={() => setError(true)}
+      />
+    );
+  }
+
   if (src && !error) {
     if (fill) {
       return (
