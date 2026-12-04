@@ -1,11 +1,16 @@
 import { TECBE_PREVIEW_SRC, TECBE_SHOWCASE_SRC } from "./tecbe";
+import { DENTAL_PREVIEW_SRC, DENTAL_SHOWCASE_SRC } from "./dental-practice";
+import { PLANT_PREVIEW_SRC, PLANT_SHOWCASE_SRC } from "./plant-care";
+import { MUSICIAN_PREVIEW_SRC, MUSICIAN_SHOWCASE_SRC } from "./musician";
+import { DEVNOTE_PREVIEW_SRC, DEVNOTE_SHOWCASE_SRC } from "./devnote-ai";
 
 // ── Humaira Shaheen — portfolio data ──
-// TECBE is a real client project (images embedded in src/lib/tecbe.ts).
+// TECBE, DENTAL PRACTICE, PLANT CARE, MUSICIAN and DEVNOTE AI are real
+// client projects (images embedded in src/lib/<slug>.ts).
 // The other brands below are fictional placeholders. Replace them with
 // real client work when available; do not present them as real clients.
 
-// ── Featured Projects (9 rows) ──
+// ── Featured Projects (13 rows) ──
 export interface ProjectData {
   id: string;
   number: string;
@@ -16,9 +21,9 @@ export interface ProjectData {
   imageFile: string;
   /** Embedded image (data URI) — used instead of imageFile when set. */
   imageSrc?: string;
-  /** Second embedded image shown in the case-study modal, when set. */
+  /** Second embedded image shown on the case-study page, when set. */
   detailImageSrc?: string;
-  /** True for real client work; the modal says so instead of "fictional". */
+  /** True for real client work; the case-study page says so instead of "fictional". */
   real?: boolean;
   tags: string[];
 }
@@ -38,8 +43,60 @@ export const projects: ProjectData[] = [
     tags: ["Figma", "UI/UX", "Website Design"],
   },
   {
-    id: "noor",
+    id: "dental-practice",
     number: "02",
+    title: "DENTAL PRACTICE — Patient Booking Dashboard in Figma",
+    category: "Figma UI/UX, Dashboard Design",
+    description:
+      "A real client project: a clean booking dashboard designed in Figma for a dental practice — “Dashboard, Up to Date.” The design covers the full flow: a sidebar with calendar, messages and payments, stat cards for bookings and weekly revenue, and upcoming and recently added booking tables with client, dentist, service and contact details — desktop, in one light, calm system.",
+    imageFile: "dental-practice-showcase.webp",
+    imageSrc: DENTAL_SHOWCASE_SRC,
+    detailImageSrc: DENTAL_PREVIEW_SRC,
+    real: true,
+    tags: ["Figma", "UI/UX", "Dashboard"],
+  },
+  {
+    id: "plant-care",
+    number: "03",
+    title: "PLANT CARE — Plant Lovers App in Figma",
+    category: "Figma UI/UX, Mobile App Design",
+    description:
+      "A real client project: a fresh green mobile app designed in Figma for plant lovers. The design covers the full journey: a welcome screen, log in, create account and forgot password, plus “Discover your type of plant” tips and a community screen to connect with other plant lovers — every screen in one calm, green system.",
+    imageFile: "plant-care-showcase.webp",
+    imageSrc: PLANT_SHOWCASE_SRC,
+    detailImageSrc: PLANT_PREVIEW_SRC,
+    real: true,
+    tags: ["Figma", "UI/UX", "Mobile App"],
+  },
+  {
+    id: "musician",
+    number: "04",
+    title: "MUSICIAN — Unlimited Freedom for Musicians",
+    category: "Figma UI/UX, Website Design",
+    description:
+      "A real client project: a purple, music-first website designed in Figma for musicians — “Unlimited Freedom For Musicians.” The design covers the full site: a hero with the featured artist, top songs, popular artists and top albums, a musicians community section and the player — desktop, tablet and mobile, in one system.",
+    imageFile: "musician-showcase.webp",
+    imageSrc: MUSICIAN_SHOWCASE_SRC,
+    detailImageSrc: MUSICIAN_PREVIEW_SRC,
+    real: true,
+    tags: ["Figma", "UI/UX", "Website Design"],
+  },
+  {
+    id: "devnote-ai",
+    number: "05",
+    title: "DEVNOTE AI — AI-Powered Code Plugin Website",
+    category: "Figma UI/UX, Website Design",
+    description:
+      "A real client project: a dark green website designed in Figma for DevNote AI, an AI-powered code plugin — “Helping Your Daily with AI Powered Code Plugin.” The design covers the full landing page: the hero with the code editor, rapid prototyping, simple pricing, testimonials and a stats band — desktop, in one system.",
+    imageFile: "devnote-ai-showcase.webp",
+    imageSrc: DEVNOTE_SHOWCASE_SRC,
+    detailImageSrc: DEVNOTE_PREVIEW_SRC,
+    real: true,
+    tags: ["Figma", "UI/UX", "Website Design"],
+  },
+  {
+    id: "noor",
+    number: "06",
     title: "NOOR — Luxury Skincare Brand Identity",
     category: "Brand Identity, Logo Design & Packaging",
     description:
@@ -49,7 +106,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "kinetix",
-    number: "03",
+    number: "07",
     title: "KINETIX — Figma UI/UX for a Calm Reading App",
     category: "Brand Identity, Figma Product Design",
     description:
@@ -59,7 +116,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "botanica",
-    number: "04",
+    number: "08",
     title: "BOTANICA — Packaging & Poster System",
     category: "Graphic Design, Brand Identity & Packaging",
     description:
@@ -69,7 +126,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "aurelle",
-    number: "05",
+    number: "09",
     title: "AURELLE — Jewellery Logo & Identity",
     category: "Logo Design, Brand Identity & Print",
     description:
@@ -79,7 +136,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "zest",
-    number: "06",
+    number: "10",
     title: "ZEST — Coffee Packaging",
     category: "Packaging, Logo Design & Print",
     description:
@@ -89,7 +146,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "mono",
-    number: "07",
+    number: "11",
     title: "MONO — Festival Brand Identity",
     category: "Brand Identity, Graphic Design & Print",
     description:
@@ -99,7 +156,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "lumen",
-    number: "08",
+    number: "12",
     title: "LUMEN — Fitness App UI in Figma",
     category: "Figma UI/UX, Brand Identity",
     description:
@@ -109,7 +166,7 @@ export const projects: ProjectData[] = [
   },
   {
     id: "solace",
-    number: "09",
+    number: "13",
     title: "SOLACE — Tea Brand & Labels",
     category: "Packaging, Logo Design & Brand Identity",
     description:
@@ -119,9 +176,13 @@ export const projects: ProjectData[] = [
   },
 ];
 
-// ── Client / logo grid — one real client (TECBE) + fictional wordmarks ──
+// ── Client / logo grid — five real clients + fictional wordmarks ──
 export const logoBrands = [
   { name: "TECBE", note: "AI Platform" },
+  { name: "DENTAL PRACTICE", note: "Dental" },
+  { name: "PLANT CARE", note: "Plant App" },
+  { name: "MUSICIAN", note: "Music" },
+  { name: "DEVNOTE AI", note: "Code Plugin" },
   { name: "NOOR", note: "Skincare" },
   { name: "KINETIX", note: "Reading App" },
   { name: "BOTANICA", note: "Botanical" },

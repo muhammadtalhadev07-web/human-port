@@ -11,7 +11,7 @@ import Marquee from "@/components/sections/Marquee";
 import ImageSlot from "@/components/ui/ImageSlot";
 import { projects } from "@/lib/data";
 
-/* /projects — centred hero, then the 9 projects stacked
+/* /projects — centred hero, then the 13 projects stacked
    vertically with alternating horizontal offset. Each entry: large
    rounded image with pill tags at its top-left, large title (opens the
    case-study modal), short description and a "View case" link. */
@@ -36,8 +36,8 @@ export default function ProjectsPage() {
                 in Branding &amp; Figma
               </h1>
               <p className="mt-6 max-w-xl mx-auto text-base sm:text-lg leading-relaxed text-[#a8a8a8]">
-                Nine brand projects — one real client website in Figma, plus
-                fictional logos, Figma systems, packaging and print, each
+                Thirteen brand projects — five real client projects in Figma,
+                plus fictional logos, Figma systems, packaging and print, each
                 designed as one clear identity.
               </p>
             </div>

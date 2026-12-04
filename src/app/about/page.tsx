@@ -241,7 +241,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Clients — one real client (TECBE) + 6 fictional wordmarks */}
+        {/* Clients — five real clients + 6 fictional wordmarks */}
         <Reveal>
           <LogoGrid />
         </Reveal>
@@ -253,9 +253,9 @@ export default function AboutPage() {
               <p className="eyebrow">Latest Projects</p>
               <h2 className="section-heading mt-4">Recent Work</h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a8a8a8]">
-                Three recent brand projects — a real client website and two
-                fictional identities, each one complete from logo to
-                packaging.
+                Three recent real client projects — a website, a dashboard and
+                a mobile app, each designed in Figma from first screen to
+                final files.
               </p>
             </Reveal>
 

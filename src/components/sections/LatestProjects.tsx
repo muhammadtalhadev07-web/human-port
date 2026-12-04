@@ -6,7 +6,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ImageSlot from "@/components/ui/ImageSlot";
 import { projects } from "@/lib/data";
 
-/* Featured Projects — vertical list of 9 rows, hairline dividers.
+/* Featured Projects — vertical list of 13 rows, hairline dividers.
    Rows start dimmed grey and brighten on scroll into view and on hover;
    the arrow changes from diagonal to horizontal when active. Each row
    links to its own full case-study page at /projects/<slug> — no modal.
@@ -40,8 +40,9 @@ export default function LatestProjects() {
         <p className="eyebrow">Featured Projects</p>
         <h2 className="section-heading mt-4">Featured Projects</h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a8a8a8]">
-          Nine brand projects — including one real client website in Figma —
-          logos, Figma systems, packaging and print, each in one identity.
+          Thirteen brand projects — five real client projects in Figma, plus
+          fictional logos, Figma systems, packaging and print, each in one
+          identity.
         </p>
 
         <div ref={listRef} className="mt-12 border-t border-[#262626]">

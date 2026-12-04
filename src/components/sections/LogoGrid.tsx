@@ -1,7 +1,7 @@
 import { logoBrands } from "@/lib/data";
 
-/* Client / logo grid — 7 monochrome TEXT wordmarks: one real client
-   (TECBE) plus six fictional brands. No image files needed; no other
+/* Client / logo grid — 11 monochrome TEXT wordmarks: five real clients
+   plus six fictional brands. No image files needed; no other
    real client logos are used. */
 export default function LogoGrid() {
   return (
@@ -10,9 +10,9 @@ export default function LogoGrid() {
         <p className="eyebrow">Selected Clients</p>
         <h2 className="section-heading mt-4">Brands I&apos;ve Designed For</h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a8a8a8]">
-          One real client and six fictional placeholder brands, showing the
-          range of identities — AI platform, skincare, apps, botanical,
-          jewellery, café and studio.
+          Five real clients and six fictional placeholder brands, showing the
+          range of identities — AI platform, dental, plant app, music, code
+          plugin, skincare, apps, botanical, jewellery, café and studio.
         </p>
 
         <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-4">
