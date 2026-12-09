@@ -1,21 +1,53 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
-import { PORTRAIT_CUTOUT_SRC } from "@/lib/portrait";
+import { TECBE_SHOWCASE_SRC } from "@/lib/tecbe";
+import { DENTAL_SHOWCASE_SRC } from "@/lib/dental-practice";
+import { PLANT_SHOWCASE_SRC } from "@/lib/plant-care";
 
-/* One-page hero — editorial split layout with a lime green
-   accent. Copy and calls to action sit left; Humaira's colour portrait
-   sits in a softly lit arch panel right. The portrait remains an
-   embedded WebP data URI because the GitHub snapshot push cannot
-   carry binary files. Entrance motion stays subtle and is skipped
-   for reduced-motion visitors. */
+/* One-page hero — editorial split layout with a lime green accent.
+   The right side is a studio work board made from Humaira's real
+   client projects: printed cards, tape, crop marks and a hand-written
+   process note, rather than a portrait. Scrolling gently moves the
+   cards at different speeds (parallax) and fills a progress line.
+   Motion is skipped for reduced-motion visitors. */
 const specialties = [
   "Figma UI/UX",
   "Brand Identity",
   "Logo Design",
   "Packaging",
+];
+
+const heroWork = [
+  {
+    src: TECBE_SHOWCASE_SRC,
+    alt: "Tecbe website design, a real client project by Humaira Shaheen",
+    caption: "Tecbe — website UI",
+    wrapperClassName: "left-[4%] top-[13%] w-[76%]",
+    cardClassName: "-rotate-2",
+    imageClassName: "aspect-[4/3]",
+    scrollY: -54,
+  },
+  {
+    src: DENTAL_SHOWCASE_SRC,
+    alt: "Dental Practice booking dashboard, a real client project by Humaira Shaheen",
+    caption: "Dental Practice — dashboard",
+    wrapperClassName: "right-[1%] top-[47%] w-[60%]",
+    cardClassName: "rotate-[2.5deg]",
+    imageClassName: "aspect-[16/10]",
+    scrollY: 38,
+  },
+  {
+    src: PLANT_SHOWCASE_SRC,
+    alt: "Plant Care mobile app design, a real client project by Humaira Shaheen",
+    caption: "Plant Care — app UI",
+    wrapperClassName: "bottom-[2%] left-[2%] w-[44%]",
+    cardClassName: "-rotate-3",
+    imageClassName: "aspect-[4/3]",
+    scrollY: -30,
+  },
 ];
 
 export default function HeroSimple() {
@@ -24,11 +56,19 @@ export default function HeroSimple() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-hero-portrait]", {
-        y: 36,
+      gsap.from("[data-hero-card-inner]", {
+        y: 42,
         opacity: 0,
-        scale: 0.985,
-        duration: 1.05,
+        duration: 0.95,
+        stagger: 0.14,
+        ease: "power3.out",
+      });
+      gsap.from("[data-hero-note]", {
+        y: -18,
+        opacity: 0,
+        rotate: 8,
+        duration: 0.8,
+        delay: 0.45,
         ease: "power3.out",
       });
       gsap.from("[data-hero-line]", {
@@ -46,6 +86,42 @@ export default function HeroSimple() {
         delay: 0.55,
         ease: "power3.out",
       });
+
+      /* Scroll-based parallax: each printed card drifts at its own
+         speed while the hero scrolls away, the copy eases back, and
+         the lime progress line fills along the bottom edge. */
+      const scrollTrigger = {
+        trigger: ref.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      } as const;
+
+      gsap.utils
+        .toArray<HTMLElement>("[data-hero-card]")
+        .forEach((card, index) => {
+          gsap.to(card, {
+            y: heroWork[index]?.scrollY ?? -32,
+            ease: "none",
+            scrollTrigger,
+          });
+        });
+      gsap.to("[data-hero-note-wrap]", {
+        y: 26,
+        ease: "none",
+        scrollTrigger,
+      });
+      gsap.to("[data-hero-copy]", {
+        y: 34,
+        opacity: 0.45,
+        ease: "none",
+        scrollTrigger,
+      });
+      gsap.fromTo(
+        "[data-hero-progress]",
+        { scaleX: 0 },
+        { scaleX: 1, ease: "none", scrollTrigger },
+      );
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -65,7 +141,7 @@ export default function HeroSimple() {
       </div>
 
       <div className="editorial-container relative z-10 grid items-center gap-14 py-16 sm:py-20 lg:min-h-[calc(100svh-88px)] lg:grid-cols-12 lg:gap-10 lg:py-14">
-        <div className="lg:col-span-7">
+        <div data-hero-copy className="lg:col-span-7">
           <div
             data-hero-el
             className="inline-flex items-center gap-2.5 rounded-full border border-[#bdf532]/35 bg-[#bdf532]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#e7ffb0]"
@@ -153,61 +229,93 @@ export default function HeroSimple() {
           </dl>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[520px] lg:col-span-5">
+        {/* Studio work board: real project prints pinned up with tape,
+            crop marks and a hand-written note — work first, no portrait. */}
+        <div className="relative mx-auto h-[540px] w-full max-w-[540px] sm:h-[610px] lg:col-span-5 lg:h-[660px]">
           <div
             aria-hidden="true"
-            className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-[#bdf532]/35"
-          />
-          <div
-            data-hero-portrait
-            className="relative overflow-hidden rounded-[2rem] border border-[#bdf532]/25 bg-[radial-gradient(circle_at_50%_18%,rgba(189,245,50,0.38),rgba(189,245,50,0.16)_42%,rgba(23,23,23,0.96)_78%)]"
+            className="absolute inset-0 rounded-[1.75rem] border border-[#2c2c2c] bg-[#121212]"
           >
-            <div aria-hidden="true" className="hero-grid-bg absolute inset-0 opacity-60" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={PORTRAIT_CUTOUT_SRC}
-              alt="Humaira Shaheen, Figma and graphic designer"
-              className="relative aspect-[4/5] w-full object-cover object-top"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0e0e0e]/85 to-transparent"
-            />
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-              <div>
-                <p className="signature text-3xl leading-none text-[#f5f5f5] sm:text-4xl">
-                  Humaira Shaheen
-                </p>
-                <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-[#e7ffb0]">
-                  Figma • Branding • Logo
-                </p>
+            <div className="hero-grid-bg absolute inset-0 opacity-50" />
+            <span className="absolute left-4 top-3 text-sm text-[#5c5c5c]">+</span>
+            <span className="absolute right-4 top-3 text-sm text-[#5c5c5c]">+</span>
+            <span className="absolute bottom-3 left-4 text-sm text-[#5c5c5c]">+</span>
+            <span className="absolute bottom-3 right-4 text-sm text-[#5c5c5c]">+</span>
+            <p className="absolute left-6 top-5 text-[10px] uppercase tracking-[0.22em] text-[#8f8f8f]">
+              Selected work — 01 / 03
+            </p>
+            <p className="absolute right-6 top-5 hidden text-[10px] uppercase tracking-[0.22em] text-[#bdf532] sm:block">
+              Real client projects
+            </p>
+          </div>
+
+          {heroWork.map((work) => (
+            <figure
+              key={work.caption}
+              data-hero-card
+              className={`absolute ${work.wrapperClassName}`}
+            >
+              <div
+                data-hero-card-inner
+                className={`relative border border-[#d8d8d8] bg-[#f5f5f5] p-2 pb-9 ${work.cardClassName}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-2 bg-[#e7ffb0]/80"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={work.src}
+                  alt={work.alt}
+                  className={`${work.imageClassName} w-full object-cover object-top`}
+                />
+                <figcaption className="signature absolute bottom-1.5 left-3 text-xl leading-none text-[#262626]">
+                  {work.caption}
+                </figcaption>
               </div>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#bdf532]/45 bg-[#0e0e0e]/70 text-[#bdf532]">
-                <Sparkles className="h-5 w-5" />
-              </span>
+            </figure>
+          ))}
+
+          <div data-hero-note-wrap className="absolute right-[4%] top-[7%] w-36 sm:w-40">
+            <div
+              data-hero-note
+              className="relative rotate-3 bg-[#bdf532] px-4 pb-4 pt-5 text-[#0e0e0e]"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rotate-2 bg-[#f5f5f5]/70"
+              />
+              <p className="signature text-2xl leading-tight">
+                sketch first,
+                <br />
+                pixels second
+              </p>
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em]">
+                Sketch → Figma → Handoff
+              </p>
             </div>
           </div>
 
           <div
             data-hero-el
-            className="absolute -left-2 top-8 rounded-2xl border border-[#bdf532]/30 bg-[#171717]/95 px-4 py-3 sm:-left-8"
+            className="absolute bottom-[4%] right-[5%] flex items-center gap-2 rounded-full border border-[#333333] bg-[#0e0e0e]/90 px-3.5 py-2"
+            aria-label="Brand colours: black, lime green and off-white"
           >
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#bdf532]">
-              Figma UI/UX
-            </p>
-            <p className="mt-1 text-sm text-[#f5f5f5]">Clean design systems</p>
-          </div>
-          <div
-            data-hero-el
-            className="absolute -right-2 bottom-24 rounded-2xl border border-[#bdf532]/30 bg-[#171717]/95 px-4 py-3 sm:-right-6"
-          >
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#bdf532]">
-              Brand Identity
-            </p>
-            <p className="mt-1 text-sm text-[#f5f5f5]">Logo • Packaging • Print</p>
+            <span className="h-3.5 w-3.5 rounded-full border border-[#555555] bg-[#0e0e0e]" />
+            <span className="h-3.5 w-3.5 rounded-full bg-[#bdf532]" />
+            <span className="h-3.5 w-3.5 rounded-full bg-[#f5f5f5]" />
+            <span className="ml-1 text-[10px] uppercase tracking-[0.18em] text-[#a8a8a8]">
+              Brand colours
+            </span>
           </div>
         </div>
       </div>
+
+      <div
+        aria-hidden="true"
+        data-hero-progress
+        className="absolute bottom-0 left-0 z-20 h-[3px] w-full origin-left scale-x-0 bg-[#bdf532]"
+      />
     </section>
   );
 }
