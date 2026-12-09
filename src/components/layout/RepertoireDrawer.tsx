@@ -49,7 +49,7 @@ export default function RepertoireDrawer({
         </Link>
         <button
           onClick={onClose}
-          className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] transition-colors hover:border-[#bdf532] hover:text-[#bdf532]"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] transition-colors hover:border-[#7a38e4] hover:text-[#a78bfa]"
           aria-label="Close menu"
         >
           <X className="w-5 h-5" />
@@ -65,8 +65,8 @@ export default function RepertoireDrawer({
             className={`menu-link py-3 text-4xl sm:text-5xl font-light tracking-tight transition-colors ${
               pathname === link.href ||
               (link.label === "Projects" && pathname.startsWith("/projects/"))
-                ? "text-[#bdf532]"
-                : "text-[#5c5c5c] hover:text-[#bdf532]"
+                ? "text-[#a78bfa]"
+                : "text-[#5c5c5c] hover:text-[#a78bfa]"
             }`}
             style={{ transitionDelay: `${120 + i * 70}ms` }}
           >

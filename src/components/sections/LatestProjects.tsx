@@ -53,7 +53,7 @@ export default function LatestProjects() {
                 className="group w-full grid grid-cols-12 gap-4 sm:gap-6 items-center py-6 text-left"
                 aria-label={`View ${project.title}`}
               >
-                <div className="col-span-4 sm:col-span-2 rounded-xl overflow-hidden border border-[#262626] transition-colors group-hover:border-[#bdf532]/50">
+                <div className="col-span-4 sm:col-span-2 rounded-xl overflow-hidden border border-[#262626] transition-colors group-hover:border-[#7a38e4]/50">
                   <ImageSlot
                     src={project.imageSrc ?? `/images/${project.imageFile}`}
                     file={project.imageFile}
@@ -68,7 +68,7 @@ export default function LatestProjects() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] uppercase tracking-[0.14em] text-[#bdf532]"
+                        className="text-[11px] uppercase tracking-[0.14em] text-[#a78bfa]"
                       >
                         {tag}
                       </span>
@@ -77,7 +77,7 @@ export default function LatestProjects() {
                   <h3 className="mt-2 text-xl sm:text-3xl font-light tracking-tight leading-snug">
                     {project.title}
                   </h3>
-                  <span className="mt-2 inline-block text-xs uppercase tracking-[0.18em] text-[#a8a8a8] underline decoration-[#bdf532]/60 underline-offset-4 transition-colors group-hover:text-[#bdf532]">
+                  <span className="mt-2 inline-block text-xs uppercase tracking-[0.18em] text-[#a8a8a8] underline decoration-[#7a38e4]/60 underline-offset-4 transition-colors group-hover:text-[#a78bfa]">
                     Show project
                   </span>
                 </div>
