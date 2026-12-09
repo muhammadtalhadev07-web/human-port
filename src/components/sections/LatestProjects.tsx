@@ -50,10 +50,10 @@ export default function LatestProjects() {
             <article key={project.id} className="project-row border-b border-[#262626]">
               <Link
                 href={`/projects/${project.id}`}
-                className="w-full grid grid-cols-12 gap-4 sm:gap-6 items-center py-6 text-left"
+                className="group w-full grid grid-cols-12 gap-4 sm:gap-6 items-center py-6 text-left"
                 aria-label={`View ${project.title}`}
               >
-                <div className="col-span-4 sm:col-span-2 rounded-xl overflow-hidden border border-[#262626]">
+                <div className="col-span-4 sm:col-span-2 rounded-xl overflow-hidden border border-[#262626] transition-colors group-hover:border-[#f2b36d]/50">
                   <ImageSlot
                     src={project.imageSrc ?? `/images/${project.imageFile}`}
                     file={project.imageFile}
@@ -68,7 +68,7 @@ export default function LatestProjects() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] uppercase tracking-[0.14em] text-[#a8a8a8]"
+                        className="text-[11px] uppercase tracking-[0.14em] text-[#f2b36d]"
                       >
                         {tag}
                       </span>
@@ -77,7 +77,7 @@ export default function LatestProjects() {
                   <h3 className="mt-2 text-xl sm:text-3xl font-light tracking-tight leading-snug">
                     {project.title}
                   </h3>
-                  <span className="mt-2 inline-block text-xs uppercase tracking-[0.18em] text-[#a8a8a8] underline underline-offset-4">
+                  <span className="mt-2 inline-block text-xs uppercase tracking-[0.18em] text-[#a8a8a8] underline decoration-[#f2b36d]/60 underline-offset-4 transition-colors group-hover:text-[#f2b36d]">
                     Show project
                   </span>
                 </div>
@@ -94,7 +94,7 @@ export default function LatestProjects() {
 
         <div className="mt-12 text-center">
           <a href="#contact" className="btn-outline">
-            Show More Projects
+            Start a Project
           </a>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowUp, Mail, Phone } from "lucide-react";
 import LogoMark from "@/components/ui/LogoMark";
 import Reveal from "@/components/ui/Reveal";
@@ -11,10 +12,11 @@ import {
 } from "@/lib/contact";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/#top" },
+  { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /* Footer, rebuilt on the reference footers' pattern (Sosa): one job
@@ -24,8 +26,8 @@ const navLinks = [
    Order: circular back-to-top on the top border → logo + "Let's
    Connect" CTA (email / phone / resume pills, each once, plus the
    availability line) → nav + tagline → copyright line.
-   Monochrome, flat, no shadows. No social links: no real URLs were
-   ever provided for them. */
+   Dark with one warm amber accent, flat, no shadows. No social links:
+   no real URLs were ever provided for them. */
 export default function Footer() {
   const [year, setYear] = useState(2026);
 
@@ -41,13 +43,13 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" className="relative border-t border-[#262626]">
+    <footer className="relative border-t border-[#262626]">
       {/* Back to top — small circular control centred on the top border,
           the only back-to-top control in the footer. */}
       <button
         onClick={scrollToTop}
         aria-label="Back to top"
-        className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border border-[#333333] bg-[#0e0e0e] flex items-center justify-center text-[#a8a8a8] hover:text-[#f5f5f5] hover:border-[#f5f5f5] transition-colors"
+        className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border border-[#333333] bg-[#0e0e0e] flex items-center justify-center text-[#a8a8a8] transition-colors hover:border-[#f2b36d] hover:text-[#f2b36d]"
       >
         <ArrowUp className="w-4 h-4" />
       </button>
@@ -65,7 +67,7 @@ export default function Footer() {
               </p>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="section-heading mt-4 inline-block hover:text-white transition-colors"
+                className="section-heading mt-4 inline-block transition-colors hover:text-[#f2b36d]"
               >
                 Let&apos;s Connect
               </a>
@@ -76,7 +78,7 @@ export default function Footer() {
               <p className="mt-4 text-sm text-[#f5f5f5]">
                 <span
                   aria-hidden="true"
-                  className="mr-2 inline-block w-2 h-2 rounded-full bg-[#f5f5f5] align-middle"
+                  className="mr-2 inline-block w-2 h-2 rounded-full bg-[#f2b36d] align-middle"
                 />
                 Available for brand projects
               </p>
@@ -90,9 +92,9 @@ export default function Footer() {
                   <Phone className="w-4 h-4" />
                   {CONTACT_PHONE_DISPLAY}
                 </a>
-                <a href="/resume" className="btn-outline">
+                <Link href="/resume" className="btn-outline">
                   Download Resume
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -104,13 +106,13 @@ export default function Footer() {
         <div className="editorial-container py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.18em] text-[#a8a8a8]">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
-                className="hover:text-[#f5f5f5] transition-colors"
+                className="transition-colors hover:text-[#f2b36d]"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <p className="text-xs text-[#a8a8a8]/70">

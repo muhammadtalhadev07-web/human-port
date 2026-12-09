@@ -30,10 +30,18 @@ export default function ServicesList() {
                   isActive ? "text-[#f5f5f5]" : "text-[#5c5c5c] hover:text-[#a8a8a8]"
                 }`}
               >
-                <span className="col-span-2 sm:col-span-1 text-sm pt-1">
+                <span
+                  className={`col-span-2 sm:col-span-1 text-sm pt-1 ${
+                    isActive ? "text-[#f2b36d]" : ""
+                  }`}
+                >
                   {service.number}
                 </span>
-                <h3 className="col-span-10 sm:col-span-5 text-2xl sm:text-3xl font-light tracking-tight">
+                <h3
+                  className={`col-span-10 sm:col-span-5 text-2xl sm:text-3xl font-light tracking-tight ${
+                    isActive ? "text-[#ffd29a]" : ""
+                  }`}
+                >
                   {service.title}
                 </h3>
                 <p

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import RepertoireDrawer from "@/components/layout/RepertoireDrawer";
@@ -150,9 +150,9 @@ export default function AboutPage() {
               <h2 className="section-heading mt-4">Services</h2>
               <div className="mt-10 border-t border-[#262626]">
                 {services.map((service) => (
-                  <a
+                  <Link
                     key={service.number}
-                    href="/services"
+                    href="/#services"
                     className="group grid grid-cols-12 gap-4 py-6 border-b border-[#262626] items-center text-left"
                   >
                     <span className="col-span-2 sm:col-span-1 text-sm text-[#a8a8a8]">
@@ -164,7 +164,7 @@ export default function AboutPage() {
                     <span className="col-span-2 flex justify-end">
                       <ArrowUpRight className="w-6 h-6 text-[#a8a8a8] group-hover:text-[#f5f5f5] transition-colors" />
                     </span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </Reveal>
@@ -229,12 +229,12 @@ export default function AboutPage() {
                     A logo, packaging, or a full Figma design system — send a
                     short message and I&apos;ll reply with the next steps.
                   </p>
-                  <a
-                    href="/contact"
-                    className="mt-8 inline-flex items-center rounded-full bg-[#f5f5f5] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] hover:bg-white transition-colors"
+                  <Link
+                    href="/#contact"
+                    className="mt-8 inline-flex items-center rounded-full bg-[#f2b36d] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#ffc98a]"
                   >
                     Learn More
-                  </a>
+                  </Link>
                 </div>
               </div>
             </Reveal>

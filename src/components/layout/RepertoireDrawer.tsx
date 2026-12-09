@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import LogoMark from "@/components/ui/LogoMark";
@@ -17,13 +18,13 @@ interface RepertoireDrawerProps {
 /* Full-screen mobile overlay menu.
    HS logo top left, X top right, large centred links in order:
    Resume, Projects, About, Services, Contact — staggered rise-in.
-   The current page's link is white; the others are grey. */
+   Portfolio links scroll to their one-page homepage sections. */
 const links = [
   { label: "Resume", href: "/resume" },
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Contact", href: "/contact" },
+  { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function RepertoireDrawer({
@@ -40,15 +41,15 @@ export default function RepertoireDrawer({
       aria-hidden={!isOpen}
     >
       <div className="flex items-center justify-between">
-        <a href="/" onClick={onClose} className="flex items-center gap-3">
+        <Link href="/#top" onClick={onClose} className="flex items-center gap-3">
           <LogoMark className="h-16 w-auto" />
           <span className="text-sm font-medium tracking-tight">
             Humaira Shaheen
           </span>
-        </a>
+        </Link>
         <button
           onClick={onClose}
-          className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] hover:border-[#f5f5f5] transition-colors"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] transition-colors hover:border-[#f2b36d] hover:text-[#f2b36d]"
           aria-label="Close menu"
         >
           <X className="w-5 h-5" />
@@ -57,19 +58,20 @@ export default function RepertoireDrawer({
 
       <nav className="my-auto py-10 flex flex-col items-center text-center">
         {links.map((link, i) => (
-          <a
+          <Link
             key={link.label}
             href={link.href}
             onClick={onClose}
             className={`menu-link py-3 text-4xl sm:text-5xl font-light tracking-tight transition-colors ${
-              pathname === link.href
-                ? "text-[#f5f5f5]"
-                : "text-[#5c5c5c] hover:text-[#a8a8a8]"
+              pathname === link.href ||
+              (link.label === "Projects" && pathname.startsWith("/projects/"))
+                ? "text-[#f2b36d]"
+                : "text-[#5c5c5c] hover:text-[#f2b36d]"
             }`}
             style={{ transitionDelay: `${120 + i * 70}ms` }}
           >
             {link.label}
-          </a>
+          </Link>
         ))}
       </nav>
 

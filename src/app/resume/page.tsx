@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import {
   CONTACT_EMAIL,
@@ -13,9 +14,9 @@ import {
 export default function ResumePage() {
   return (
     <main className="editorial-container py-20">
-      <a href="/" className="text-xs uppercase tracking-[0.18em] text-[#a8a8a8] hover:text-[#f5f5f5]">
+      <Link href="/#top" className="text-xs uppercase tracking-[0.18em] text-[#a8a8a8] transition-colors hover:text-[#f2b36d]">
         ← Back to Home
-      </a>
+      </Link>
 
       <Reveal>
         <header className="mt-10 border-b border-[#262626] pb-10">

@@ -14,7 +14,7 @@ export default function MetricsCards() {
             const suffix = metric.value.replace(/^\d+/, "");
             return (
               <div key={metric.label} className="flat-card p-8">
-                <span className="block text-5xl sm:text-6xl font-light tracking-tight">
+                <span className="accent-gradient-text block text-5xl sm:text-6xl font-light tracking-tight">
                   <CountUp value={target} suffix={suffix} />
                 </span>
                 <span className="block mt-4 text-base font-medium">

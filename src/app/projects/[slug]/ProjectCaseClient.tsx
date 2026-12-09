@@ -35,7 +35,7 @@ export default function ProjectCaseClient({
           <div className="editorial-container">
             <Reveal>
               <Link
-                href="/projects"
+                href="/#projects"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#a8a8a8] hover:text-[#f5f5f5] transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />

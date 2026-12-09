@@ -13,6 +13,7 @@ import ProjectEstimate from "@/components/sections/ProjectEstimate";
 import Testimonials from "@/components/sections/Testimonials";
 import LogoGrid from "@/components/sections/LogoGrid";
 import LatestProjects from "@/components/sections/LatestProjects";
+import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/layout/Footer";
 
 export default function Home() {
@@ -67,6 +68,8 @@ export default function Home() {
         <Reveal>
           <LogoGrid />
         </Reveal>
+
+        <ContactSection />
       </main>
 
       <Footer />

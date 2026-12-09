@@ -1,48 +1,49 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { PORTRAIT_CUTOUT_SRC } from "@/lib/portrait";
 
-/* Full-viewport hero — big cutout portrait centred BEHIND the type.
-   PORTRAIT: embedded WebP data URI (studio backdrop removed with
-   GrabCut) — embedded because the GitHub snapshot push cannot carry
-   binary files. No grid behind the portrait — clean black only.
-   Heading sizes are deliberately capped (max 5.2rem, 2 lines ≈ 174px)
-   with modest top/bottom padding so the full heading fits inside 100svh
-   on desktop and on short viewports — it was clipping before.
-   Entrance animation (GSAP, gsap.from so the hero stays visible even if
-   GSAP fails): portrait clip-path reveals from the bottom while scaling
-   1.12 → 1, heading lines rise one by one from behind an overflow-hidden
-   mask, then subtext / button / corners fade in. */
+/* One-page hero — editorial split layout with a warm amber/coral
+   accent. Copy and calls to action sit left; Humaira's colour portrait
+   sits in a softly lit arch panel right. The portrait remains an
+   embedded WebP data URI because the GitHub snapshot push cannot
+   carry binary files. Entrance motion stays subtle and is skipped
+   for reduced-motion visitors. */
+const specialties = [
+  "Figma UI/UX",
+  "Brand Identity",
+  "Logo Design",
+  "Packaging",
+];
+
 export default function HeroSimple() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    // Reduced motion: skip the entrance animation entirely — the
-    // hero stays fully visible.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.from("[data-hero-portrait]", {
-        clipPath: "inset(100% 0% 0% 0%)",
-        scale: 1.12,
-        duration: 1.25,
-        ease: "power4.out",
+        y: 36,
+        opacity: 0,
+        scale: 0.985,
+        duration: 1.05,
+        ease: "power3.out",
       });
       gsap.from("[data-hero-line]", {
         yPercent: 115,
-        duration: 1.05,
-        stagger: 0.13,
-        delay: 0.3,
+        duration: 1,
+        stagger: 0.12,
+        delay: 0.18,
         ease: "power4.out",
       });
       gsap.from("[data-hero-el]", {
         y: 24,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.09,
-        delay: 0.75,
+        duration: 0.75,
+        stagger: 0.08,
+        delay: 0.55,
         ease: "power3.out",
       });
     }, ref);
@@ -52,74 +53,158 @@ export default function HeroSimple() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden min-h-[100svh] flex flex-col bg-[#0e0e0e]"
+      id="home"
+      className="relative overflow-hidden border-b border-[#262626] bg-[#0e0e0e]"
     >
-      {/* Portrait behind the type — BIGGER and a bit higher: square,
-          width driven by viewport height so the whole head-to-shoulders
-          portrait fits inside 100svh, no bottom fade, no grid behind it. */}
-      <div className="absolute inset-x-0 bottom-[2vh] z-0 flex justify-center pointer-events-none">
-        <div
-          data-hero-portrait
-          className="w-[min(88vh,96vw)] aspect-square overflow-hidden"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={PORTRAIT_CUTOUT_SRC}
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full object-cover object-top grayscale"
-          />
-        </div>
+      {/* Warm colour wash + faint grid — flat colour, no shadows. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="hero-grid-bg absolute inset-0 opacity-70" />
+        <div className="absolute -left-40 top-16 h-96 w-96 rounded-full bg-[#f2b36d]/10 blur-3xl" />
+        <div className="absolute -right-32 top-0 h-[30rem] w-[30rem] rounded-full bg-[#e9785a]/10 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#f2b36d]/[0.07] blur-3xl" />
       </div>
 
-      {/* Heading + subtext, centred over the portrait.
-          Content ≈ 336px + pt-20 (80px) + pb-36 (144px) ≈ 560px total,
-          so it fits inside 100svh even on a ~600px-tall viewport. */}
-      <div className="editorial-container relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-16 pb-36">
-        <h1 className="font-light tracking-[-0.04em] leading-[1.04] text-[clamp(2.6rem,7vw,5.2rem)]">
-          <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-            <span data-hero-line className="block">
-              Figma &amp; Graphic
-            </span>
-          </span>
-          <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-            <span data-hero-line className="block">
-              Design Specialist
-            </span>
-          </span>
-        </h1>
-        <p
-          data-hero-el
-          className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#a8a8a8]"
-        >
-          5+ years of Figma, logos, brand identities and packaging for small
-          brands — simple, honest design that is easy to use and easy to
-          remember.
-        </p>
-        <div data-hero-el className="mt-8">
-          <a
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#f5f5f5] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] hover:bg-white transition-colors"
+      <div className="editorial-container relative z-10 grid items-center gap-14 py-16 sm:py-20 lg:min-h-[calc(100svh-88px)] lg:grid-cols-12 lg:gap-10 lg:py-14">
+        <div className="lg:col-span-7">
+          <div
+            data-hero-el
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#f2b36d]/35 bg-[#f2b36d]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#ffd29a]"
           >
-            Contact
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
-
-      {/* Bottom corners: availability left, signature right */}
-      <div className="absolute bottom-6 left-0 right-0 z-20">
-        <div className="editorial-container flex items-end justify-between gap-6">
-          <p data-hero-el className="text-xs sm:text-sm text-[#a8a8a8]">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#f2b36d]" />
             Available for brand projects
+          </div>
+
+          <p data-hero-el className="eyebrow mt-8">
+            Humaira Shaheen — Figma &amp; Graphic Designer
           </p>
-          <div data-hero-el className="text-right">
-            <p className="signature text-3xl sm:text-4xl leading-none text-[#f5f5f5]">
-              Humaira Shaheen
+
+          <h1 className="mt-5 max-w-3xl text-[clamp(3.1rem,8vw,6.4rem)] font-light leading-[0.98] tracking-[-0.055em]">
+            <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+              <span data-hero-line className="block">
+                I design <span className="accent-gradient-text">brands</span>
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-[0.1em] -mb-[0.1em]">
+              <span data-hero-line className="block">
+                people remember.
+              </span>
+            </span>
+          </h1>
+
+          <p
+            data-hero-el
+            className="mt-7 max-w-xl text-base leading-relaxed text-[#b8b8b8] sm:text-lg"
+          >
+            5+ years of Figma, logos, brand identities and packaging for
+            small brands — simple, honest design that is easy to use and
+            easy to remember.
+          </p>
+
+          <div data-hero-el className="mt-9 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-full bg-[#f2b36d] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#ffc98a]"
+            >
+              View Projects
+              <ArrowDown className="h-4 w-4" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-[#444444] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5f5f5] transition-colors hover:border-[#f2b36d] hover:text-[#f2b36d]"
+            >
+              Let&apos;s Talk
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div data-hero-el className="mt-9 flex flex-wrap gap-2">
+            {specialties.map((specialty) => (
+              <span
+                key={specialty}
+                className="rounded-full border border-[#333333] bg-white/[0.03] px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] text-[#c9c9c9]"
+              >
+                {specialty}
+              </span>
+            ))}
+          </div>
+
+          <dl
+            data-hero-el
+            className="mt-11 grid max-w-xl grid-cols-3 gap-5 border-t border-[#2b2b2b] pt-6"
+          >
+            <div>
+              <dt className="text-2xl font-light text-[#f5f5f5] sm:text-3xl">5+</dt>
+              <dd className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#8f8f8f]">
+                Years experience
+              </dd>
+            </div>
+            <div>
+              <dt className="text-2xl font-light text-[#f5f5f5] sm:text-3xl">5</dt>
+              <dd className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#8f8f8f]">
+                Real client projects
+              </dd>
+            </div>
+            <div>
+              <dt className="text-2xl font-light text-[#f5f5f5] sm:text-3xl">13</dt>
+              <dd className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#8f8f8f]">
+                Portfolio projects
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[520px] lg:col-span-5">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-[#f2b36d]/35"
+          />
+          <div
+            data-hero-portrait
+            className="relative overflow-hidden rounded-[2rem] border border-[#f2b36d]/25 bg-[radial-gradient(circle_at_50%_18%,rgba(242,179,109,0.34),rgba(233,120,90,0.13)_38%,rgba(23,23,23,0.96)_76%)]"
+          >
+            <div aria-hidden="true" className="hero-grid-bg absolute inset-0 opacity-60" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={PORTRAIT_CUTOUT_SRC}
+              alt="Humaira Shaheen, Figma and graphic designer"
+              className="relative aspect-[4/5] w-full object-cover object-top"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0e0e0e]/85 to-transparent"
+            />
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+              <div>
+                <p className="signature text-3xl leading-none text-[#f5f5f5] sm:text-4xl">
+                  Humaira Shaheen
+                </p>
+                <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-[#ffd29a]">
+                  Figma • Branding • Logo
+                </p>
+              </div>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#f2b36d]/45 bg-[#0e0e0e]/70 text-[#f2b36d]">
+                <Sparkles className="h-5 w-5" />
+              </span>
+            </div>
+          </div>
+
+          <div
+            data-hero-el
+            className="absolute -left-2 top-8 rounded-2xl border border-[#f2b36d]/30 bg-[#171717]/95 px-4 py-3 sm:-left-8"
+          >
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#f2b36d]">
+              Figma UI/UX
             </p>
-            <p className="mt-1.5 text-[11px] uppercase tracking-[0.2em] text-[#a8a8a8]">
-              Figma &amp; Graphic Designer
+            <p className="mt-1 text-sm text-[#f5f5f5]">Clean design systems</p>
+          </div>
+          <div
+            data-hero-el
+            className="absolute -right-2 bottom-24 rounded-2xl border border-[#f2b36d]/30 bg-[#171717]/95 px-4 py-3 sm:-right-6"
+          >
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#f2b36d]">
+              Brand Identity
             </p>
+            <p className="mt-1 text-sm text-[#f5f5f5]">Logo • Packaging • Print</p>
           </div>
         </div>
       </div>

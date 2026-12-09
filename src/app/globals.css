@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-/* ── Sosa-style system: dark only, monochrome, Inter Tight everywhere ──
+/* ── Dark editorial system: Inter Tight everywhere ──
    Background #0E0E0E, card #171717, borders #262626, text #F5F5F5,
-   muted #A8A8A8. No saturated accent colour. */
+   muted #A8A8A8, with one warm amber/coral accent used sparingly. */
 :root {
   --bg: #0e0e0e;
   --surface: #171717;
@@ -11,6 +11,9 @@
   --border-strong: #333333;
   --cream: #f5f5f5;
   --muted: #a8a8a8;
+  --accent: #f2b36d;
+  --accent-strong: #e9785a;
+  --accent-soft: rgba(242, 179, 109, 0.14);
   --card-grad-start: #171717;
   --card-grad-end: #0e0e0e;
 }
@@ -42,6 +45,11 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+}
+
 body {
   background-color: var(--bg);
   color: var(--cream);
@@ -55,8 +63,15 @@ h1, h2, h3, h4, .font-heading {
 }
 
 ::selection {
-  background-color: #f5f5f5;
+  background-color: var(--accent);
   color: #0e0e0e;
+}
+
+.accent-gradient-text {
+  background: linear-gradient(100deg, var(--accent) 0%, #ffd29a 48%, var(--accent-strong) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ── Fluid Typography Scale (Inter Tight, light headings) ── */
@@ -84,8 +99,8 @@ h1, h2, h3, h4, .font-heading {
   font-size: 0.6875rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 500;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* ── Centred container, wide gutters ── */
@@ -156,6 +171,9 @@ h1, h2, h3, h4, .font-heading {
 
 /* ── Reduced motion: everything visible at once, no animation ── */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .reveal {
     opacity: 1;
     transform: none;
@@ -260,7 +278,7 @@ h1, h2, h3, h4, .font-heading {
   transition: border-color 0.3s ease;
 }
 .flat-card:hover {
-  border-color: var(--border-strong);
+  border-color: rgba(242, 179, 109, 0.55);
 }
 
 /* ── Pill outline button ── */
@@ -280,8 +298,8 @@ h1, h2, h3, h4, .font-heading {
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 .btn-outline:hover {
-  background-color: #f5f5f5;
-  border-color: #f5f5f5;
+  background-color: var(--accent);
+  border-color: var(--accent);
   color: #0e0e0e;
 }
 

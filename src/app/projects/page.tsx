@@ -138,9 +138,9 @@ export default function ProjectsPage() {
                 Tell me about your brand — a logo, packaging, or a full Figma
                 design system — and I&apos;ll reply with the next steps.
               </p>
-              <a href="/contact" className="btn-outline mt-8">
+              <Link href="/#contact" className="btn-outline mt-8">
                 Learn More
-              </a>
+              </Link>
             </Reveal>
           </div>
         </section>
