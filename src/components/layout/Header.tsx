@@ -68,9 +68,9 @@ export default function Header({ onMenuToggle }: HeaderProps) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-[#7a38e4] after:transition-transform after:duration-300 ${
+                className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-[#bdf532] after:transition-transform after:duration-300 ${
                   isActive
-                    ? "text-[#a78bfa] after:scale-x-100"
+                    ? "text-[#bdf532] after:scale-x-100"
                     : "text-[#a8a8a8] after:scale-x-0 hover:text-[#f5f5f5] hover:after:scale-x-100"
                 }`}
               >
@@ -83,7 +83,7 @@ export default function Header({ onMenuToggle }: HeaderProps) {
         <div className="hidden lg:flex items-center gap-3">
           <Link
             href="/resume"
-            className="inline-flex items-center rounded-full bg-[#7a38e4] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8b5cf6]"
+            className="inline-flex items-center rounded-full bg-[#bdf532] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#d4ff70]"
           >
             Resume
           </Link>
@@ -91,7 +91,7 @@ export default function Header({ onMenuToggle }: HeaderProps) {
 
         <button
           onClick={onMenuToggle}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] transition-colors hover:border-[#7a38e4] hover:text-[#a78bfa]"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] transition-colors hover:border-[#bdf532] hover:text-[#bdf532]"
           aria-label="Open menu"
         >
           <Menu className="w-5 h-5" />
