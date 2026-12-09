@@ -19,8 +19,8 @@ interface RepertoireDrawerProps {
    HS logo top left, X top right, large centred links in order:
    Resume, Projects, About, Services, Contact — staggered rise-in.
    Portfolio links scroll to their one-page homepage sections. */
-const links = [
-  { label: "Resume", href: "/resume" },
+const links: { label: string; href: string; download?: boolean }[] = [
+  { label: "Resume", href: "/resume.pdf", download: true },
   { label: "Projects", href: "/#projects" },
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
@@ -61,6 +61,7 @@ export default function RepertoireDrawer({
           <Link
             key={link.label}
             href={link.href}
+            download={link.download ? "Humaira_Shaheen_Resume.pdf" : undefined}
             onClick={onClose}
             className={`menu-link py-3 text-4xl sm:text-5xl font-light tracking-tight transition-colors ${
               pathname === link.href ||

@@ -171,7 +171,7 @@ export default function HeroSimple() {
             data-hero-el
             className="mt-7 max-w-xl text-base leading-relaxed text-[#b8b8b8] sm:text-lg"
           >
-            5+ years of Figma, logos, brand identities and packaging for
+            6 years of Figma, logos, brand identities and packaging for
             small brands — simple, honest design that is easy to use and
             easy to remember.
           </p>
@@ -209,7 +209,7 @@ export default function HeroSimple() {
             className="mt-11 grid max-w-xl grid-cols-3 gap-5 border-t border-[#2b2b2b] pt-6"
           >
             <div>
-              <dt className="text-2xl font-light text-[#f5f5f5] sm:text-3xl">5+</dt>
+              <dt className="text-2xl font-light text-[#f5f5f5] sm:text-3xl">6</dt>
               <dd className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#8f8f8f]">
                 Years experience
               </dd>

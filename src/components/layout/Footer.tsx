@@ -92,9 +92,13 @@ export default function Footer() {
                   <Phone className="w-4 h-4" />
                   {CONTACT_PHONE_DISPLAY}
                 </a>
-                <Link href="/resume" className="btn-outline">
+                <a
+                  href="/resume.pdf"
+                  download="Humaira_Shaheen_Resume.pdf"
+                  className="btn-outline"
+                >
                   Download Resume
-                </Link>
+                </a>
               </div>
             </div>
           </div>

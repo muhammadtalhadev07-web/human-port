@@ -228,9 +228,9 @@ export const services = [
 // ── Metrics — fictional placeholders ──
 export const metrics = [
   {
-    value: "5+",
+    value: "6",
     label: "Years in Design",
-    description: "Figma UI/UX and graphic design for brands, from first sketch to final files.",
+    description: "UI/UX and graphic design across digital products and brands, from first sketch to final files.",
   },
   {
     value: "60+",

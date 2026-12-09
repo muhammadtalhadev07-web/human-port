@@ -13,7 +13,7 @@ interface HeaderProps {
 /* One-page navigation: the main portfolio lives on the homepage, so
    Projects / About / Services / Contact scroll to their sections.
    From a case-study page the same links return home and land on the
-   matching section. Resume stays a printable document page. */
+   matching section. Resume downloads Humaira's PDF directly. */
 const links = [
   { label: "Projects", href: "/#projects", id: "projects" },
   { label: "About", href: "/#about", id: "about" },
@@ -81,12 +81,13 @@ export default function Header({ onMenuToggle }: HeaderProps) {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
-          <Link
-            href="/resume"
+          <a
+            href="/resume.pdf"
+            download="Humaira_Shaheen_Resume.pdf"
             className="inline-flex items-center rounded-full bg-[#bdf532] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#d4ff70]"
           >
             Resume
-          </Link>
+          </a>
         </div>
 
         <button
