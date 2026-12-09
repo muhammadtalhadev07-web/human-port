@@ -231,7 +231,7 @@ export default function AboutPage() {
                   </p>
                   <Link
                     href="/#contact"
-                    className="mt-8 inline-flex items-center rounded-full bg-[#f2b36d] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#ffc98a]"
+                    className="mt-8 inline-flex items-center rounded-full bg-[#2dd4bf] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#5eead4]"
                   >
                     Learn More
                   </Link>

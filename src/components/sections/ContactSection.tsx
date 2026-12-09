@@ -23,7 +23,7 @@ const serviceOptions = [
 ] as const;
 
 const inputClass =
-  "w-full rounded-xl border border-[#333333] bg-[#0e0e0e] px-4 py-3 text-base text-[#f5f5f5] outline-none transition-colors placeholder:text-[#5c5c5c] focus:border-[#f2b36d]";
+  "w-full rounded-xl border border-[#333333] bg-[#0e0e0e] px-4 py-3 text-base text-[#f5f5f5] outline-none transition-colors placeholder:text-[#5c5c5c] focus:border-[#2dd4bf]";
 const labelClass =
   "mb-2 block text-xs uppercase tracking-[0.18em] text-[#a8a8a8]";
 
@@ -102,21 +102,21 @@ export default function ContactSection({
 
             <div className="mt-10 space-y-4">
               <a href={`mailto:${CONTACT_EMAIL}`} className="flat-card block p-6">
-                <Mail className="h-5 w-5 text-[#f2b36d]" />
+                <Mail className="h-5 w-5 text-[#2dd4bf]" />
                 <h3 className="mt-4 text-xl font-medium tracking-tight">Email</h3>
                 <p className="mt-2 break-all text-sm leading-relaxed text-[#a8a8a8]">
                   {CONTACT_EMAIL}
                 </p>
               </a>
               <a href={CONTACT_PHONE_TEL} className="flat-card block p-6">
-                <Phone className="h-5 w-5 text-[#f2b36d]" />
+                <Phone className="h-5 w-5 text-[#2dd4bf]" />
                 <h3 className="mt-4 text-xl font-medium tracking-tight">Phone</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#a8a8a8]">
                   {CONTACT_PHONE_DISPLAY}
                 </p>
               </a>
               <div className="flat-card p-6">
-                <Clock className="h-5 w-5 text-[#f2b36d]" />
+                <Clock className="h-5 w-5 text-[#2dd4bf]" />
                 <h3 className="mt-4 text-xl font-medium tracking-tight">
                   Response Time
                 </h3>
@@ -147,7 +147,7 @@ export default function ContactSection({
                   <div className="mt-6">
                     <button
                       onClick={resetForm}
-                      className="text-xs uppercase tracking-[0.18em] text-[#a8a8a8] underline underline-offset-4 transition-colors hover:text-[#f2b36d]"
+                      className="text-xs uppercase tracking-[0.18em] text-[#a8a8a8] underline underline-offset-4 transition-colors hover:text-[#2dd4bf]"
                     >
                       Send another message
                     </button>
@@ -217,8 +217,8 @@ export default function ContactSection({
                               aria-pressed={isSelected}
                               className={`rounded-full border px-4 py-2.5 text-xs font-medium tracking-wide transition-colors ${
                                 isSelected
-                                  ? "border-[#f2b36d] bg-[#f2b36d] text-[#0e0e0e]"
-                                  : "border-[#333333] text-[#a8a8a8] hover:border-[#f2b36d] hover:text-[#f5f5f5]"
+                                  ? "border-[#2dd4bf] bg-[#2dd4bf] text-[#0e0e0e]"
+                                  : "border-[#333333] text-[#a8a8a8] hover:border-[#2dd4bf] hover:text-[#f5f5f5]"
                               }`}
                             >
                               {option}
@@ -245,7 +245,7 @@ export default function ContactSection({
                     <button
                       type="submit"
                       disabled={!canSubmit}
-                      className="inline-flex items-center rounded-full bg-[#f2b36d] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#ffc98a] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#f2b36d]"
+                      className="inline-flex items-center rounded-full bg-[#2dd4bf] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#5eead4] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#2dd4bf]"
                     >
                       Submit
                     </button>

@@ -7,7 +7,7 @@ export default function AboutSection() {
     <section id="about" className="py-24 sm:py-32">
       <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-4 relative">
-          <div className="rounded-2xl overflow-hidden border border-[#f2b36d]/30 bg-[radial-gradient(circle_at_50%_15%,rgba(242,179,109,0.22),rgba(23,23,23,0.96)_72%)]">
+          <div className="rounded-2xl overflow-hidden border border-[#2dd4bf]/30 bg-[radial-gradient(circle_at_50%_15%,rgba(45,212,191,0.22),rgba(23,23,23,0.96)_72%)]">
             {/* Cutout portrait (studio backdrop removed) on black. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -17,7 +17,7 @@ export default function AboutSection() {
             />
           </div>
           {/* Rotating circular text badge */}
-          <div className="absolute -bottom-8 -right-4 sm:-right-8 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#0e0e0e] border border-[#f2b36d]/45 flex items-center justify-center">
+          <div className="absolute -bottom-8 -right-4 sm:-right-8 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#0e0e0e] border border-[#2dd4bf]/45 flex items-center justify-center">
             <svg viewBox="0 0 100 100" className="spin-seal absolute inset-0 w-full h-full p-1.5">
               <defs>
                 <path id="badge-circle" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
@@ -26,7 +26,7 @@ export default function AboutSection() {
                 <textPath href="#badge-circle">FIGMA • BRANDING • LOGO •</textPath>
               </text>
             </svg>
-            <span className="text-lg text-[#f2b36d]">✦</span>
+            <span className="text-lg text-[#2dd4bf]">✦</span>
           </div>
         </div>
 

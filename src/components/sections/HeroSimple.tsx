@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { PORTRAIT_CUTOUT_SRC } from "@/lib/portrait";
 
-/* One-page hero — editorial split layout with a warm amber/coral
+/* One-page hero — editorial split layout with a teal/sky
    accent. Copy and calls to action sit left; Humaira's colour portrait
    sits in a softly lit arch panel right. The portrait remains an
    embedded WebP data URI because the GitHub snapshot push cannot
@@ -56,21 +56,21 @@ export default function HeroSimple() {
       id="home"
       className="relative overflow-hidden border-b border-[#262626] bg-[#0e0e0e]"
     >
-      {/* Warm colour wash + faint grid — flat colour, no shadows. */}
+      {/* Cool colour wash + faint grid — flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="hero-grid-bg absolute inset-0 opacity-70" />
-        <div className="absolute -left-40 top-16 h-96 w-96 rounded-full bg-[#f2b36d]/10 blur-3xl" />
-        <div className="absolute -right-32 top-0 h-[30rem] w-[30rem] rounded-full bg-[#e9785a]/10 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#f2b36d]/[0.07] blur-3xl" />
+        <div className="absolute -left-40 top-16 h-96 w-96 rounded-full bg-[#2dd4bf]/10 blur-3xl" />
+        <div className="absolute -right-32 top-0 h-[30rem] w-[30rem] rounded-full bg-[#38bdf8]/10 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#2dd4bf]/[0.07] blur-3xl" />
       </div>
 
       <div className="editorial-container relative z-10 grid items-center gap-14 py-16 sm:py-20 lg:min-h-[calc(100svh-88px)] lg:grid-cols-12 lg:gap-10 lg:py-14">
         <div className="lg:col-span-7">
           <div
             data-hero-el
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#f2b36d]/35 bg-[#f2b36d]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#ffd29a]"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#2dd4bf]/35 bg-[#2dd4bf]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#99f6e4]"
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#f2b36d]" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#2dd4bf]" />
             Available for brand projects
           </div>
 
@@ -103,14 +103,14 @@ export default function HeroSimple() {
           <div data-hero-el className="mt-9 flex flex-wrap gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#f2b36d] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#ffc98a]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2dd4bf] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#5eead4]"
             >
               View Projects
               <ArrowDown className="h-4 w-4" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[#444444] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5f5f5] transition-colors hover:border-[#f2b36d] hover:text-[#f2b36d]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#444444] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5f5f5] transition-colors hover:border-[#2dd4bf] hover:text-[#2dd4bf]"
             >
               Let&apos;s Talk
               <ArrowRight className="h-4 w-4" />
@@ -156,11 +156,11 @@ export default function HeroSimple() {
         <div className="relative mx-auto w-full max-w-[520px] lg:col-span-5">
           <div
             aria-hidden="true"
-            className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-[#f2b36d]/35"
+            className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-[#2dd4bf]/35"
           />
           <div
             data-hero-portrait
-            className="relative overflow-hidden rounded-[2rem] border border-[#f2b36d]/25 bg-[radial-gradient(circle_at_50%_18%,rgba(242,179,109,0.34),rgba(233,120,90,0.13)_38%,rgba(23,23,23,0.96)_76%)]"
+            className="relative overflow-hidden rounded-[2rem] border border-[#2dd4bf]/25 bg-[radial-gradient(circle_at_50%_18%,rgba(45,212,191,0.34),rgba(56,189,248,0.13)_38%,rgba(23,23,23,0.96)_76%)]"
           >
             <div aria-hidden="true" className="hero-grid-bg absolute inset-0 opacity-60" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -178,11 +178,11 @@ export default function HeroSimple() {
                 <p className="signature text-3xl leading-none text-[#f5f5f5] sm:text-4xl">
                   Humaira Shaheen
                 </p>
-                <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-[#ffd29a]">
+                <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-[#99f6e4]">
                   Figma • Branding • Logo
                 </p>
               </div>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#f2b36d]/45 bg-[#0e0e0e]/70 text-[#f2b36d]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2dd4bf]/45 bg-[#0e0e0e]/70 text-[#2dd4bf]">
                 <Sparkles className="h-5 w-5" />
               </span>
             </div>
@@ -190,18 +190,18 @@ export default function HeroSimple() {
 
           <div
             data-hero-el
-            className="absolute -left-2 top-8 rounded-2xl border border-[#f2b36d]/30 bg-[#171717]/95 px-4 py-3 sm:-left-8"
+            className="absolute -left-2 top-8 rounded-2xl border border-[#2dd4bf]/30 bg-[#171717]/95 px-4 py-3 sm:-left-8"
           >
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#f2b36d]">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#2dd4bf]">
               Figma UI/UX
             </p>
             <p className="mt-1 text-sm text-[#f5f5f5]">Clean design systems</p>
           </div>
           <div
             data-hero-el
-            className="absolute -right-2 bottom-24 rounded-2xl border border-[#f2b36d]/30 bg-[#171717]/95 px-4 py-3 sm:-right-6"
+            className="absolute -right-2 bottom-24 rounded-2xl border border-[#2dd4bf]/30 bg-[#171717]/95 px-4 py-3 sm:-right-6"
           >
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#f2b36d]">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#2dd4bf]">
               Brand Identity
             </p>
             <p className="mt-1 text-sm text-[#f5f5f5]">Logo • Packaging • Print</p>

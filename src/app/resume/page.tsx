@@ -14,7 +14,7 @@ import {
 export default function ResumePage() {
   return (
     <main className="editorial-container py-20">
-      <Link href="/#top" className="text-xs uppercase tracking-[0.18em] text-[#a8a8a8] transition-colors hover:text-[#f2b36d]">
+      <Link href="/#top" className="text-xs uppercase tracking-[0.18em] text-[#a8a8a8] transition-colors hover:text-[#2dd4bf]">
         ← Back to Home
       </Link>
 
