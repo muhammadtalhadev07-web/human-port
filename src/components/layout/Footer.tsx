@@ -26,7 +26,7 @@ const navLinks = [
    Order: circular back-to-top on the top border → logo + "Let's
    Connect" CTA (email / phone / resume pills, each once, plus the
    availability line) → nav + tagline → copyright line.
-   Dark with one teal accent, flat, no shadows. No social links:
+   Dark with one lime accent, flat, no shadows. No social links:
    no real URLs were ever provided for them. */
 export default function Footer() {
   const [year, setYear] = useState(2026);
@@ -49,7 +49,7 @@ export default function Footer() {
       <button
         onClick={scrollToTop}
         aria-label="Back to top"
-        className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border border-[#333333] bg-[#0e0e0e] flex items-center justify-center text-[#a8a8a8] transition-colors hover:border-[#2dd4bf] hover:text-[#2dd4bf]"
+        className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border border-[#333333] bg-[#0e0e0e] flex items-center justify-center text-[#a8a8a8] transition-colors hover:border-[#bdf532] hover:text-[#bdf532]"
       >
         <ArrowUp className="w-4 h-4" />
       </button>
@@ -67,7 +67,7 @@ export default function Footer() {
               </p>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="section-heading mt-4 inline-block transition-colors hover:text-[#2dd4bf]"
+                className="section-heading mt-4 inline-block transition-colors hover:text-[#bdf532]"
               >
                 Let&apos;s Connect
               </a>
@@ -78,7 +78,7 @@ export default function Footer() {
               <p className="mt-4 text-sm text-[#f5f5f5]">
                 <span
                   aria-hidden="true"
-                  className="mr-2 inline-block w-2 h-2 rounded-full bg-[#2dd4bf] align-middle"
+                  className="mr-2 inline-block w-2 h-2 rounded-full bg-[#bdf532] align-middle"
                 />
                 Available for brand projects
               </p>
@@ -109,7 +109,7 @@ export default function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-[#2dd4bf]"
+                className="transition-colors hover:text-[#bdf532]"
               >
                 {link.label}
               </Link>

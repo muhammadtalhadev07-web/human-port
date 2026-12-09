@@ -18,7 +18,7 @@ export default function Marquee({ items, variant = "small" }: MarqueeProps) {
               <span className="px-6 text-4xl sm:text-6xl font-light tracking-tight text-[#f5f5f5]">
                 {item}
               </span>
-              <span className="text-[#2dd4bf] text-2xl sm:text-3xl">✦</span>
+              <span className="text-[#bdf532] text-2xl sm:text-3xl">✦</span>
             </span>
           ))}
         </span>
@@ -48,7 +48,7 @@ export default function Marquee({ items, variant = "small" }: MarqueeProps) {
             <span className="px-6 text-4xl sm:text-6xl font-light tracking-tight text-[#f5f5f5]">
               {item}
             </span>
-            <span className="text-[#2dd4bf] text-2xl sm:text-3xl">✦</span>
+            <span className="text-[#bdf532] text-2xl sm:text-3xl">✦</span>
           </span>
         ))}
       </span>
@@ -71,7 +71,7 @@ export default function Marquee({ items, variant = "small" }: MarqueeProps) {
           <span className="text-sm font-light tracking-wide text-[#f5f5f5]">
             {item}
           </span>
-          <span className="text-[#2dd4bf] text-xs">✦</span>
+          <span className="text-[#bdf532] text-xs">✦</span>
         </span>
       ))}
     </span>
