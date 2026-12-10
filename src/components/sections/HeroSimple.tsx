@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { instrumentSerif, spaceGrotesk } from "@/lib/fonts";
@@ -27,6 +27,7 @@ const stats = [
 
 export default function HeroSimple() {
   const ref = useRef<HTMLElement>(null);
+  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -85,15 +86,24 @@ export default function HeroSimple() {
     <section
       ref={ref}
       id="home"
+      onMouseMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        setCursor({
+          x: Math.round(event.clientX - rect.left),
+          y: Math.round(event.clientY - rect.top),
+        });
+      }}
+      onMouseLeave={() => setCursor(null)}
       className="relative overflow-hidden border-b border-[#262626] bg-[#0e0e0e]"
     >
       {/* Designer canvas background: grid, lime washes, guides and a
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="hero-grid-bg absolute inset-0 opacity-80" />
-        <div className="absolute -left-44 top-10 h-[28rem] w-[28rem] rounded-full bg-[#bdf532]/10 blur-3xl" />
-        <div className="absolute -right-36 top-0 h-[34rem] w-[34rem] rounded-full bg-[#bdf532]/15 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-[#bdf532]/[0.07] blur-3xl" />
+        <span className="absolute -left-40 top-16 h-96 w-96 rounded-full border border-[#bdf532]/15" />
+        <span className="absolute -left-24 top-32 h-64 w-64 rounded-full border border-[#bdf532]/10" />
+        <span className="absolute -right-32 bottom-24 h-[26rem] w-[26rem] rounded-full border border-white/[0.06]" />
+        <span className="absolute left-0 top-[62%] h-px w-[130%] origin-left -rotate-6 bg-gradient-to-r from-transparent via-[#bdf532]/25 to-transparent" />
         <span
           data-hero-watermark
           className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none text-[26rem] font-bold leading-none tracking-tighter text-transparent lg:block`}
@@ -109,6 +119,38 @@ export default function HeroSimple() {
             <span key={i}>{i * 100}</span>
           ))}
         </span>
+      </div>
+
+      {/* Mouse crosshair with live coordinates — the canvas follows
+          the visitor, like guides in a design tool. Desktop only. */}
+      {cursor && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] hidden lg:block">
+          <span className="absolute inset-y-0 w-px bg-[#bdf532]/20" style={{ left: cursor.x }} />
+          <span className="absolute inset-x-0 h-px bg-[#bdf532]/20" style={{ top: cursor.y }} />
+          <span
+            className="absolute bg-[#bdf532] px-2 py-0.5 font-mono text-[10px] font-medium text-[#0e0e0e]"
+            style={{ left: cursor.x + 14, top: cursor.y + 14 }}
+          >
+            x {cursor.x} · y {cursor.y}
+          </span>
+        </div>
+      )}
+
+      {/* Rotating circular badge */}
+      <div
+        aria-hidden="true"
+        data-hero-annotation
+        className="absolute right-[7%] top-24 z-[6] hidden h-28 w-28 items-center justify-center rounded-full border border-[#bdf532]/40 bg-[#0e0e0e] lg:flex"
+      >
+        <svg viewBox="0 0 100 100" className="spin-seal absolute inset-0 h-full w-full p-1.5">
+          <defs>
+            <path id="hero-badge-circle" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+          </defs>
+          <text className="fill-[#c9c9c9]" style={{ fontSize: "9px", letterSpacing: "2.4px" }}>
+            <textPath href="#hero-badge-circle">UI/UX • BRANDING • LOGO •</textPath>
+          </text>
+        </svg>
+        <span className="text-xl text-[#bdf532]">✦</span>
       </div>
 
       <div
@@ -252,6 +294,25 @@ export default function HeroSimple() {
             </div>
           ))}
         </dl>
+      </div>
+
+      {/* Lime marquee strip along the hero's bottom */}
+      <div aria-hidden="true" className="relative z-10 overflow-hidden border-t border-[#262626] bg-[#bdf532] py-2.5">
+        <div className="animate-ticker-slow flex w-max">
+          {[0, 1].map((copy) => (
+            <span key={copy} className="flex shrink-0 items-center whitespace-nowrap">
+              {specialties.concat(specialties).map((item, i) => (
+                <span
+                  key={`${copy}-${i}`}
+                  className={`${spaceGrotesk.className} flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-[#0e0e0e]`}
+                >
+                  <span className="px-6">{item}</span>
+                  <span>✦</span>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
       </div>
 
       <div
