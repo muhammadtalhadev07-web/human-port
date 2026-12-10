@@ -59,7 +59,7 @@ export default function Footer() {
         <Reveal>
           <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 md:gap-16 items-center">
             {/* Logo — the only place the name appears as a mark. */}
-            <LogoMark className="h-20 w-auto mx-auto md:mx-0" />
+            <LogoMark className="h-16 w-auto mx-auto md:mx-0 sm:h-20" />
 
             <div className="text-center md:text-left">
               <p className="eyebrow">
