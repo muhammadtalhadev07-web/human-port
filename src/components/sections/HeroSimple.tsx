@@ -112,7 +112,7 @@ export default function HeroSimple() {
         <span className="absolute left-0 top-[62%] h-px w-[130%] origin-left -rotate-6 bg-gradient-to-r from-transparent via-[#bdf532]/25 to-transparent" />
         <span
           data-hero-watermark
-          className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none bg-gradient-to-b from-white/25 via-white/10 to-transparent bg-clip-text text-[26rem] font-bold leading-none tracking-tighter text-transparent lg:block`}
+          className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none bg-gradient-to-b from-white/40 via-white/20 to-transparent bg-clip-text text-[26rem] font-bold leading-none tracking-tighter text-transparent md:block`}
           style={{ filter: "drop-shadow(0 30px 60px rgba(0,0,0,0.55))" }}
         >
           HS
