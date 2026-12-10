@@ -57,7 +57,7 @@ export default function Header({ onMenuToggle }: HeaderProps) {
       <div className="editorial-container flex items-center justify-between">
         <Link href="/#top" className="flex items-center" aria-label="Humaira Shaheen — home">
           {/* HS logo supplied by Muhammad. */}
-          <LogoMark className="h-12 w-auto sm:h-14" />
+          <LogoMark className="h-10 w-auto sm:h-11" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.18em]" aria-label="Portfolio sections">
