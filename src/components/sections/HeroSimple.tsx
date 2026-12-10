@@ -94,23 +94,30 @@ export default function HeroSimple() {
         });
       }}
       onMouseLeave={() => setCursor(null)}
-      className="relative overflow-hidden border-b border-[#262626] bg-[#0e0e0e]"
+      className="relative overflow-hidden border-b border-[#262626]"
+      style={{
+        background:
+          "radial-gradient(ellipse 90% 65% at 50% 0%, #2b3a9e 0%, #141c5e 42%, #070b2e 72%, #04061a 100%)",
+      }}
     >
       {/* Designer canvas background: grid, lime washes, guides and a
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="hero-grid-bg absolute inset-0 opacity-80" />
+        <div className="hero-grid-bg absolute inset-0 opacity-40" />
+        <div className="absolute left-1/2 top-0 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-[#4f6bff]/25 blur-3xl" />
+        <div className="absolute bottom-10 left-1/4 h-72 w-72 rounded-full bg-[#7a4fff]/20 blur-3xl" />
         <span className="absolute -left-40 top-16 h-96 w-96 rounded-full border border-[#bdf532]/15" />
         <span className="absolute -left-24 top-32 h-64 w-64 rounded-full border border-[#bdf532]/10" />
         <span className="absolute -right-32 bottom-24 h-[26rem] w-[26rem] rounded-full border border-white/[0.06]" />
         <span className="absolute left-0 top-[62%] h-px w-[130%] origin-left -rotate-6 bg-gradient-to-r from-transparent via-[#bdf532]/25 to-transparent" />
         <span
           data-hero-watermark
-          className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none text-[26rem] font-bold leading-none tracking-tighter text-transparent lg:block`}
-          style={{ WebkitTextStroke: "1px rgba(189,245,50,0.16)" }}
+          className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none bg-gradient-to-b from-white/25 via-white/10 to-transparent bg-clip-text text-[26rem] font-bold leading-none tracking-tighter text-transparent lg:block`}
+          style={{ filter: "drop-shadow(0 30px 60px rgba(0,0,0,0.55))" }}
         >
           HS
         </span>
+        <span className="absolute inset-x-0 top-[76%] h-[3px] bg-gradient-to-r from-transparent via-[#aebfff] to-transparent opacity-90" style={{ boxShadow: "0 0 24px 6px rgba(120,150,255,0.75), 0 0 80px 24px rgba(80,110,255,0.45)" }} />
         <span className="absolute left-[58%] top-[16%] animate-pulse text-3xl text-[#bdf532]">✦</span>
         <span className="absolute left-[8%] top-[72%] animate-pulse text-xl text-[#bdf532]/70">✦</span>
         <span className="absolute right-[16%] top-[58%] animate-pulse text-2xl text-white/50">✦</span>
@@ -143,7 +150,7 @@ export default function HeroSimple() {
       <div
         aria-hidden="true"
         data-hero-annotation
-        className="absolute right-[7%] top-24 z-[6] hidden h-28 w-28 items-center justify-center rounded-full border border-[#bdf532]/40 bg-[#0e0e0e] md:flex"
+        className="absolute right-[7%] top-24 z-[6] hidden h-28 w-28 items-center justify-center rounded-full border border-[#bdf532]/40 bg-[#0a0f2e]/80 md:flex"
       >
         <svg viewBox="0 0 100 100" className="spin-seal absolute inset-0 h-full w-full p-1.5">
           <defs>
