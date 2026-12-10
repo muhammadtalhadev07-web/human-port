@@ -111,6 +111,9 @@ export default function HeroSimple() {
         >
           HS
         </span>
+        <span className="absolute left-[58%] top-[16%] animate-pulse text-3xl text-[#bdf532]">✦</span>
+        <span className="absolute left-[8%] top-[72%] animate-pulse text-xl text-[#bdf532]/70">✦</span>
+        <span className="absolute right-[16%] top-[58%] animate-pulse text-2xl text-white/50">✦</span>
         <span className="absolute inset-y-0 left-[6%] w-px bg-[#bdf532]/10" />
         <span className="absolute inset-y-0 right-[6%] w-px bg-[#bdf532]/10" />
         <span className="absolute inset-x-0 top-[18%] h-px bg-white/[0.04]" />
@@ -165,12 +168,6 @@ export default function HeroSimple() {
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#bdf532]" />
             Available for brand projects
           </div>
-          <p
-            data-hero-annotation
-            className="hidden font-mono text-[11px] uppercase tracking-[0.2em] text-[#8f8f8f] sm:block"
-          >
-            Portfolio ©2026 — Okara, Pakistan
-          </p>
         </div>
 
         <p data-hero-el className="eyebrow mt-10">
@@ -181,7 +178,7 @@ export default function HeroSimple() {
           className={`${spaceGrotesk.className} mt-5 font-semibold uppercase leading-[0.92] tracking-[-0.02em] text-[#f5f5f5]`}
         >
           <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-            <span data-hero-line className="block text-[clamp(2.9rem,8.5vw,7rem)]">
+            <span data-hero-line className="block text-[clamp(3.2rem,9.5vw,7.8rem)]">
               I design
             </span>
           </span>
@@ -196,7 +193,7 @@ export default function HeroSimple() {
                   brand-identity.fig
                 </span>
                 <span
-                  className={`${instrumentSerif.className} text-[clamp(3.4rem,10vw,8.2rem)] font-normal lowercase italic leading-[0.95] tracking-normal text-[#bdf532]`}
+                  className={`${instrumentSerif.className} text-[clamp(3.8rem,11vw,9rem)] font-normal lowercase italic leading-[0.95] tracking-normal text-[#bdf532]`}
                 >
                   brands
                 </span>
@@ -204,7 +201,7 @@ export default function HeroSimple() {
             </span>
           </span>
           <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-            <span data-hero-line className="block text-[clamp(2.9rem,8.5vw,7rem)]">
+            <span data-hero-line className="block text-[clamp(3.2rem,9.5vw,7.8rem)]">
               people{" "}
               <span
                 className="text-transparent"
@@ -216,8 +213,8 @@ export default function HeroSimple() {
           </span>
         </h1>
 
-        <div className="mt-10 grid items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="mt-10">
+          <div>
             <p
               data-hero-el
               className="max-w-xl text-base leading-relaxed text-[#b8b8b8] sm:text-lg"
@@ -254,27 +251,6 @@ export default function HeroSimple() {
             </div>
           </div>
 
-          <div
-            data-hero-annotation
-            className="hidden font-mono text-[11px] leading-loose text-[#8f8f8f] lg:col-span-5 lg:block lg:justify-self-end"
-          >
-            <p>
-              <span className={`${instrumentSerif.className} text-2xl italic text-[#f5f5f5]`}>
-                Aa
-              </span>{" "}
-              Space Grotesk / Instrument Serif
-            </p>
-            <p className="mt-2 flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-[#bdf532]" />
-              #BDF532
-              <span className="ml-3 h-3 w-3 rounded-full bg-[#f5f5f5]" />
-              #F5F5F5
-              <span className="ml-3 h-3 w-3 rounded-full border border-[#444444] bg-[#0e0e0e]" />
-              #0E0E0E
-            </p>
-            <p className="mt-2">Figma · Illustrator · Photoshop · Photopea</p>
-            <p>Grid 8pt — sketch first, pixels second</p>
-          </div>
         </div>
 
         <dl
