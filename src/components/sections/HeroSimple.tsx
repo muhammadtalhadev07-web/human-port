@@ -124,7 +124,7 @@ export default function HeroSimple() {
       {/* Mouse crosshair with live coordinates — the canvas follows
           the visitor, like guides in a design tool. Desktop only. */}
       {cursor && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] hidden lg:block">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] hidden md:block">
           <span className="absolute inset-y-0 w-px bg-[#bdf532]/20" style={{ left: cursor.x }} />
           <span className="absolute inset-x-0 h-px bg-[#bdf532]/20" style={{ top: cursor.y }} />
           <span
@@ -140,7 +140,7 @@ export default function HeroSimple() {
       <div
         aria-hidden="true"
         data-hero-annotation
-        className="absolute right-[7%] top-24 z-[6] hidden h-28 w-28 items-center justify-center rounded-full border border-[#bdf532]/40 bg-[#0e0e0e] lg:flex"
+        className="absolute right-[7%] top-24 z-[6] hidden h-28 w-28 items-center justify-center rounded-full border border-[#bdf532]/40 bg-[#0e0e0e] md:flex"
       >
         <svg viewBox="0 0 100 100" className="spin-seal absolute inset-0 h-full w-full p-1.5">
           <defs>
