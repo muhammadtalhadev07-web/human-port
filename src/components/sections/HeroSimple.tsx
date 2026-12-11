@@ -90,6 +90,9 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
       {/* Designer canvas background: grid, lime washes, guides and a
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute right-[12%] top-[18%] h-72 w-72 rounded-full bg-[#bdf532]/20 blur-3xl" />
+        <div className="absolute bottom-[8%] left-[4%] h-56 w-56 rounded-full bg-[#84cc16]/15 blur-3xl" />
+        <span className="absolute right-[9%] top-[14%] h-80 w-80 rounded-full border border-[#bdf532]/20" style={{ boxShadow: "0 0 60px rgba(189,245,50,0.18) inset, 0 30px 80px rgba(0,0,0,0.8)" }} />
         <span
           data-hero-watermark
           className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none bg-gradient-to-b from-[#bdf532]/20 via-[#bdf532]/8 to-transparent bg-clip-text text-[26rem] font-bold leading-none tracking-tighter text-transparent md:block`}
@@ -98,6 +101,15 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
         </span>
       </div>
 
+
+      {/* Rotating lime asterisk with orbit dots — unique, no badge */}
+      <div aria-hidden="true" data-hero-annotation className="absolute right-[10%] top-28 z-[6] hidden h-36 w-36 md:block">
+        <span className="absolute inset-0 rounded-full border border-dashed border-[#bdf532]/35" style={{ boxShadow: "0 24px 60px rgba(0,0,0,0.85), 0 0 44px rgba(189,245,50,0.22)" }} />
+        <span className="spin-seal absolute inset-0 flex items-center justify-center text-[7rem] leading-none text-[#bdf532]" style={{ textShadow: "0 18px 44px rgba(189,245,50,0.45)" }}>✳</span>
+        <span className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-[#bdf532]" style={{ boxShadow: "0 0 18px rgba(189,245,50,0.8)" }} />
+        <span className="absolute bottom-3 right-1 h-2 w-2 rounded-full bg-white" />
+        <span className="absolute bottom-8 left-0 h-2.5 w-2.5 rounded-full bg-[#84cc16]" />
+      </div>
 
       <div
         data-hero-copy
