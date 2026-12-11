@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { instrumentSerif, spaceGrotesk } from "@/lib/fonts";
@@ -27,7 +27,6 @@ const stats = [
 
 export default function HeroSimple() {
   const ref = useRef<HTMLElement>(null);
-  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -86,75 +85,19 @@ export default function HeroSimple() {
     <section
       ref={ref}
       id="home"
-      onMouseMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        setCursor({
-          x: Math.round(event.clientX - rect.left),
-          y: Math.round(event.clientY - rect.top),
-        });
-      }}
-      onMouseLeave={() => setCursor(null)}
 className="relative overflow-hidden border-b border-[#262626] bg-black"
     >
       {/* Designer canvas background: grid, lime washes, guides and a
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="hero-grid-bg absolute inset-0 opacity-60" />
-        <span className="absolute -left-40 top-16 h-96 w-96 rounded-full border border-[#bdf532]/15" />
-        <span className="absolute -left-24 top-32 h-64 w-64 rounded-full border border-[#bdf532]/10" />
-        <span className="absolute -right-32 bottom-24 h-[26rem] w-[26rem] rounded-full border border-white/[0.06]" />
-        <span className="absolute left-0 top-[62%] h-px w-[130%] origin-left -rotate-6 bg-gradient-to-r from-transparent via-[#bdf532]/25 to-transparent" />
         <span
           data-hero-watermark
-          className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none bg-gradient-to-b from-[#bdf532]/30 via-[#bdf532]/12 to-transparent bg-clip-text text-[26rem] font-bold leading-none tracking-tighter text-transparent md:block`}
-          
+          className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none bg-gradient-to-b from-[#bdf532]/20 via-[#bdf532]/8 to-transparent bg-clip-text text-[26rem] font-bold leading-none tracking-tighter text-transparent md:block`}
         >
           HS
         </span>
-        <span className="absolute left-[58%] top-[16%] animate-pulse text-3xl text-[#bdf532]">✦</span>
-        <span className="absolute left-[8%] top-[72%] animate-pulse text-xl text-[#bdf532]/70">✦</span>
-        <span className="absolute right-[16%] top-[58%] animate-pulse text-2xl text-white/50">✦</span>
-        <span className="absolute inset-y-0 left-[6%] w-px bg-[#bdf532]/10" />
-        <span className="absolute inset-y-0 right-[6%] w-px bg-[#bdf532]/10" />
-        <span className="absolute inset-x-0 top-[18%] h-px bg-white/[0.04]" />
-        <span className="absolute inset-x-0 top-0 flex justify-between px-6 pt-1 text-[9px] tracking-widest text-[#5c5c5c]">
-          {Array.from({ length: 13 }, (_, i) => (
-            <span key={i}>{i * 100}</span>
-          ))}
-        </span>
       </div>
 
-      {/* Mouse crosshair with live coordinates — the canvas follows
-          the visitor, like guides in a design tool. Desktop only. */}
-      {cursor && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] hidden md:block">
-          <span className="absolute inset-y-0 w-px bg-[#bdf532]/20" style={{ left: cursor.x }} />
-          <span className="absolute inset-x-0 h-px bg-[#bdf532]/20" style={{ top: cursor.y }} />
-          <span
-            className="absolute bg-[#bdf532] px-2 py-0.5 font-mono text-[10px] font-medium text-[#0e0e0e]"
-            style={{ left: cursor.x + 14, top: cursor.y + 14 }}
-          >
-            x {cursor.x} · y {cursor.y}
-          </span>
-        </div>
-      )}
-
-      {/* Rotating circular badge */}
-      <div
-        aria-hidden="true"
-        data-hero-annotation
-        className="absolute right-[7%] top-24 z-[6] hidden h-28 w-28 items-center justify-center rounded-full border border-[#bdf532]/40 bg-black md:flex"
-      >
-        <svg viewBox="0 0 100 100" className="spin-seal absolute inset-0 h-full w-full p-1.5">
-          <defs>
-            <path id="hero-badge-circle" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-          </defs>
-          <text className="fill-[#c9c9c9]" style={{ fontSize: "9px", letterSpacing: "2.4px" }}>
-            <textPath href="#hero-badge-circle">UI/UX • BRANDING • LOGO •</textPath>
-          </text>
-        </svg>
-        <span className="text-xl text-[#bdf532]">✦</span>
-      </div>
 
       <div
         data-hero-copy
