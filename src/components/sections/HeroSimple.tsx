@@ -90,21 +90,18 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
       {/* Designer canvas background: grid, lime washes, guides and a
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <span
-          data-hero-watermark
-          className={`${spaceGrotesk.className} absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none bg-gradient-to-b from-[#bdf532]/20 via-[#bdf532]/8 to-transparent bg-clip-text text-[26rem] font-bold leading-none tracking-tighter text-transparent md:block`}
-        >
-          HS
-        </span>
+        <div className="absolute left-1/2 top-0 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-[#bdf532]/15 blur-3xl" />
+        <span className="absolute inset-3 rounded-[2rem] border border-[#bdf532]/25 sm:inset-5" style={{ boxShadow: "inset 0 0 80px rgba(189,245,50,0.06), 0 40px 100px rgba(0,0,0,0.9)" }} />
+        <span className="absolute inset-x-10 top-[78%] h-[3px] bg-gradient-to-r from-transparent via-[#d4ff70] to-transparent" style={{ boxShadow: "0 0 24px 6px rgba(189,245,50,0.65), 0 0 80px 24px rgba(132,204,22,0.35)" }} />
       </div>
 
 
 
       <div
         data-hero-copy
-        className="editorial-container relative z-10 flex flex-col justify-center py-16 sm:py-20 lg:min-h-[calc(100svh-88px)] lg:py-14"
+        className="editorial-container relative z-10 flex flex-col items-center justify-center py-16 text-center sm:py-20 lg:min-h-[calc(100svh-88px)] lg:py-14"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <div
             data-hero-el
             className="inline-flex items-center gap-2.5 rounded-full border border-[#bdf532]/35 bg-[#bdf532]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#e7ffb0]"
@@ -122,7 +119,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
           className={`${spaceGrotesk.className} mt-5 font-semibold uppercase leading-[0.92] tracking-[-0.02em] text-[#f5f5f5]`}
         >
           <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-            <span data-hero-line className="block text-[clamp(3.2rem,9.5vw,7.8rem)]">
+            <span data-hero-line className="block bg-gradient-to-b from-white via-white to-[#9a9a9a] bg-clip-text text-[clamp(3.2rem,9.5vw,7.8rem)] text-transparent">
               I design
             </span>
           </span>
@@ -157,13 +154,13 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
           <div>
             <p
               data-hero-el
-              className="max-w-xl text-base leading-relaxed text-[#b8b8b8] sm:text-lg"
+              className="mx-auto max-w-xl text-base leading-relaxed text-[#b8b8b8] sm:text-lg"
             >
               6 years of Figma, logos, brand identities and packaging for
               small brands — simple, honest design that is easy to use and
               easy to remember.
             </p>
-            <div data-hero-el className="mt-8 flex flex-wrap gap-3">
+            <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-full bg-[#bdf532] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#d4ff70]"
@@ -179,7 +176,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
-            <div data-hero-el className="mt-8 flex flex-wrap gap-2">
+            <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-2">
               {specialties.map((specialty) => (
                 <span
                   key={specialty}
@@ -195,7 +192,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
 
         <dl
           data-hero-el
-          className="mt-12 grid max-w-2xl grid-cols-3 gap-5 border-t border-[#2b2b2b] pt-6"
+          className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-5 border-t border-[#2b2b2b] pt-6"
         >
           {stats.map((stat) => (
             <div key={stat.label}>
