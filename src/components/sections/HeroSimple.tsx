@@ -175,7 +175,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
-            <div aria-hidden="true" data-hero-el className="mx-auto mt-10 h-[3px] w-full max-w-3xl bg-gradient-to-r from-transparent via-[#d4ff70] to-transparent" style={{ boxShadow: "0 0 24px 6px rgba(189,245,50,0.55), 0 0 70px 20px rgba(132,204,22,0.30)" }} />
+            <div aria-hidden="true" data-hero-el className="mx-auto mt-10 h-[2px] w-full max-w-3xl rounded-full bg-gradient-to-r from-transparent via-[#e7ffb0] to-transparent" style={{ boxShadow: "0 0 12px 2px rgba(189,245,50,0.75), 0 0 36px 8px rgba(132,204,22,0.35)" }} />
             <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-2">
               {specialties.map((specialty) => (
                 <span
