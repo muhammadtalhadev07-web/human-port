@@ -175,7 +175,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
-            <div aria-hidden="true" data-hero-el className="mx-auto mt-10 h-[2px] w-full max-w-3xl rounded-full bg-gradient-to-r from-transparent via-[#e7ffb0] to-transparent" style={{ boxShadow: "0 0 12px 2px rgba(189,245,50,0.75), 0 0 36px 8px rgba(132,204,22,0.35)" }} />
+            <div aria-hidden="true" data-hero-el className="mx-auto mt-10 h-[3px] w-full max-w-3xl rounded-full" style={{ background: "linear-gradient(90deg, rgba(189,245,50,0) 0%, #84cc16 18%, #d4ff70 38%, #ffffff 50%, #d4ff70 62%, #84cc16 82%, rgba(189,245,50,0) 100%)", boxShadow: "0 0 14px 3px rgba(189,245,50,0.65), 0 0 44px 12px rgba(132,204,22,0.30)" }} />
             <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-2">
               {specialties.map((specialty) => (
                 <span
@@ -192,7 +192,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
 
         <dl
           data-hero-el
-          className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-5 border-t border-[#2b2b2b] pt-6"
+          className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-5 border-t border-[#bdf532]/40 pt-6"
         >
           {stats.map((stat) => (
             <div key={stat.label}>
