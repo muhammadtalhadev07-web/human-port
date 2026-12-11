@@ -100,7 +100,6 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="hero-grid-bg absolute inset-0 opacity-60" />
-        <span className="absolute inset-3 border border-[#bdf532]/25 sm:inset-5" />
         <span className="absolute -left-40 top-16 h-96 w-96 rounded-full border border-[#bdf532]/15" />
         <span className="absolute -left-24 top-32 h-64 w-64 rounded-full border border-[#bdf532]/10" />
         <span className="absolute -right-32 bottom-24 h-[26rem] w-[26rem] rounded-full border border-white/[0.06]" />
@@ -185,19 +184,15 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
           </span>
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.1em]">
             <span data-hero-line className="block">
-              <span className="relative inline-block border border-[#bdf532]/70 px-3 sm:px-5">
-                <span className="absolute -left-1 -top-1 h-2 w-2 bg-[#bdf532]" />
-                <span className="absolute -right-1 -top-1 h-2 w-2 bg-[#bdf532]" />
-                <span className="absolute -bottom-1 -left-1 h-2 w-2 bg-[#bdf532]" />
-                <span className="absolute -bottom-1 -right-1 h-2 w-2 bg-[#bdf532]" />
-                <span className="absolute -top-6 left-0 whitespace-nowrap bg-[#bdf532] px-2 py-0.5 font-mono text-[10px] font-medium normal-case tracking-normal text-[#0e0e0e]">
-                  brand-identity.fig
-                </span>
+              <span className="relative inline-block">
                 <span
                   className={`${instrumentSerif.className} text-[clamp(3.8rem,11vw,9rem)] font-normal lowercase italic leading-[0.95] tracking-normal text-[#bdf532]`}
                 >
                   brands
                 </span>
+                <svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full">
+                  <path d="M4 10 C 80 2, 220 2, 296 8" fill="none" stroke="#bdf532" strokeWidth="5" strokeLinecap="round" />
+                </svg>
               </span>
             </span>
           </span>
