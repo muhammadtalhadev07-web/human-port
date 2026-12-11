@@ -90,8 +90,8 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
       {/* Designer canvas background: grid, lime washes, guides and a
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-0 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-[#bdf532]/8 blur-3xl" />
-        <span className="absolute inset-3 rounded-[2rem] border border-[#bdf532]/25 sm:inset-5" style={{ boxShadow: "inset 0 0 80px rgba(189,245,50,0.06), 0 40px 100px rgba(0,0,0,0.9)" }} />
+        <div className="absolute left-1/2 top-0 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-[#bdf532]/14 blur-3xl" />
+        <span className="absolute inset-3 rounded-[2rem] border border-[#bdf532]/45 sm:inset-5" style={{ boxShadow: "inset 0 0 90px rgba(189,245,50,0.10), inset 0 1px 0 rgba(212,255,112,0.35), 0 40px 100px rgba(0,0,0,0.9), 0 0 40px rgba(189,245,50,0.12)" }} />
       </div>
 
 
