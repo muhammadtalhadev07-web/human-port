@@ -102,13 +102,12 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
       </div>
 
 
-      {/* Rotating lime asterisk with orbit dots — unique, no badge */}
-      <div aria-hidden="true" data-hero-annotation className="absolute right-[10%] top-28 z-[6] hidden h-36 w-36 md:block">
-        <span className="absolute inset-0 rounded-full border border-dashed border-[#bdf532]/35" style={{ boxShadow: "0 24px 60px rgba(0,0,0,0.85), 0 0 44px rgba(189,245,50,0.22)" }} />
-        <span className="spin-seal absolute inset-0 flex items-center justify-center text-[7rem] leading-none text-[#bdf532]" style={{ textShadow: "0 18px 44px rgba(189,245,50,0.45)" }}>✳</span>
-        <span className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-[#bdf532]" style={{ boxShadow: "0 0 18px rgba(189,245,50,0.8)" }} />
-        <span className="absolute bottom-3 right-1 h-2 w-2 rounded-full bg-white" />
-        <span className="absolute bottom-8 left-0 h-2.5 w-2.5 rounded-full bg-[#84cc16]" />
+      {/* Lime arch sun — unique shape, no badge, no image */}
+      <div aria-hidden="true" data-hero-annotation className="absolute -right-24 top-20 z-[6] hidden h-[26rem] w-[26rem] md:block">
+        <span className="absolute inset-0 rounded-full border border-[#bdf532]/30" style={{ boxShadow: "0 40px 100px rgba(0,0,0,0.9), 0 0 70px rgba(189,245,50,0.20)" }} />
+        <span className="absolute inset-10 rounded-full border border-[#bdf532]/20" />
+        <span className="absolute inset-24 rounded-full bg-gradient-to-br from-[#d4ff70] via-[#bdf532] to-[#84cc16]" style={{ boxShadow: "0 30px 80px rgba(189,245,50,0.35), inset 0 -30px 60px rgba(0,0,0,0.35)" }} />
+        <span className={`${spaceGrotesk.className} absolute inset-0 flex items-center justify-center text-7xl font-bold tracking-tighter text-black`}>HS</span>
       </div>
 
       <div
