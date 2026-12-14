@@ -19,6 +19,8 @@
   --accent: #5f48ed;
   --accent-strong: #4330c9;
   --accent-soft: rgba(95,72,237, 0.14);
+  --font-heading: "Nohemi", "Neue Montreal", system-ui, sans-serif;
+  --font-body: "Neue Montreal", var(--font-sosa), "Inter Tight", system-ui, sans-serif;
   --card-grad-start: #171717;
   --card-grad-end: #000001;
 }
@@ -58,13 +60,14 @@ html {
 body {
   background-color: var(--bg);
   color: var(--cream);
-  font-family: "Neue Montreal", var(--font-sosa), "Inter Tight", system-ui, sans-serif;
+  font-family: var(--font-body);
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, .font-heading {
-  font-family: "Nohemi", "Neue Montreal", var(--font-sosa), system-ui, sans-serif;
-  letter-spacing: -0.04em;
+h1, h2, h3, h4, h5, h6, .font-heading, .hero-display {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
