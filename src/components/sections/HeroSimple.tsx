@@ -1,82 +1,27 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { heroBg } from "@/lib/hero-bg";
 
-/* Typographic hero — no images at all. The strategy: the hero itself
-   is the designer's canvas. A Figma-like grid with rulers, guides, a
-   selection box around the serif word, type/colour annotations and a
-   giant outlined HS watermark say "designer" before a single project
-   is shown. Space Grotesk carries the headline; Instrument Serif
-   italic sets one word apart. Scroll moves the watermark and fills
-   the lime progress line. Motion is skipped for reduced-motion. */
-const specialties = [
-  "Figma UI/UX",
-  "Brand Identity",
-  "Logo Design",
-  "Packaging",
-];
-
-const stats = [
-  { value: "6", label: "Years experience" },
-  { value: "5", label: "Real client projects" },
-  { value: "4", label: "Design tools" },
-];
-
+/* Minimal hero per Muhammad's reference: only the heading,
+   description and a Contact button over the background image.
+   Heading in Nohemi, description in Neue Montreal (globals.css). */
 export default function HeroSimple() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-hero-line]", {
-        yPercent: 115,
-        duration: 1.05,
-        stagger: 0.13,
-        delay: 0.15,
-        ease: "power4.out",
-      });
       gsap.from("[data-hero-el]", {
-        y: 24,
+        y: 28,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        delay: 0.55,
+        duration: 0.85,
+        stagger: 0.12,
+        delay: 0.15,
         ease: "power3.out",
       });
-      gsap.from("[data-hero-annotation]", {
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.15,
-        delay: 0.9,
-        ease: "power2.out",
-      });
-
-      const scrollTrigger = {
-        trigger: ref.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      } as const;
-
-      gsap.to("[data-hero-watermark]", {
-        y: -90,
-        ease: "none",
-        scrollTrigger,
-      });
-      gsap.to("[data-hero-copy]", {
-        y: 36,
-        opacity: 0.45,
-        ease: "none",
-        scrollTrigger,
-      });
-      gsap.fromTo(
-        "[data-hero-progress]",
-        { scaleX: 0 },
-        { scaleX: 1, ease: "none", scrollTrigger },
-      );
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -85,155 +30,46 @@ export default function HeroSimple() {
     <section
       ref={ref}
       id="home"
-className="relative overflow-hidden border-b border-[#262626] bg-black"
+      className="relative overflow-hidden border-b border-[#262626] bg-black"
     >
-      {/* Designer canvas background: grid, lime washes, guides and a
-          giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* Reference background image supplied by Muhammad. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={heroBg} alt="" className="absolute inset-0 h-full w-full object-cover object-bottom" />
+        <img
+          src={heroBg}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-bottom"
+        />
         <div className="absolute inset-0 bg-black/25" />
       </div>
 
-
-
-      <div
-        data-hero-copy
-        className="editorial-container relative z-10 flex flex-col items-center justify-center py-16 text-center sm:py-20 lg:min-h-[calc(100svh-88px)] lg:py-14"
-      >
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <div
-            data-hero-el
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#5f48ed]/35 bg-[#5f48ed]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#d6d0ff]"
-          >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#5f48ed]" />
-            Available for brand projects
-          </div>
-        </div>
-
-        <p data-hero-el className="eyebrow mt-10">
-          Humaira Shaheen — UI/UX &amp; Graphic Designer
-        </p>
-
+      <div className="editorial-container relative z-10 flex flex-col items-center justify-center py-20 text-center sm:py-24 lg:min-h-[calc(100svh-88px)]">
         <h1
-          className={`mt-5 font-semibold uppercase leading-[0.92] tracking-[-0.02em] text-[#f5f5f5]`}
+          data-hero-el
+          className="max-w-5xl text-[clamp(2.8rem,7.5vw,6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-white"
         >
-          <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-            <span data-hero-line className="block bg-gradient-to-b from-white via-white to-[#9a9a9a] bg-clip-text text-[clamp(3.2rem,9.5vw,7.8rem)] text-transparent">
-              I design
-            </span>
-          </span>
-          <span className="block overflow-hidden pb-[0.14em] -mb-[0.1em]">
-            <span data-hero-line className="block">
-              <span className="relative inline-block">
-                <span
-                  className={`text-[clamp(3.8rem,11vw,9rem)] font-normal lowercase italic leading-[0.95] tracking-normal text-[#5f48ed]`}
-                >
-                  brands
-                </span>
-                <svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full">
-                  <path d="M4 10 C 80 2, 220 2, 296 8" fill="none" stroke="#5f48ed" strokeWidth="5" strokeLinecap="round" />
-                </svg>
-              </span>
-            </span>
-          </span>
-          <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-            <span data-hero-line className="block text-[clamp(3.2rem,9.5vw,7.8rem)]">
-              people{" "}
-              <span
-                className="text-transparent"
-                style={{ WebkitTextStroke: "2px #f5f5f5" }}
-              >
-                remember.
-              </span>
-            </span>
-          </span>
+          UI/UX &amp; Graphic
+          <br />
+          Design Specialist
         </h1>
 
-        <div className="mt-10">
-          <div>
-            <p
-              data-hero-el
-              className="mx-auto max-w-xl text-base leading-relaxed text-[#b8b8b8] sm:text-lg"
-            >
-              6 years of Figma, logos, brand identities and packaging for
-              small brands — simple, honest design that is easy to use and
-              easy to remember.
-            </p>
-            <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-3">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-[#5f48ed] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8b7bff]"
-              >
-                View Projects
-                <ArrowDown className="h-4 w-4" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#444444] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5f5f5] transition-colors hover:border-[#5f48ed] hover:text-[#5f48ed]"
-              >
-                Let&apos;s Talk
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-            <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-2">
-              {specialties.map((specialty) => (
-                <span
-                  key={specialty}
-                  className="rounded-full border border-[#333333] bg-white/[0.03] px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] text-[#c9c9c9]"
-                >
-                  {specialty}
-                </span>
-              ))}
-            </div>
-          </div>
-
-        </div>
-
-        <dl
+        <p
           data-hero-el
-          className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-5 border-t border-[#5f48ed]/40 pt-6"
+          className="mt-7 max-w-3xl text-base leading-relaxed text-[#e8e8e8] sm:text-lg"
         >
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dt
-                className={`text-2xl font-medium text-[#f5f5f5] sm:text-3xl`}
-              >
-                {stat.value}
-              </dt>
-              <dd className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#8f8f8f]">
-                {stat.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+          UX/UI and graphic designer with 6 years of design experience across
+          websites, apps and brands. I take complicated workflows and make
+          them simple to use.
+        </p>
 
-      {/* Lime marquee strip along the hero's bottom */}
-      <div aria-hidden="true" className="relative z-10 overflow-hidden border-t border-[#262626] bg-[#5f48ed] py-2.5">
-        <div className="animate-ticker-slow flex w-max">
-          {[0, 1].map((copy) => (
-            <span key={copy} className="flex shrink-0 items-center whitespace-nowrap">
-              {specialties.concat(specialties).map((item, i) => (
-                <span
-                  key={`${copy}-${i}`}
-                  className={`flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-white`}
-                >
-                  <span className="px-6">{item}</span>
-                  <span>✦</span>
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
+        <a
+          data-hero-el
+          href="#contact"
+          className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-[#d6d0ff]"
+        >
+          Contact
+          <ArrowRight className="h-4 w-4" />
+        </a>
       </div>
-
-      <div
-        aria-hidden="true"
-        data-hero-progress
-        className="absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 bg-[#5f48ed]"
-      />
     </section>
   );
 }
