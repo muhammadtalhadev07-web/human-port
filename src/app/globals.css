@@ -1,3 +1,4 @@
+@import url("https://fonts.cdnfonts.com/css/neue-montreal");
 @import "tailwindcss";
 
 /* ── Dark editorial system: Inter Tight everywhere ──
@@ -53,12 +54,12 @@ html {
 body {
   background-color: var(--bg);
   color: var(--cream);
-  font-family: var(--font-sosa), "Inter Tight", system-ui, sans-serif;
+  font-family: "Neue Montreal", var(--font-sosa), "Inter Tight", system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-sosa), "Inter Tight", system-ui, sans-serif;
+  font-family: "Neue Montreal", var(--font-sosa), "Inter Tight", system-ui, sans-serif;
   letter-spacing: -0.04em;
 }
 

@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
-import { instrumentSerif, spaceGrotesk } from "@/lib/fonts";
 import { heroBg } from "@/lib/hero-bg";
 
 /* Typographic hero — no images at all. The strategy: the hero itself
@@ -95,7 +94,6 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={heroBg} alt="" className="absolute inset-0 h-full w-full object-cover object-bottom" />
         <div className="absolute inset-0 bg-black/25" />
-        <span className="absolute inset-3 rounded-[2rem] border border-[#5f48ed]/45 sm:inset-5" style={{ boxShadow: "inset 0 0 90px rgba(95,72,237,0.10), inset 0 1px 0 rgba(139,123,255,0.35), 0 40px 100px rgba(0,0,0,0.9), 0 0 40px rgba(95,72,237,0.12)" }} />
       </div>
 
 
@@ -119,7 +117,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
         </p>
 
         <h1
-          className={`${spaceGrotesk.className} mt-5 font-semibold uppercase leading-[0.92] tracking-[-0.02em] text-[#f5f5f5]`}
+          className={`mt-5 font-semibold uppercase leading-[0.92] tracking-[-0.02em] text-[#f5f5f5]`}
         >
           <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
             <span data-hero-line className="block bg-gradient-to-b from-white via-white to-[#9a9a9a] bg-clip-text text-[clamp(3.2rem,9.5vw,7.8rem)] text-transparent">
@@ -130,7 +128,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
             <span data-hero-line className="block">
               <span className="relative inline-block">
                 <span
-                  className={`${instrumentSerif.className} text-[clamp(3.8rem,11vw,9rem)] font-normal lowercase italic leading-[0.95] tracking-normal text-[#5f48ed]`}
+                  className={`text-[clamp(3.8rem,11vw,9rem)] font-normal lowercase italic leading-[0.95] tracking-normal text-[#5f48ed]`}
                 >
                   brands
                 </span>
@@ -179,7 +177,6 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
-            <div aria-hidden="true" data-hero-el className="mx-auto mt-10 h-[3px] w-full max-w-3xl rounded-full" style={{ background: "linear-gradient(90deg, rgba(95,72,237,0) 0%, #4330c9 18%, #8b7bff 38%, #ffffff 50%, #8b7bff 62%, #4330c9 82%, rgba(95,72,237,0) 100%)", boxShadow: "0 0 14px 3px rgba(95,72,237,0.65), 0 0 44px 12px rgba(67,48,201,0.30)" }} />
             <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-2">
               {specialties.map((specialty) => (
                 <span
@@ -201,7 +198,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
           {stats.map((stat) => (
             <div key={stat.label}>
               <dt
-                className={`${spaceGrotesk.className} text-2xl font-medium text-[#f5f5f5] sm:text-3xl`}
+                className={`text-2xl font-medium text-[#f5f5f5] sm:text-3xl`}
               >
                 {stat.value}
               </dt>
@@ -221,7 +218,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
               {specialties.concat(specialties).map((item, i) => (
                 <span
                   key={`${copy}-${i}`}
-                  className={`${spaceGrotesk.className} flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-white`}
+                  className={`flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-white`}
                 >
                   <span className="px-6">{item}</span>
                   <span>✦</span>
