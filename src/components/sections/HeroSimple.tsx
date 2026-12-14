@@ -90,7 +90,28 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
       {/* Designer canvas background: grid, lime washes, guides and a
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-0 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-[#bdf532]/14 blur-3xl" />
+        {/* Reference background, rebuilt in pure CSS (no image asset):
+            black base, vertical column stripes that fade in toward the
+            bottom, and a deep purple glow rising from the lower right. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 55% at 78% 108%, rgba(109,40,217,0.55) 0%, rgba(76,29,149,0.32) 42%, rgba(0,0,0,0) 72%), radial-gradient(45% 40% at 55% 112%, rgba(124,58,237,0.28) 0%, rgba(0,0,0,0) 70%), linear-gradient(180deg, #000000 0%, #030208 55%, #0a0618 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 72px, rgba(0,0,0,0.28) 72px, rgba(0,0,0,0.28) 144px)",
+            maskImage:
+              "linear-gradient(180deg, rgba(0,0,0,0) 8%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,1) 78%)",
+            WebkitMaskImage:
+              "linear-gradient(180deg, rgba(0,0,0,0) 8%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,1) 78%)",
+          }}
+        />
+        <div className="absolute left-1/2 top-0 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-[#bdf532]/8 blur-3xl" />
         <span className="absolute inset-3 rounded-[2rem] border border-[#bdf532]/45 sm:inset-5" style={{ boxShadow: "inset 0 0 90px rgba(189,245,50,0.10), inset 0 1px 0 rgba(212,255,112,0.35), 0 40px 100px rgba(0,0,0,0.9), 0 0 40px rgba(189,245,50,0.12)" }} />
       </div>
 
