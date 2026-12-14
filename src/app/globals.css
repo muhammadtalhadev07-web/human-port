@@ -1,4 +1,5 @@
 @import url("https://fonts.cdnfonts.com/css/neue-montreal");
+@import url("https://fonts.bunny.net/css?family=Nohemi:400,500,600,700&display=swap");
 @import "tailwindcss";
 
 /* ── Dark editorial system: Inter Tight everywhere ──
@@ -59,7 +60,7 @@ body {
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: "Neue Montreal", var(--font-sosa), "Inter Tight", system-ui, sans-serif;
+  font-family: "Nohemi", "Neue Montreal", var(--font-sosa), system-ui, sans-serif;
   letter-spacing: -0.04em;
 }
 
