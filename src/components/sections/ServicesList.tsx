@@ -32,14 +32,14 @@ export default function ServicesList() {
               >
                 <span
                   className={`col-span-2 sm:col-span-1 text-sm pt-1 ${
-                    isActive ? "text-[#bdf532]" : ""
+                    isActive ? "text-[#5f48ed]" : ""
                   }`}
                 >
                   {service.number}
                 </span>
                 <h3
                   className={`col-span-10 sm:col-span-5 text-2xl sm:text-3xl font-light tracking-tight ${
-                    isActive ? "text-[#e7ffb0]" : ""
+                    isActive ? "text-[#d6d0ff]" : ""
                   }`}
                 >
                   {service.title}

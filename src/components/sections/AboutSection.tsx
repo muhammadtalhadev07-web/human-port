@@ -25,7 +25,7 @@ export default function AboutSection() {
     <section id="about" className="py-24 sm:py-32">
       <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-4 relative">
-          <div className="rounded-2xl overflow-hidden border border-[#bdf532]/30 bg-[radial-gradient(circle_at_50%_15%,rgba(189,245,50,0.32),rgba(189,245,50,0.12)_45%,rgba(23,23,23,0.96)_76%)]">
+          <div className="rounded-2xl overflow-hidden border border-[#5f48ed]/30 bg-[radial-gradient(circle_at_50%_15%,rgba(95,72,237,0.32),rgba(95,72,237,0.12)_45%,rgba(23,23,23,0.96)_76%)]">
             {/* Cutout portrait (studio backdrop removed) on black. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -35,7 +35,7 @@ export default function AboutSection() {
             />
           </div>
           {/* Rotating circular text badge */}
-          <div className="absolute -bottom-8 -right-4 sm:-right-8 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#0e0e0e] border border-[#bdf532]/45 flex items-center justify-center">
+          <div className="absolute -bottom-8 -right-4 sm:-right-8 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#000001] border border-[#5f48ed]/45 flex items-center justify-center">
             <svg viewBox="0 0 100 100" className="spin-seal absolute inset-0 w-full h-full p-1.5">
               <defs>
                 <path id="badge-circle" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
@@ -44,7 +44,7 @@ export default function AboutSection() {
                 <textPath href="#badge-circle">FIGMA • BRANDING • LOGO •</textPath>
               </text>
             </svg>
-            <span className="text-lg text-[#bdf532]">✦</span>
+            <span className="text-lg text-[#5f48ed]">✦</span>
           </div>
         </div>
 
@@ -62,7 +62,7 @@ export default function AboutSection() {
           </p>
 
           <div className="mt-9 border-t border-[#2b2b2b] pt-7">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#bdf532]">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#5f48ed]">
               Experience
             </p>
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
@@ -98,14 +98,14 @@ export default function AboutSection() {
 
           <div className="mt-9 grid gap-8 border-t border-[#2b2b2b] pt-7 sm:grid-cols-2">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#bdf532]">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#5f48ed]">
                 Tools
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {tools.map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-full border border-[#bdf532]/35 bg-[#bdf532]/10 px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] text-[#e7ffb0]"
+                    className="rounded-full border border-[#5f48ed]/35 bg-[#5f48ed]/10 px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] text-[#d6d0ff]"
                   >
                     {tool}
                   </span>
@@ -116,7 +116,7 @@ export default function AboutSection() {
               </p>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#bdf532]">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#5f48ed]">
                 Education &amp; Languages
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#a8a8a8]">
@@ -136,7 +136,7 @@ export default function AboutSection() {
               <a
                 href="/resume.pdf"
                 download="Humaira_Shaheen_Resume.pdf"
-                className="mt-6 inline-flex items-center rounded-full bg-[#bdf532] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#d4ff70]"
+                className="mt-6 inline-flex items-center rounded-full bg-[#5f48ed] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8b7bff]"
               >
                 Download Resume
               </a>

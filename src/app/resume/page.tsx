@@ -69,7 +69,7 @@ function Entry({
           {period}
         </p>
       </div>
-      <p className="mt-1 text-sm text-[#bdf532]">{place}</p>
+      <p className="mt-1 text-sm text-[#5f48ed]">{place}</p>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#a8a8a8]">
         {points.map((point) => (
           <li key={point}>{point}</li>
@@ -84,7 +84,7 @@ export default function ResumePage() {
     <main className="editorial-container py-20">
       <Link
         href="/#top"
-        className="text-xs uppercase tracking-[0.18em] text-[#a8a8a8] transition-colors hover:text-[#bdf532]"
+        className="text-xs uppercase tracking-[0.18em] text-[#a8a8a8] transition-colors hover:text-[#5f48ed]"
       >
         ← Back to Home
       </Link>
@@ -125,7 +125,7 @@ export default function ResumePage() {
           <a
             href="/resume.pdf"
             download="Humaira_Shaheen_Resume.pdf"
-            className="mt-6 inline-flex items-center rounded-full bg-[#bdf532] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#d4ff70]"
+            className="mt-6 inline-flex items-center rounded-full bg-[#5f48ed] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8b7bff]"
           >
             Download Resume PDF
           </a>
@@ -134,7 +134,7 @@ export default function ResumePage() {
 
       <Reveal delay={80}>
         <section className="border-b border-[#262626] py-10">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-[#bdf532]">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-[#5f48ed]">
             Skills &amp; Tools
           </h2>
           <div className="mt-5 grid gap-6 sm:grid-cols-3">
@@ -165,7 +165,7 @@ export default function ResumePage() {
 
       <Reveal delay={160}>
         <section className="border-b border-[#262626] py-10">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-[#bdf532]">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-[#5f48ed]">
             Professional Experience
           </h2>
           {experience.map((entry) => (
@@ -176,7 +176,7 @@ export default function ResumePage() {
 
       <Reveal delay={240}>
         <section className="border-b border-[#262626] py-10">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-[#bdf532]">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-[#5f48ed]">
             Selected Client Projects
           </h2>
           {clientProjects.map((entry) => (
@@ -188,7 +188,7 @@ export default function ResumePage() {
       <Reveal delay={320}>
         <section className="grid gap-8 py-10 sm:grid-cols-2">
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-[#bdf532]">
+            <h2 className="text-xs uppercase tracking-[0.2em] text-[#5f48ed]">
               Education
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#a8a8a8]">
@@ -204,7 +204,7 @@ export default function ResumePage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-[#bdf532]">
+            <h2 className="text-xs uppercase tracking-[0.2em] text-[#5f48ed]">
               Languages
             </h2>
             <p className="mt-4 text-sm text-[#a8a8a8]">

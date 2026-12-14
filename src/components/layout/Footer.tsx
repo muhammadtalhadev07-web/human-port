@@ -49,7 +49,7 @@ export default function Footer() {
       <button
         onClick={scrollToTop}
         aria-label="Back to top"
-        className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border border-[#333333] bg-[#0e0e0e] flex items-center justify-center text-[#a8a8a8] transition-colors hover:border-[#bdf532] hover:text-[#bdf532]"
+        className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border border-[#333333] bg-[#000001] flex items-center justify-center text-[#a8a8a8] transition-colors hover:border-[#5f48ed] hover:text-[#5f48ed]"
       >
         <ArrowUp className="w-4 h-4" />
       </button>
@@ -67,7 +67,7 @@ export default function Footer() {
               </p>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="section-heading mt-4 inline-block transition-colors hover:text-[#bdf532]"
+                className="section-heading mt-4 inline-block transition-colors hover:text-[#5f48ed]"
               >
                 Let&apos;s Connect
               </a>
@@ -78,7 +78,7 @@ export default function Footer() {
               <p className="mt-4 text-sm text-[#f5f5f5]">
                 <span
                   aria-hidden="true"
-                  className="mr-2 inline-block w-2 h-2 rounded-full bg-[#bdf532] align-middle"
+                  className="mr-2 inline-block w-2 h-2 rounded-full bg-[#5f48ed] align-middle"
                 />
                 Available for brand projects
               </p>
@@ -113,7 +113,7 @@ export default function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-[#bdf532]"
+                className="transition-colors hover:text-[#5f48ed]"
               >
                 {link.label}
               </Link>

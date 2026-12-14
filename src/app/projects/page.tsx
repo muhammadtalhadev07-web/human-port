@@ -19,7 +19,7 @@ export default function ProjectsPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="bg-[#0e0e0e] text-[#f5f5f5] min-h-screen">
+    <div className="bg-[#000001] text-[#f5f5f5] min-h-screen">
       <RepertoireDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <Header onMenuToggle={() => setMenuOpen((prev) => !prev)} />
@@ -83,7 +83,7 @@ export default function ProjectsPage() {
                           {project.tags.slice(0, 2).map((tag) => (
                             <span
                               key={tag}
-                              className="px-3 py-1.5 rounded-full bg-[#0e0e0e]/80 border border-[#333333] text-[11px] uppercase tracking-[0.14em] text-[#f5f5f5]"
+                              className="px-3 py-1.5 rounded-full bg-[#000001]/80 border border-[#333333] text-[11px] uppercase tracking-[0.14em] text-[#f5f5f5]"
                             >
                               {tag}
                             </span>

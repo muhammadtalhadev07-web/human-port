@@ -24,7 +24,7 @@ export default function AboutPage() {
   const latest = projects.slice(0, 3);
 
   return (
-    <div className="bg-[#0e0e0e] text-[#f5f5f5] min-h-screen">
+    <div className="bg-[#000001] text-[#f5f5f5] min-h-screen">
       <RepertoireDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <Header onMenuToggle={() => setMenuOpen((prev) => !prev)} />
@@ -51,7 +51,7 @@ export default function AboutPage() {
           </Reveal>
 
           {/* Rotating circular text badge with a script signature */}
-          <div className="absolute bottom-8 right-6 sm:right-12 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#0e0e0e] border border-[#333333] flex items-center justify-center">
+          <div className="absolute bottom-8 right-6 sm:right-12 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#000001] border border-[#333333] flex items-center justify-center">
             <svg
               viewBox="0 0 100 100"
               className="spin-seal absolute inset-0 w-full h-full p-1.5"
@@ -121,7 +121,7 @@ export default function AboutPage() {
                     className="aspect-square w-full object-cover object-top grayscale"
                   />
                 </div>
-                <p className="signature absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-3xl text-[#f5f5f5] bg-[#0e0e0e] px-4 py-1">
+                <p className="signature absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-3xl text-[#f5f5f5] bg-[#000001] px-4 py-1">
                   Humaira Shaheen
                 </p>
               </div>
@@ -231,7 +231,7 @@ export default function AboutPage() {
                   </p>
                   <Link
                     href="/#contact"
-                    className="mt-8 inline-flex items-center rounded-full bg-[#bdf532] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#d4ff70]"
+                    className="mt-8 inline-flex items-center rounded-full bg-[#5f48ed] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8b7bff]"
                   >
                     Learn More
                   </Link>

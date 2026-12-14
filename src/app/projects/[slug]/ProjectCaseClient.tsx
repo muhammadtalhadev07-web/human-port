@@ -24,7 +24,7 @@ export default function ProjectCaseClient({
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="bg-[#0e0e0e] text-[#f5f5f5] min-h-screen">
+    <div className="bg-[#000001] text-[#f5f5f5] min-h-screen">
       <RepertoireDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <Header onMenuToggle={() => setMenuOpen((prev) => !prev)} />

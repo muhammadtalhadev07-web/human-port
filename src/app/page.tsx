@@ -22,7 +22,7 @@ export default function Home() {
   const toggleMenu = () => setMenuOpen((prev) => !prev);
 
   return (
-    <div id="top" className="bg-[#0e0e0e] text-[#f5f5f5] min-h-screen">
+    <div id="top" className="bg-[#000001] text-[#f5f5f5] min-h-screen">
       <RepertoireDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <Header onMenuToggle={toggleMenu} />

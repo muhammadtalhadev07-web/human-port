@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { instrumentSerif, spaceGrotesk } from "@/lib/fonts";
+import { heroBg } from "@/lib/hero-bg";
 
 /* Typographic hero — no images at all. The strategy: the hero itself
    is the designer's canvas. A Figma-like grid with rulers, guides, a
@@ -90,29 +91,11 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
       {/* Designer canvas background: grid, lime washes, guides and a
           giant outlined HS watermark. Flat colour, no shadows. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* Reference background, rebuilt in pure CSS (no image asset):
-            black base, vertical column stripes that fade in toward the
-            bottom, and a deep purple glow rising from the lower right. */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 55% at 78% 108%, rgba(109,40,217,0.55) 0%, rgba(76,29,149,0.32) 42%, rgba(0,0,0,0) 72%), radial-gradient(45% 40% at 55% 112%, rgba(124,58,237,0.28) 0%, rgba(0,0,0,0) 70%), linear-gradient(180deg, #000000 0%, #030208 55%, #0a0618 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 72px, rgba(0,0,0,0.28) 72px, rgba(0,0,0,0.28) 144px)",
-            maskImage:
-              "linear-gradient(180deg, rgba(0,0,0,0) 8%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,1) 78%)",
-            WebkitMaskImage:
-              "linear-gradient(180deg, rgba(0,0,0,0) 8%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,1) 78%)",
-          }}
-        />
-        <div className="absolute left-1/2 top-0 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-[#bdf532]/8 blur-3xl" />
-        <span className="absolute inset-3 rounded-[2rem] border border-[#bdf532]/45 sm:inset-5" style={{ boxShadow: "inset 0 0 90px rgba(189,245,50,0.10), inset 0 1px 0 rgba(212,255,112,0.35), 0 40px 100px rgba(0,0,0,0.9), 0 0 40px rgba(189,245,50,0.12)" }} />
+        {/* Reference background image supplied by Muhammad. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={heroBg} alt="" className="absolute inset-0 h-full w-full object-cover object-bottom" />
+        <div className="absolute inset-0 bg-black/25" />
+        <span className="absolute inset-3 rounded-[2rem] border border-[#5f48ed]/45 sm:inset-5" style={{ boxShadow: "inset 0 0 90px rgba(95,72,237,0.10), inset 0 1px 0 rgba(139,123,255,0.35), 0 40px 100px rgba(0,0,0,0.9), 0 0 40px rgba(95,72,237,0.12)" }} />
       </div>
 
 
@@ -124,9 +107,9 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
         <div className="flex flex-wrap items-center justify-center gap-4">
           <div
             data-hero-el
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#bdf532]/35 bg-[#bdf532]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#e7ffb0]"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#5f48ed]/35 bg-[#5f48ed]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#d6d0ff]"
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#bdf532]" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#5f48ed]" />
             Available for brand projects
           </div>
         </div>
@@ -147,12 +130,12 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
             <span data-hero-line className="block">
               <span className="relative inline-block">
                 <span
-                  className={`${instrumentSerif.className} text-[clamp(3.8rem,11vw,9rem)] font-normal lowercase italic leading-[0.95] tracking-normal text-[#bdf532]`}
+                  className={`${instrumentSerif.className} text-[clamp(3.8rem,11vw,9rem)] font-normal lowercase italic leading-[0.95] tracking-normal text-[#5f48ed]`}
                 >
                   brands
                 </span>
                 <svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full">
-                  <path d="M4 10 C 80 2, 220 2, 296 8" fill="none" stroke="#bdf532" strokeWidth="5" strokeLinecap="round" />
+                  <path d="M4 10 C 80 2, 220 2, 296 8" fill="none" stroke="#5f48ed" strokeWidth="5" strokeLinecap="round" />
                 </svg>
               </span>
             </span>
@@ -183,20 +166,20 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
             <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-[#bdf532] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e0e0e] transition-colors hover:bg-[#d4ff70]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#5f48ed] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8b7bff]"
               >
                 View Projects
                 <ArrowDown className="h-4 w-4" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#444444] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5f5f5] transition-colors hover:border-[#bdf532] hover:text-[#bdf532]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#444444] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5f5f5] transition-colors hover:border-[#5f48ed] hover:text-[#5f48ed]"
               >
                 Let&apos;s Talk
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
-            <div aria-hidden="true" data-hero-el className="mx-auto mt-10 h-[3px] w-full max-w-3xl rounded-full" style={{ background: "linear-gradient(90deg, rgba(189,245,50,0) 0%, #84cc16 18%, #d4ff70 38%, #ffffff 50%, #d4ff70 62%, #84cc16 82%, rgba(189,245,50,0) 100%)", boxShadow: "0 0 14px 3px rgba(189,245,50,0.65), 0 0 44px 12px rgba(132,204,22,0.30)" }} />
+            <div aria-hidden="true" data-hero-el className="mx-auto mt-10 h-[3px] w-full max-w-3xl rounded-full" style={{ background: "linear-gradient(90deg, rgba(95,72,237,0) 0%, #4330c9 18%, #8b7bff 38%, #ffffff 50%, #8b7bff 62%, #4330c9 82%, rgba(95,72,237,0) 100%)", boxShadow: "0 0 14px 3px rgba(95,72,237,0.65), 0 0 44px 12px rgba(67,48,201,0.30)" }} />
             <div data-hero-el className="mt-8 flex flex-wrap justify-center gap-2">
               {specialties.map((specialty) => (
                 <span
@@ -213,7 +196,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
 
         <dl
           data-hero-el
-          className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-5 border-t border-[#bdf532]/40 pt-6"
+          className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-5 border-t border-[#5f48ed]/40 pt-6"
         >
           {stats.map((stat) => (
             <div key={stat.label}>
@@ -231,14 +214,14 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
       </div>
 
       {/* Lime marquee strip along the hero's bottom */}
-      <div aria-hidden="true" className="relative z-10 overflow-hidden border-t border-[#262626] bg-[#bdf532] py-2.5">
+      <div aria-hidden="true" className="relative z-10 overflow-hidden border-t border-[#262626] bg-[#5f48ed] py-2.5">
         <div className="animate-ticker-slow flex w-max">
           {[0, 1].map((copy) => (
             <span key={copy} className="flex shrink-0 items-center whitespace-nowrap">
               {specialties.concat(specialties).map((item, i) => (
                 <span
                   key={`${copy}-${i}`}
-                  className={`${spaceGrotesk.className} flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-[#0e0e0e]`}
+                  className={`${spaceGrotesk.className} flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-white`}
                 >
                   <span className="px-6">{item}</span>
                   <span>✦</span>
@@ -252,7 +235,7 @@ className="relative overflow-hidden border-b border-[#262626] bg-black"
       <div
         aria-hidden="true"
         data-hero-progress
-        className="absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 bg-[#bdf532]"
+        className="absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 bg-[#5f48ed]"
       />
     </section>
   );
