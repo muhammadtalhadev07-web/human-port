@@ -44,13 +44,13 @@ export default function FeaturedDesigns() {
         return [...ids.slice(1), ids[0], ...rest];
       });
       setLeavingId(null);
-    }, 380);
+    }, 650);
   };
 
   useEffect(() => {
     if (paused || deck.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer.current = setInterval(next, 1500);
+    timer.current = setInterval(next, 2000);
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
@@ -114,7 +114,7 @@ export default function FeaturedDesigns() {
               <div
                 key={item.id}
                 style={sheetStyle(pos, item.id)}
-                className="absolute inset-0 overflow-hidden rounded-3xl border border-[#333333] bg-[#111114] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="absolute inset-0 overflow-hidden rounded-3xl border border-[#333333] bg-[#111114] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 aria-hidden={pos !== 0}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -155,25 +155,6 @@ export default function FeaturedDesigns() {
             </Link>
           </div>
 
-          <div className="mt-10 flex items-center gap-2">
-            {shown.map((item) => (
-              <button
-                key={item.id}
-                aria-label={`Show ${item.title}`}
-                onClick={() =>
-                  setOrder((old) => {
-                    const ids = old.filter((id) => shown.some((i) => i.id === id));
-                    const rest = old.filter((id) => !shown.some((i) => i.id === id));
-                    const at = ids.indexOf(item.id);
-                    return [...ids.slice(at), ...ids.slice(0, at), ...rest];
-                  })
-                }
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  item.id === front.id ? "w-10 bg-[#5f48ed]" : "w-4 bg-[#3a3a3a] hover:bg-[#666666]"
-                }`}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </div>
