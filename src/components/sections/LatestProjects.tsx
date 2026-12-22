@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ImageSlot from "@/components/ui/ImageSlot";
 import { projects } from "@/lib/data";
+import FeaturedDesigns from "@/components/sections/FeaturedDesigns";
 
 /* Featured Projects — vertical list of 13 rows, hairline dividers.
    Rows start dimmed grey and brighten on scroll into view and on hover;
@@ -92,7 +93,9 @@ export default function LatestProjects() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <FeaturedDesigns />
+
+        <div className="mt-16 text-center">
           <a href="#contact" className="btn-outline">
             Start a Project
           </a>
