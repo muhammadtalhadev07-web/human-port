@@ -80,7 +80,7 @@ export default function FeaturedDesigns() {
         ))}
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div key={tab} className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((item) => (
           <button
             key={item.id}
@@ -135,7 +135,7 @@ export default function FeaturedDesigns() {
             <img
               src={designImages[open.id]}
               alt={open.title}
-              className="max-h-[84vh] w-auto rounded-xl object-contain"
+              className="max-h-[72vh] w-auto rounded-xl object-contain"
             />
             <figcaption className="mx-auto mt-4 max-w-2xl text-center">
               <span className="block text-base font-medium text-white">{open.title}</span>
