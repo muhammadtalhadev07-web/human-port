@@ -44,13 +44,13 @@ export default function FeaturedDesigns() {
         return [...ids.slice(1), ids[0], ...rest];
       });
       setLeavingId(null);
-    }, 480);
+    }, 380);
   };
 
   useEffect(() => {
     if (paused || deck.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer.current = setInterval(next, 4200);
+    timer.current = setInterval(next, 1500);
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
@@ -103,12 +103,12 @@ export default function FeaturedDesigns() {
       </div>
 
       <div
-        className="mt-16 grid items-center gap-14 lg:grid-cols-12"
+        className="mt-16 grid items-center gap-16 lg:grid-cols-12 lg:gap-20"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
         {/* The deck */}
-        <div className="relative mx-auto w-full max-w-[640px] lg:col-span-7">
+        <div className="relative mx-auto w-full max-w-[540px] pr-16 sm:pr-24 lg:col-span-6">
           <div className="relative aspect-[4/3]">
             {deck.map((item, pos) => (
               <div
@@ -131,7 +131,7 @@ export default function FeaturedDesigns() {
         </div>
 
         {/* Front design info + controls */}
-        <div className="lg:col-span-5">
+        <div className="relative z-10 lg:col-span-6">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#b7adff]">
             {front.category} · {front.tag}
           </p>
