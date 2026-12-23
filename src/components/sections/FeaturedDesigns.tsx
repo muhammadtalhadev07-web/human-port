@@ -19,46 +19,35 @@ export default function FeaturedDesigns() {
     () => (tab === "All" ? designItems : designItems.filter((i) => i.category === tab)),
     [tab],
   );
-  const [order, setOrder] = useState<string[]>(designItems.map((i) => i.id));
+  const [index, setIndex] = useState(0);
+  const [leaving, setLeaving] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [leavingId, setLeavingId] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const deck = useMemo(() => {
-    const ids = order.filter((id) => shown.some((i) => i.id === id));
-    const missing = shown.filter((i) => !ids.includes(i.id)).map((i) => i.id);
-    return [...ids, ...missing]
-      .map((id) => shown.find((i) => i.id === id)!)
-      .filter(Boolean);
-  }, [order, shown]);
-
-  const front = deck[0];
+  const front = shown[index % shown.length];
+  const deck = [0, 1, 2, 3].map((o) => shown[(index + o) % shown.length]);
 
   const next = () => {
-    if (leavingId) return;
-    setLeavingId(front.id);
+    if (leaving) return;
+    setLeaving(true);
     window.setTimeout(() => {
-      setOrder((prev) => {
-        const ids = prev.filter((id) => shown.some((i) => i.id === id));
-        const rest = prev.filter((id) => !shown.some((i) => i.id === id));
-        return [...ids.slice(1), ids[0], ...rest];
-      });
-      setLeavingId(null);
+      setIndex((i) => (i + 1) % shown.length);
+      setLeaving(false);
     }, 650);
   };
 
   useEffect(() => {
-    if (paused || deck.length < 2) return;
+    if (paused || shown.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     timer.current = setInterval(next, 2000);
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paused, tab, deck.length]);
+  }, [paused, tab, shown.length, leaving]);
 
   const sheetStyle = (pos: number, id: string): React.CSSProperties => {
-    if (id === leavingId)
+    if (leaving && pos === 0)
       return {
         transform: "translate(-90px, 36px) rotate(-9deg) scale(0.94)",
         zIndex: 50,
@@ -90,7 +79,7 @@ export default function FeaturedDesigns() {
             key={t}
             role="tab"
             aria-selected={tab === t}
-            onClick={() => setTab(t)}
+            onClick={() => { setTab(t); setIndex(0); setLeaving(false); }}
             className={
               tab === t
                 ? "rounded-full bg-[#5f48ed] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors"
@@ -112,7 +101,7 @@ export default function FeaturedDesigns() {
           <div className="relative aspect-[4/3]">
             {deck.map((item, pos) => (
               <div
-                key={item.id}
+                key={`${pos}-${item.id}`}
                 style={sheetStyle(pos, item.id)}
                 className="absolute inset-0 overflow-hidden rounded-3xl border border-[#333333] bg-[#111114] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 aria-hidden={pos !== 0}
