@@ -43,13 +43,13 @@ export default function FeaturedDesigns() {
         return [...ids.slice(1), ids[0], ...rest];
       });
       setLeavingId(null);
-    }, 750);
+    }, 900);
   };
 
   useEffect(() => {
     if (paused || deck.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer.current = setInterval(next, 2000);
+    timer.current = setInterval(next, 3200);
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
@@ -107,7 +107,7 @@ export default function FeaturedDesigns() {
               <Link
                 key={item.id}
                 href={`/designs/${item.id}`}
-                style={sheetStyle(leavingId && pos > 0 ? pos - 1 : pos, item.id)}
+                style={sheetStyle(pos, item.id)}
                 className={`absolute inset-0 block overflow-hidden rounded-3xl border border-[#333333] bg-[#111114] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${pos === 0 ? "cursor-pointer" : "pointer-events-none"}`}
                 aria-hidden={pos !== 0}
                 tabIndex={pos === 0 ? 0 : -1}
