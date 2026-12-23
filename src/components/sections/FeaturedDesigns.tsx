@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { designImages } from "@/lib/design-showcase";
 import { designItems, type DesignCategory } from "@/lib/design-items";
 
@@ -77,14 +76,8 @@ export default function FeaturedDesigns() {
 
   return (
     <div className="mt-24 sm:mt-32">
-      <p className="eyebrow">Graphic Design</p>
-      <h2 className="section-heading mt-4">Featured Design Showcase</h2>
-      <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a8a8a8]">
-        Website designs, ad campaigns and social media graphics — the sheets
-        keep turning on their own. Open any design to see it full size.
-      </p>
 
-      <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Design categories">
+      <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Design categories">
         {tabs.map((t) => (
           <button
             key={t}
@@ -111,11 +104,14 @@ export default function FeaturedDesigns() {
         <div className="relative mx-auto w-full max-w-[660px] px-4 pr-16 sm:pr-24">
           <div className="relative aspect-[4/3] pb-6">
             {deck.map((item, pos) => (
-              <div
+              <Link
                 key={item.id}
+                href={`/designs/${item.id}`}
                 style={sheetStyle(pos, item.id)}
-                className="absolute inset-0 overflow-hidden rounded-3xl border border-[#333333] bg-[#111114] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className={`absolute inset-0 block overflow-hidden rounded-3xl border border-[#333333] bg-[#111114] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${pos === 0 ? "cursor-pointer" : "pointer-events-none"}`}
                 aria-hidden={pos !== 0}
+                tabIndex={pos === 0 ? 0 : -1}
+                aria-label={pos === 0 ? `Open ${item.title}` : undefined}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -125,37 +121,11 @@ export default function FeaturedDesigns() {
                   className="h-full w-full object-cover"
                 />
                 {pos > 0 && <span className="absolute inset-0 bg-black/35" />}
-              </div>
+              </Link>
             ))}
           </div>
         </div>
 
-        {/* Front design info + controls */}
-        <div className="relative z-10 mx-auto mt-14 max-w-2xl text-center">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#b7adff]">
-            {front.category} · {front.tag}
-          </p>
-          <h3
-            key={front.id}
-            className="mt-4 text-3xl font-medium leading-tight tracking-tight text-white sm:text-4xl"
-          >
-            {front.title}
-          </h3>
-          <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#a8a8a8]">
-            {front.description}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href={`/designs/${front.id}`}
-              className="inline-flex items-center gap-2 rounded-full bg-[#5f48ed] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8b7bff]"
-            >
-              View Full Design
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-        </div>
       </div>
     </div>
   );
