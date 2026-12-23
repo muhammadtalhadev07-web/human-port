@@ -44,7 +44,7 @@ export default function FeaturedDesigns() {
         return [...ids.slice(1), ids[0], ...rest];
       });
       setLeavingId(null);
-    }, 650);
+    }, 750);
   };
 
   useEffect(() => {
@@ -60,9 +60,9 @@ export default function FeaturedDesigns() {
   const sheetStyle = (pos: number, id: string): React.CSSProperties => {
     if (id === leavingId)
       return {
-        transform: "translate(-90px, 36px) rotate(-9deg) scale(0.94)",
+        transform: "translate(0, 110px) rotate(5deg) scale(0.93)",
         zIndex: 50,
-        opacity: 0.25,
+        opacity: 1,
       };
     if (pos === 0)
       return { transform: "translate(0, 0) rotate(-2deg) scale(1)", zIndex: 40, opacity: 1 };
@@ -103,13 +103,13 @@ export default function FeaturedDesigns() {
       </div>
 
       <div
-        className="mt-16 grid items-center gap-16 lg:grid-cols-12 lg:gap-20"
+        className="mt-16"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
         {/* The deck */}
-        <div className="relative mx-auto w-full max-w-[540px] pr-16 sm:pr-24 lg:col-span-6">
-          <div className="relative aspect-[4/3]">
+        <div className="relative mx-auto w-full max-w-[660px] px-4 pr-16 sm:pr-24">
+          <div className="relative aspect-[4/3] pb-6">
             {deck.map((item, pos) => (
               <div
                 key={item.id}
@@ -131,7 +131,7 @@ export default function FeaturedDesigns() {
         </div>
 
         {/* Front design info + controls */}
-        <div className="relative z-10 lg:col-span-6">
+        <div className="relative z-10 mx-auto mt-14 max-w-2xl text-center">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#b7adff]">
             {front.category} · {front.tag}
           </p>
@@ -141,11 +141,11 @@ export default function FeaturedDesigns() {
           >
             {front.title}
           </h3>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-[#a8a8a8]">
+          <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#a8a8a8]">
             {front.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={`/designs/${front.id}`}
               className="inline-flex items-center gap-2 rounded-full bg-[#5f48ed] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#8b7bff]"
