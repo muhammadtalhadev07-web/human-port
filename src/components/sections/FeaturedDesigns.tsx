@@ -43,13 +43,13 @@ export default function FeaturedDesigns() {
         return [...ids.slice(1), ids[0], ...rest];
       });
       setLeavingId(null);
-    }, 900);
+    }, 650);
   };
 
   useEffect(() => {
     if (paused || deck.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer.current = setInterval(next, 3200);
+    timer.current = setInterval(next, 2000);
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
@@ -59,9 +59,9 @@ export default function FeaturedDesigns() {
   const sheetStyle = (pos: number, id: string): React.CSSProperties => {
     if (id === leavingId)
       return {
-        transform: "translate(0, 110px) rotate(5deg) scale(0.93)",
+        transform: "translate(-90px, 36px) rotate(-9deg) scale(0.94)",
         zIndex: 50,
-        opacity: 1,
+        opacity: 0.25,
       };
     if (pos === 0)
       return { transform: "translate(0, 0) rotate(-2deg) scale(1)", zIndex: 40, opacity: 1 };
