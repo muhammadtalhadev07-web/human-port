@@ -44,9 +44,16 @@ export default function DesignCaseClient({ item, next, number }: Props) {
               <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-[#c9c9c9]">
                 {item.description}
               </p>
-              <span className="mt-6 inline-block rounded-full border border-[#333333] px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-[#f5f5f5]">
-                {item.tag}
-              </span>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {item.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-[#333333] px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-[#f5f5f5] transition-colors hover:border-[#5f48ed]"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </Reveal>
           </div>
         </section>
