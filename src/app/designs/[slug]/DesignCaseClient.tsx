@@ -14,11 +14,27 @@ interface Props {
   item: DesignItem;
   next: DesignItem;
   number: number;
+  images?: Record<string, string>;
+  galleries?: Record<string, string[]>;
+  backLabel?: string;
+  eyebrowLabel?: string;
+  nextLabel?: string;
+  nextHrefPrefix?: string;
 }
 
 /* Full design page — title, description and the complete image
    shown at its natural ratio, nothing cropped. */
-export default function DesignCaseClient({ item, next, number }: Props) {
+export default function DesignCaseClient({
+  item,
+  next,
+  number,
+  images = designImages,
+  galleries = designGalleries,
+  backLabel = "All Designs",
+  eyebrowLabel = "Design",
+  nextLabel = "Next Design",
+  nextHrefPrefix = "/designs",
+}: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -35,10 +51,10 @@ export default function DesignCaseClient({ item, next, number }: Props) {
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#a8a8a8] transition-colors hover:text-[#f5f5f5]"
               >
                 <ArrowLeft className="h-4 w-4" />
-                All Designs
+                {backLabel}
               </Link>
               <p className="eyebrow mt-8">
-                Design // {String(number).padStart(2, "0")} — {item.category}
+                {eyebrowLabel} // {String(number).padStart(2, "0")} — {item.category}
               </p>
               <h1 className="hero-display mt-5 max-w-4xl">{item.title}</h1>
               <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-[#c9c9c9]">
@@ -61,12 +77,12 @@ export default function DesignCaseClient({ item, next, number }: Props) {
         <section className="pb-16 sm:pb-24">
           <div className="editorial-container">
             <div className="space-y-8">
-              {(designGalleries[item.id] ?? [item.id]).map((imageId, i) => (
+              {(galleries[item.id] ?? [item.id]).map((imageId, i) => (
                 <Reveal key={imageId}>
                   <div className="overflow-hidden rounded-2xl border border-[#262626] bg-[#0a0a0c]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={designImages[imageId]}
+                      src={images[imageId]}
                       alt={`${item.title} — visual ${i + 1}`}
                       loading={i === 0 ? "eager" : "lazy"}
                       className="h-auto w-full object-contain"
@@ -80,9 +96,9 @@ export default function DesignCaseClient({ item, next, number }: Props) {
 
         <section className="border-t border-[#262626]">
           <div className="editorial-container py-14 sm:py-20">
-            <p className="eyebrow">Next Design</p>
+            <p className="eyebrow">{nextLabel}</p>
             <Link
-              href={`/designs/${next.id}`}
+              href={`${nextHrefPrefix}/${next.id}`}
               className="group mt-4 flex flex-wrap items-center justify-between gap-6"
             >
               <span className="text-3xl font-medium tracking-tight text-white transition-colors group-hover:text-[#8b7bff] sm:text-5xl">
