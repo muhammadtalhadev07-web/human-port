@@ -1,4 +1,5 @@
 import { PORTRAIT_CUTOUT_SRC } from "@/lib/portrait";
+import Reveal from "@/components/ui/Reveal";
 
 /* About — portrait left (~1/3), resume-backed profile right.
    Experience, tools, education and languages match Humaira's
@@ -22,10 +23,11 @@ const skills = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 sm:py-32">
-      <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div className="lg:col-span-4 relative">
-          <div className="rounded-2xl overflow-hidden border border-[#5f48ed]/30 bg-[radial-gradient(circle_at_50%_15%,rgba(95,72,237,0.32),rgba(95,72,237,0.12)_45%,rgba(23,23,23,0.96)_76%)]">
+    <section id="about" className="relative overflow-hidden border-t border-[#262626] py-20 sm:py-24">
+      <div aria-hidden className="pointer-events-none absolute -left-40 top-24 h-96 w-96 rounded-full bg-[#5f48ed]/10 blur-3xl" />
+      <div className="editorial-container relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <Reveal className="lg:col-span-4 relative">
+          <div className="rounded-[2rem] overflow-hidden border border-[#5f48ed]/30 bg-[radial-gradient(circle_at_50%_15%,rgba(95,72,237,0.32),rgba(95,72,237,0.12)_45%,rgba(23,23,23,0.96)_76%)]">
             {/* Cutout portrait (studio backdrop removed) on black. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -46,13 +48,19 @@ export default function AboutSection() {
             </svg>
             <span className="text-lg text-[#5f48ed]">✦</span>
           </div>
-        </div>
+          <div className="mt-12 flex items-center justify-between px-1">
+            <div>
+              <p className="text-base font-medium text-white">Humaira Shaheen</p>
+              <p className="mt-0.5 text-xs uppercase tracking-[0.16em] text-[#8f8f8f]">UI/UX &amp; Graphic Designer</p>
+            </div>
+            <span className="rounded-full border border-[#5f48ed]/40 bg-[#5f48ed]/10 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-[#d6d0ff]">6 Years</span>
+          </div>
+        </Reveal>
 
-        <div className="lg:col-span-8">
+        <Reveal delay={100} className="lg:col-span-8">
           <p className="eyebrow">About Me — Okara, Pakistan</p>
           <h2 className="section-heading mt-4 max-w-2xl">
-            I&apos;m Humaira, a UI/UX designer with 6 years of experience
-            across digital design and creative work.
+            I&apos;m Humaira, a UI/UX designer with <span className="accent-gradient-text">6 years</span> of experience across digital design and creative work.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#a8a8a8]">
             I design responsive websites and mobile apps in Figma — from user
@@ -147,7 +155,7 @@ export default function AboutSection() {
             Let&apos;s create something{" "}
             <span className="accent-gradient-text">unforgettable.</span>
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
