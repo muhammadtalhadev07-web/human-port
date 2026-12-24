@@ -25,8 +25,8 @@ export default function AboutSection() {
   return (
     <section id="about" className="relative overflow-hidden border-t border-[#262626] py-20 sm:py-24">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-24 h-96 w-96 rounded-full bg-[#5f48ed]/10 blur-3xl" />
-      <div className="editorial-container relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <Reveal className="lg:col-span-4 relative">
+      <div className="editorial-container relative grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <Reveal className="md:col-span-5 lg:col-span-4 relative">
           <div className="rounded-[2rem] overflow-hidden border border-[#5f48ed]/30 bg-[radial-gradient(circle_at_50%_15%,rgba(95,72,237,0.32),rgba(95,72,237,0.12)_45%,rgba(23,23,23,0.96)_76%)]">
             {/* Cutout portrait (studio backdrop removed) on black. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -53,20 +53,29 @@ export default function AboutSection() {
               <p className="text-base font-medium text-white">Humaira Shaheen</p>
               <p className="mt-0.5 text-xs uppercase tracking-[0.16em] text-[#8f8f8f]">UI/UX &amp; Graphic Designer</p>
             </div>
-            <span className="rounded-full border border-[#5f48ed]/40 bg-[#5f48ed]/10 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-[#d6d0ff]">6 Years</span>
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#5f48ed]/40 bg-[#5f48ed]/10 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] text-[#d6d0ff]">6 Years</span>
           </div>
         </Reveal>
 
-        <Reveal delay={100} className="lg:col-span-8">
+        <Reveal delay={100} className="md:col-span-7 lg:col-span-8">
           <p className="eyebrow">About Me — Okara, Pakistan</p>
           <h2 className="section-heading mt-4 max-w-2xl">
             I&apos;m Humaira, a UI/UX designer with <span className="accent-gradient-text">6 years</span> of experience across digital design and creative work.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#a8a8a8]">
-            I design responsive websites and mobile apps in Figma — from user
-            flows and wireframes to interactive prototypes and high-fidelity
-            interfaces. With a BS in Software Engineering, I work closely
-            with developers to carry design decisions through implementation.
+            I design responsive websites, dashboards and mobile apps in
+            Figma — from research and user flows to wireframes, interactive
+            prototypes and polished high-fidelity interfaces. Every screen
+            is built around clear hierarchy, consistent components and the
+            small details that make a product feel effortless to use.
+          </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#a8a8a8]">
+            Alongside UI/UX, I craft logos, brand identities and social
+            media designs that give businesses a look people remember. With
+            a BS in Software Engineering, I speak the developers&apos;
+            language too — so my designs are not only beautiful, they are
+            practical to build and stay consistent from the first mockup to
+            the final release.
           </p>
           <p className="mt-8 text-lg font-light text-[#f5f5f5]">
             Let&apos;s create something{" "}
@@ -74,7 +83,7 @@ export default function AboutSection() {
           </p>
         </Reveal>
 
-        <Reveal className="lg:col-span-6">
+        <Reveal className="md:col-span-6">
           <div className="h-full rounded-[1.75rem] border border-[#262626] bg-white/[0.02] p-7 sm:p-9">
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#5f48ed]">
               Experience
@@ -112,7 +121,7 @@ export default function AboutSection() {
 
         </Reveal>
 
-        <Reveal delay={100} className="lg:col-span-6">
+        <Reveal delay={100} className="md:col-span-6">
           <div className="flex h-full flex-col gap-6">
             <div className="rounded-[1.75rem] border border-[#262626] bg-white/[0.02] p-7 sm:p-9">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#5f48ed]">
