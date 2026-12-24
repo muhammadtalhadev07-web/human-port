@@ -3,12 +3,71 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import type { DesignItem } from "@/lib/design-items";
 import { logoItems } from "@/lib/logo-items";
 import { logoImages } from "@/lib/logo-showcase";
 
-/* Logo & brand identity section — grid of logo projects below the
-   graphic design showcase. Click opens the full logo page. */
+/* Logo & brand identity section — two sliders moving in opposite
+   directions below the graphic design showcase. Hover pauses a row,
+   click opens the full logo page. */
+function LogoCard({ item }: { item: DesignItem }) {
+  return (
+    <Link
+      href={`/logos/${item.id}`}
+      className="group block w-[280px] shrink-0 sm:w-[340px]"
+      aria-label={`Open ${item.title}`}
+    >
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#262626] bg-[#111114]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={logoImages[item.id]}
+          alt={item.title}
+          loading="lazy"
+          draggable={false}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+        <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:bg-[#5f48ed] group-hover:opacity-100">
+          <ArrowUpRight className="h-5 w-5" />
+        </span>
+      </div>
+      <h4 className="mt-3 px-1 text-base font-medium text-white transition-colors group-hover:text-[#8b7bff]">
+        {item.title}
+      </h4>
+    </Link>
+  );
+}
+
+function LogoRow({
+  items,
+  reverse = false,
+  duration,
+}: {
+  items: DesignItem[];
+  reverse?: boolean;
+  duration: number;
+}) {
+  const loop = [...items, ...items];
+  return (
+    <div className="logo-marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div
+        className="logo-marquee-track flex w-max gap-6 pr-6"
+        style={{
+          animation: `logo-marquee ${duration}s linear infinite${reverse ? " reverse" : ""}`,
+        }}
+      >
+        {loop.map((item, i) => (
+          <LogoCard key={`${item.id}-${i}`} item={item} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function LogoShowcase() {
+  const half = Math.ceil(logoItems.length / 2);
+  const rowOne = logoItems.slice(0, half);
+  const rowTwo = logoItems.slice(half);
+
   return (
     <div className="mt-28">
       <Reveal>
@@ -23,33 +82,9 @@ export default function LogoShowcase() {
         </p>
       </Reveal>
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {logoItems.map((item, i) => (
-          <Reveal key={item.id} delay={(i % 3) * 80}>
-            <Link href={`/logos/${item.id}`} className="group block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#262626] bg-[#111114]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={logoImages[item.id]}
-                  alt={item.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:bg-[#5f48ed] group-hover:opacity-100">
-                  <ArrowUpRight className="h-5 w-5" />
-                </span>
-              </div>
-              <div className="mt-4 flex items-baseline justify-between gap-4 px-1">
-                <h4 className="text-lg font-medium text-white transition-colors group-hover:text-[#8b7bff]">
-                  {item.title}
-                </h4>
-                <span className="shrink-0 text-xs uppercase tracking-[0.14em] text-[#a8a8a8]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-            </Link>
-          </Reveal>
-        ))}
+      <div className="mt-12 space-y-8">
+        <LogoRow items={rowOne} duration={55} />
+        <LogoRow items={rowTwo} duration={60} reverse />
       </div>
     </div>
   );
