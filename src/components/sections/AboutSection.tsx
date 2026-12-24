@@ -36,24 +36,11 @@ export default function AboutSection() {
               className="aspect-[3/4] w-full object-cover object-top"
             />
           </div>
-          {/* Rotating circular text badge */}
-          <div className="absolute -bottom-8 -right-4 sm:-right-8 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#000001] border border-[#5f48ed]/45 flex items-center justify-center">
-            <svg viewBox="0 0 100 100" className="spin-seal absolute inset-0 w-full h-full p-1.5">
-              <defs>
-                <path id="badge-circle" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-              </defs>
-              <text className="fill-[#a8a8a8]" style={{ fontSize: "9.5px", letterSpacing: "2.5px" }}>
-                <textPath href="#badge-circle">FIGMA • BRANDING • LOGO •</textPath>
-              </text>
-            </svg>
-            <span className="text-lg text-[#5f48ed]">✦</span>
-          </div>
-          <div className="mt-16 flex items-center justify-between gap-4 px-1 pr-24 sm:pr-28">
+          <div className="mt-6 px-1">
             <div>
-              <p className="text-base font-medium text-white">Humaira Shaheen</p>
-              <p className="mt-0.5 text-xs uppercase tracking-[0.16em] text-[#8f8f8f]">UI/UX &amp; Graphic Designer</p>
+              <p className="whitespace-nowrap text-sm font-medium text-white sm:text-base">Humaira Shaheen</p>
+              <p className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-[#8f8f8f] sm:text-xs">UI/UX &amp; Graphic Designer</p>
             </div>
-            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#5f48ed]/40 bg-[#5f48ed]/10 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] text-[#d6d0ff]">6 Years</span>
           </div>
         </Reveal>
 
