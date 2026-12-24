@@ -100,4 +100,58 @@ export const designItems: DesignItem[] = [
     description:
       "A sneaker sale campaign — bold product shots, discount badges and coupon codes across social-media formats. Big prices and strong product angles stop the scroll, and every format keeps the offer front and centre.",
   },
+  {
+    id: "flova",
+    title: "Flova — Food Brand Campaign",
+    category: "Brand & Social",
+    tag: "Brand Identity",
+    tags: ["Brand Identity", "Food Branding", "Packaging", "Social Campaign"],
+    description:
+      "A loud, retro food-brand campaign — bold yellow type, red and green grids, mascot packaging and sandwich photography across five visuals. One strong system carries from the takeaway bag and cup to posters and social posts, so the brand is recognisable at any size.",
+  },
+  {
+    id: "polosphere",
+    title: "PoloSphere — Website Design",
+    category: "Website Design",
+    tag: "Web Design",
+    tags: ["Web Design", "Sports Website", "Editorial Layout", "Community"],
+    description:
+      "A dramatic polo community website — huge yellow display type over black-and-white photography, scattered photo cards and clear join actions. The editorial layout gives a heritage sport a modern, energetic feel without losing its elegance.",
+  },
+  {
+    id: "burgee",
+    title: "Burgee — Burger Website Design",
+    category: "Website Design",
+    tag: "Web Design",
+    tags: ["Web Design", "Food Website", "Bold Typography", "E-commerce"],
+    description:
+      "A bold burger website — giant brown typography behind a stacked burger, warm cream and yellow sections and big appetite-led imagery. Menu and order actions stay one tap away while the food does the selling.",
+  },
+  {
+    id: "brickhouse",
+    title: "Brickhouse Nutrition — Social Campaign",
+    category: "Ads & Campaigns",
+    tag: "Ad Design",
+    tags: ["Ad Design", "Social Media", "Health & Wellness", "Story Design"],
+    description:
+      "A wellness social campaign built around a phone story — fresh green gradients, product photography with water and fruit, and a clear benefits message. Trust badges and a simple call to action keep the offer easy to understand in seconds.",
+  },
+  {
+    id: "chroi",
+    title: "Chroi Bakery — Social Media Design",
+    category: "Brand & Social",
+    tag: "Social Media",
+    tags: ["Social Media", "Bakery Branding", "Instagram Grid", "Food Design"],
+    description:
+      "A warm bakery social-media set — croissant photography, cream and red tiles, playful logo patterns and testimonial cards in one nine-tile grid. Every post works alone, and together they form a feed that feels handmade and consistent.",
+  },
+  {
+    id: "creatine",
+    title: "Creatine Gummies — Social Campaign",
+    category: "Brand & Social",
+    tag: "Social Media",
+    tags: ["Social Media", "Fitness Brand", "Product Campaign", "Ad Creative"],
+    description:
+      "A fitness product social campaign — athlete photography, clean serif headlines and product shots across a full set of posts. Each tile answers one question about the product, building trust while keeping the brand look consistent.",
+  },
 ];

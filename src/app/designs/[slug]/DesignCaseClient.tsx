@@ -7,7 +7,7 @@ import Header from "@/components/layout/Header";
 import RepertoireDrawer from "@/components/layout/RepertoireDrawer";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
-import { designImages } from "@/lib/design-showcase";
+import { designGalleries, designImages } from "@/lib/design-showcase";
 import type { DesignItem } from "@/lib/design-items";
 
 interface Props {
@@ -60,16 +60,21 @@ export default function DesignCaseClient({ item, next, number }: Props) {
 
         <section className="pb-16 sm:pb-24">
           <div className="editorial-container">
-            <Reveal>
-              <div className="overflow-hidden rounded-2xl border border-[#262626] bg-[#0a0a0c]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={designImages[item.id]}
-                  alt={item.title}
-                  className="h-auto w-full object-contain"
-                />
-              </div>
-            </Reveal>
+            <div className="space-y-8">
+              {(designGalleries[item.id] ?? [item.id]).map((imageId, i) => (
+                <Reveal key={imageId}>
+                  <div className="overflow-hidden rounded-2xl border border-[#262626] bg-[#0a0a0c]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={designImages[imageId]}
+                      alt={`${item.title} — visual ${i + 1}`}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      className="h-auto w-full object-contain"
+                    />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
