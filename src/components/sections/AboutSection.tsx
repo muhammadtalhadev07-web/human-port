@@ -48,7 +48,7 @@ export default function AboutSection() {
             </svg>
             <span className="text-lg text-[#5f48ed]">✦</span>
           </div>
-          <div className="mt-12 flex items-center justify-between px-1">
+          <div className="mt-16 flex items-center justify-between gap-4 px-1 pr-24 sm:pr-28">
             <div>
               <p className="text-base font-medium text-white">Humaira Shaheen</p>
               <p className="mt-0.5 text-xs uppercase tracking-[0.16em] text-[#8f8f8f]">UI/UX &amp; Graphic Designer</p>
@@ -68,8 +68,14 @@ export default function AboutSection() {
             interfaces. With a BS in Software Engineering, I work closely
             with developers to carry design decisions through implementation.
           </p>
+          <p className="mt-8 text-lg font-light text-[#f5f5f5]">
+            Let&apos;s create something{" "}
+            <span className="accent-gradient-text">unforgettable.</span>
+          </p>
+        </Reveal>
 
-          <div className="mt-9 border-t border-[#2b2b2b] pt-7">
+        <Reveal className="lg:col-span-6">
+          <div className="h-full rounded-[1.75rem] border border-[#262626] bg-white/[0.02] p-7 sm:p-9">
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#5f48ed]">
               Experience
             </p>
@@ -104,8 +110,11 @@ export default function AboutSection() {
             </p>
           </div>
 
-          <div className="mt-9 grid gap-8 border-t border-[#2b2b2b] pt-7 sm:grid-cols-2">
-            <div>
+        </Reveal>
+
+        <Reveal delay={100} className="lg:col-span-6">
+          <div className="flex h-full flex-col gap-6">
+            <div className="rounded-[1.75rem] border border-[#262626] bg-white/[0.02] p-7 sm:p-9">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#5f48ed]">
                 Tools
               </p>
@@ -123,7 +132,7 @@ export default function AboutSection() {
                 {skills.join(" · ")}
               </p>
             </div>
-            <div>
+            <div className="flex-1 rounded-[1.75rem] border border-[#262626] bg-white/[0.02] p-7 sm:p-9">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#5f48ed]">
                 Education &amp; Languages
               </p>
@@ -150,11 +159,6 @@ export default function AboutSection() {
               </a>
             </div>
           </div>
-
-          <p className="mt-9 text-lg font-light text-[#f5f5f5]">
-            Let&apos;s create something{" "}
-            <span className="accent-gradient-text">unforgettable.</span>
-          </p>
         </Reveal>
       </div>
     </section>
